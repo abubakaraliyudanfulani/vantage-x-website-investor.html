@@ -5,9 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#091725">
-  <title>Portal Access | VANTAGE X GROUP LTD</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Our Platforms | VANTAGE X GROUP LTD</title>
+
+  <meta name="description" content="Explore the connected digital platforms of VANTAGE X GROUP LTD — Community, Investor, Client and Partnership services.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -15,6 +21,7 @@
       --navy-light: #122638;
       --gold: #c5a36a;
       --gold-light: #e1c795;
+      --ivory: #f7f5ef;
       --white: #ffffff;
       --muted: #aab4be;
     }
@@ -25,6 +32,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--navy);
       color: var(--white);
@@ -32,302 +43,539 @@
       min-height: 100vh;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 25px 7%;
-      border-bottom: 1px solid rgba(255,255,255,.1);
+    a {
+      color: inherit;
     }
 
-    .logo {
+    .site-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 7%;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: rgba(9,23,37,.96);
+    }
+
+    .brand {
+      text-decoration: none;
       color: var(--gold-light);
       font-family: 'Playfair Display', serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
+      letter-spacing: .5px;
     }
 
-    .logo span {
+    .brand span {
       display: block;
+      margin-top: 5px;
       color: var(--muted);
       font-family: 'DM Sans', sans-serif;
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 3px;
-      margin-top: 5px;
     }
 
-    .back {
+    .back-link {
       color: var(--gold-light);
       text-decoration: none;
       font-size: 13px;
+      font-weight: 600;
     }
 
-    main {
-      max-width: 1150px;
-      width: 90%;
-      margin: 75px auto;
+    .back-link:hover {
+      color: var(--white);
     }
 
-    .intro {
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 7% 90px;
       text-align: center;
-      margin-bottom: 50px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(197,163,106,.16), transparent 55%),
+        linear-gradient(145deg, #091725, #10283a);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      content: "";
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(197,163,106,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -210px;
+      left: -120px;
+    }
+
+    .hero::after {
+      right: -130px;
+      bottom: -240px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: auto;
     }
 
     .eyebrow {
       color: var(--gold);
-      font-size: 11px;
+      font-size: 10px;
+      font-weight: 800;
       letter-spacing: 4px;
-      font-weight: 700;
-      margin-bottom: 18px;
+      text-transform: uppercase;
     }
 
-    h1 {
+    .hero h1 {
+      margin-top: 23px;
       font-family: 'Playfair Display', serif;
-      font-size: clamp(35px, 6vw, 55px);
-      margin-bottom: 18px;
+      font-size: clamp(39px, 7vw, 72px);
+      font-weight: 600;
+      line-height: 1.12;
     }
 
-    .intro p {
-      max-width: 650px;
-      margin: auto;
+    .hero h1 span {
+      display: block;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      margin: 27px auto 0;
       color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 12px 22px;
+      border: 1px solid rgba(197,163,106,.35);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .platform-section {
+      padding: 85px 7% 105px;
+      background: var(--ivory);
+      color: var(--navy);
+    }
+
+    .section-heading {
+      max-width: 750px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      color: #98733d;
+    }
+
+    .section-heading h2 {
+      margin-top: 17px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 49px);
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      margin-top: 18px;
+      color: #64717c;
       font-size: 14px;
       line-height: 1.9;
     }
 
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 1180px;
+      margin: auto;
     }
 
     .portal-card {
-      background: var(--navy-light);
-      border: 1px solid rgba(197,163,106,.3);
-      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-      transition: .3s ease;
+      min-height: 470px;
+      border: 1px solid #e6dfd2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(9,23,37,.05);
+      transition: transform .3s ease, box-shadow .3s ease;
     }
 
     .portal-card:hover {
       transform: translateY(-7px);
-      border-color: var(--gold);
+      box-shadow: 0 20px 45px rgba(9,23,37,.12);
     }
 
     .portal-image {
-      height: 190px;
-      background-size: cover;
-      background-position: center;
       position: relative;
+      height: 220px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .portal-image::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, rgba(9,23,37,.55), transparent 75%);
+    }
+
+    .community-image {
+      background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85');
     }
 
     .investor-image {
-      background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80');
+      background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85');
     }
 
     .client-image {
-      background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80');
+      background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85');
     }
 
     .partner-image {
-      background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80');
+      background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85');
     }
 
     .portal-content {
-      padding: 27px 23px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 30px;
     }
 
-    .number {
-      color: var(--gold);
-      font-size: 11px;
+    .portal-category {
+      color: #98733d;
+      font-size: 9px;
+      font-weight: 800;
       letter-spacing: 2px;
-      margin-bottom: 13px;
-      font-weight: 700;
+      text-transform: uppercase;
     }
 
-    h2 {
+    .portal-content h3 {
+      margin-top: 13px;
+      color: var(--navy);
       font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      color: var(--gold-light);
-      margin-bottom: 13px;
+      font-size: 28px;
+      line-height: 1.25;
     }
 
     .portal-content p {
-      color: var(--muted);
+      margin-top: 14px;
+      color: #687580;
       font-size: 13px;
-      line-height: 1.8;
-      min-height: 70px;
-      margin-bottom: 22px;
+      line-height: 1.9;
     }
 
     .portal-button {
-      display: block;
+      display: flex;
       width: 100%;
-      padding: 14px;
-      background: var(--gold);
-      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: auto;
+      padding: 16px 20px;
+      border: 1px solid var(--navy);
+      border-radius: 7px;
+      background: var(--navy);
+      color: var(--white);
       text-align: center;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      transition: .25s ease;
     }
 
     .portal-button:hover {
-      background: var(--gold-light);
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--navy);
     }
 
-    .help {
-      text-align: center;
-      margin-top: 55px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
+    .portal-button span {
+      font-size: 17px;
     }
 
-    .help a {
-      color: var(--gold-light);
-      text-decoration: none;
+    .portal-status {
+      margin-top: 20px;
+      color: #98733d;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    footer {
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding: 28px 15px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 2;
-    }
-
-    @media(max-width: 850px) {
-      .portal-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media(max-width: 600px) {
-      header {
-        padding: 20px 5%;
-      }
-
-      main {
-        margin: 50px auto;
-      }
-
-      .portal-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portal-image {
-        height: 210px;
-      }
+    .portal-content .portal-button {
+      margin-top: 27px;
     }
   </style>
 </head>
-
 <body>
 
-  <header>
-    <div class="logo">
+  <header class="site-header">
+    <a href="index.html" class="brand">
       VANTAGE X GROUP LTD
       <span>ESTATES & CO.</span>
-    </div>
+    </a>
 
-    <a href="index.html" class="back">← Home</a>
+    <a href="index.html" class="back-link">← Back to Home</a>
   </header>
 
-  <main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">THE VANTAGE X DIGITAL ECOSYSTEM</div>
 
-    <section class="intro">
-      <div class="eyebrow">WELCOME TO VANTAGE X GROUP LTD</div>
+      <h1>
+        One Vision.
+        <span>Four Connected Platforms.</span>
+      </h1>
 
-      <h1>Choose Your Portal</h1>
-
-      <p>
-        Access the services and information relevant to you.
-        Select your account category below to continue.
+      <p class="hero-description">
+        Welcome to the digital ecosystem of VANTAGE X GROUP LTD.
+        Discover our connected platforms, access specialised services,
+        engage with our community and explore opportunities for
+        investment, business growth and strategic collaboration.
       </p>
+
+      <div class="hero-tagline">
+        BUILDING VALUE. CREATING OPPORTUNITIES.
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="platform-section">
+
+      <div class="section-heading">
+        <div class="eyebrow">EXPLORE OUR PLATFORMS</div>
+
+        <h2>Your Gateway to the VANTAGE X Ecosystem</h2>
+
+        <p>
+          Each platform is designed to serve a distinct purpose
+          within our wider corporate ecosystem. Select the platform
+          relevant to your needs and continue to its dedicated
+          digital environment.
+        </p>
+      </div>
+
+      <div class="portal-grid">
+
+        <!-- COMMUNITY -->
+        <article class="portal-card">
+          <div class="portal-image community-image"></div>
+
+          <div class="portal-content">
+            <div class="portal-category">COMMUNITY & CONNECTION</div>
+
+            <h3>VANTAGE X COMMUNITY</h3>
+
+            <p>
+              Connect with people, share ideas, discover knowledge,
+              express creativity and engage with opportunities in
+              a growing digital community.
+            </p>
+
+            <div class="portal-status">COMMUNITY PLATFORM</div>
+
+            <a
+              href="https://vantage-x-platform.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-button"
+            >
+              ENTER COMMUNITY <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- INVESTOR -->
+        <article class="portal-card">
+          <div class="portal-image investor-image"></div>
+
+          <div class="portal-content">
+            <div class="portal-category">INVESTMENT & GROWTH</div>
+
+            <h3>INVESTOR PORTAL</h3>
+
+            <p>
+              Access investor accounts, explore authorised
+              investment information, manage applications and
+              follow relevant project developments.
+            </p>
+
+            <div class="portal-status">EXISTING INVESTOR PLATFORM</div>
+
+            <a
+              href="investor.html"
+              class="portal-button"
+            >
+              ENTER INVESTOR PORTAL <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- CLIENT -->
+        <article class="portal-card">
+          <div class="portal-image client-image"></div>
+
+          <div class="portal-content">
+            <div class="portal-category">CLIENT SERVICES</div>
+
+            <h3>CLIENT PORTAL</h3>
+
+            <p>
+              A dedicated environment planned for client enquiries,
+              service requests, communication, account information
+              and updates relating to VANTAGE X services.
+            </p>
+
+            <div class="portal-status">PORTAL DEVELOPMENT</div>
+
+            <a
+              href="mailto:vantagexgroup.office@gmail.com?subject=VANTAGE%20X%20Client%20Portal%20Enquiry"
+              class="portal-button"
+            >
+              CLIENT PORTAL ENQUIRY <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PARTNERSHIP -->
+        <article class="portal-card">
+          <div class="portal-image partner-image"></div>
+
+          <div class="portal-content">
+            <div class="portal-category">STRATEGIC COLLABORATION</div>
+
+            <h3>PARTNERSHIP PORTAL</h3>
+
+            <p>
+              A dedicated environment planned for partnership
+              proposals, collaboration enquiries, organisational
+              relationships and strategic business opportunities.
+            </p>
+
+            <div class="portal-status">PORTAL DEVELOPMENT</div>
+
+            <a
+              href="mailto:vantagexgroup.office@gmail.com?subject=VANTAGE%20X%20Partnership%20Enquiry"
+              class="portal-button"
+            >
+              PARTNERSHIP ENQUIRY <span>→</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
     </section>
-
-    <section class="portal-grid">
-
-      <article class="portal-card">
-        <div class="portal-image investor-image"></div>
-
-        <div class="portal-content">
-          <div class="number">01 / INVESTMENT</div>
-
-          <h2>Investor Portal</h2>
-
-          <p>
-            Access investor accounts, approved investment
-            information and authorised documents.
-          </p>
-
-          <a href="investor.html" class="portal-button">
-            ENTER INVESTOR PORTAL
-          </a>
-        </div>
-      </article>
-
-      <article class="portal-card">
-        <div class="portal-image client-image"></div>
-
-        <div class="portal-content">
-          <div class="number">02 / SERVICES</div>
-
-          <h2>Client Portal</h2>
-
-          <p>
-            Explore our services, submit enquiries and
-            follow up on your client requests.
-          </p>
-
-          <a href="mailto:vantagexgroupltd@gmail.com?subject=Client%20Portal%20Enquiry" class="portal-button">
-            CLIENT ACCESS
-          </a>
-        </div>
-      </article>
-
-      <article class="portal-card">
-        <div class="portal-image partner-image"></div>
-
-        <div class="portal-content">
-          <div class="number">03 / COLLABORATION</div>
-
-          <h2>Partnership Portal</h2>
-
-          <p>
-            Discover collaboration opportunities and
-            submit business partnership proposals.
-          </p>
-
-          <a href="mailto:vantagexgroupltd@gmail.com?subject=Partnership%20Enquiry" class="portal-button">
-            PARTNER WITH US
-          </a>
-        </div>
-      </article>
-
-    </section>
-
-    <section class="help">
-      Need assistance accessing our services?
-      <br>
-      Email:
-      <a href="mailto:vantagexgroupltd@gmail.com">
-        vantagexgroupltd@gmail.com
-      </a>
-    </section>
-
   </main>
 
+  <section style="
+    padding: 75px 7%;
+    background: #102638;
+    text-align: center;
+  ">
+    <div class="eyebrow">CONNECT WITH VANTAGE X</div>
+
+    <h2 style="
+      margin-top: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 5vw, 44px);
+      color: #e1c795;
+    ">
+      Let's Create Meaningful Opportunities.
+    </h2>
+
+    <p style="
+      max-width: 650px;
+      margin: 20px auto 30px;
+      color: #aab4be;
+      font-size: 14px;
+      line-height: 1.9;
+    ">
+      For corporate enquiries, client assistance and strategic
+      collaboration, connect with our team through our official
+      communication channels.
+    </p>
+
+    <a
+      href="https://wa.me/2347084125531"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 5px;
+        background: #c5a36a;
+        color: #091725;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      "
+    >
+      CONTACT OUR TEAM
+    </a>
+  </section>
+
+  <section style="
+    padding: 35px 7%;
+    background: #091725;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.1);
+  ">
+    <p style="
+      color: #aab4be;
+      font-size: 12px;
+      line-height: 2.2;
+    ">
+      Official Email:
+      <a
+        href="mailto:vantagexgroup.office@gmail.com"
+        style="color: #e1c795; text-decoration: none;"
+      >
+        vantagexgroup.office@gmail.com
+      </a>
+      <br>
+
+      WhatsApp:
+      <a
+        href="https://wa.me/2347084125531"
+        style="color: #e1c795; text-decoration: none;"
+      >
+        +234 708 412 5531
+      </a>
+      <br>
+
+      Kano State, Nigeria
+    </p>
+  </section>
+
   <footer>
-    © <span id="year"></span> VANTAGE X GROUP LTD. All Rights Reserved.
+    © <span id="year"></span> VANTAGE X GROUP LTD — ESTATES & CO.
     <br>
     Building Value. Creating Opportunities.
     <br>
-    Kano State, Nigeria.
+    All Rights Reserved.
   </footer>
 
   <script>
@@ -336,4 +584,5 @@
   </script>
 
 </body>
-</html>
+    </html>
+  
