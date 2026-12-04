@@ -1,0 +1,1924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#091725">
+
+  <title>VANTAGE X | Super Admin Command Centre</title>
+
+  <meta name="description" content="VANTAGE X GROUP LTD central administration and platform management system.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #091725;
+      --navy-2: #10263a;
+      --navy-3: #19384e;
+      --gold: #c5a36a;
+      --gold-light: #dfc391;
+      --ivory: #f7f5ef;
+      --white: #ffffff;
+      --text: #182b3b;
+      --muted: #82909c;
+      --border: #e9e6de;
+      --green: #21875e;
+      --red: #c84d4d;
+      --blue: #477da9;
+      --shadow: 0 12px 35px rgba(9, 23, 37, .07);
+      --sidebar-width: 275px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--navy);
+      color: white;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transition: transform .3s ease;
+    }
+
+    .brand-area {
+      padding: 27px 23px 23px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-symbol {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    .brand-subtitle {
+      color: #aab6c1;
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .command-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 23px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .command-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4bc58c;
+      box-shadow: 0 0 10px rgba(75,197,140,.6);
+    }
+
+    .sidebar-scroll {
+      padding: 17px 13px;
+      flex: 1;
+    }
+
+    .nav-group {
+      margin-bottom: 23px;
+    }
+
+    .nav-heading {
+      padding: 8px 12px;
+      color: #748595;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+
+    .nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      margin: 3px 0;
+      color: #c3cdd6;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-light);
+      background: rgba(255,255,255,.055);
+    }
+
+    .nav-link.active {
+      color: var(--gold-light);
+      background: rgba(197,163,106,.13);
+      border-color: rgba(197,163,106,.23);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      margin-left: auto;
+      min-width: 21px;
+      padding: 3px 6px;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 9px;
+      background: rgba(197,163,106,.17);
+      color: var(--gold-light);
+    }
+
+    .sidebar-bottom {
+      padding: 17px;
+      border-top: 1px solid rgba(255,255,255,.09);
+    }
+
+    .security-status {
+      padding: 13px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.055);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .security-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      background: rgba(197,163,106,.14);
+      color: var(--gold);
+      border-radius: 9px;
+    }
+
+    .security-status strong {
+      display: block;
+      font-size: 10px;
+      color: white;
+    }
+
+    .security-status small {
+      display: block;
+      font-size: 9px;
+      color: #93a3b0;
+      margin-top: 4px;
+    }
+
+    /* MAIN AREA */
+
+    .main-area {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 79px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 9px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+
+    .page-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .global-search {
+      width: 230px;
+      height: 39px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #faf9f6;
+    }
+
+    .global-search span {
+      color: var(--muted);
+    }
+
+    .global-search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 11px;
+    }
+
+    .top-icon {
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 9px;
+      color: var(--navy);
+      font-size: 16px;
+      position: relative;
+    }
+
+    .notification-dot {
+      position: absolute;
+      right: 8px;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+    }
+
+    .admin-avatar {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+    }
+
+    .admin-info strong {
+      display: block;
+      font-size: 11px;
+    }
+
+    .admin-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      margin-top: 3px;
+    }
+
+    /* CONTENT FRAME */
+
+    .page-content {
+      padding: 30px;
+      max-width: 1700px;
+      margin: 0 auto;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .section-intro {
+      margin-bottom: 23px;
+    }
+
+    .section-intro h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      color: var(--navy);
+    }
+
+    .section-intro p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* SHARED COMPONENTS */
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 19px 21px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #f0eee8;
+    }
+
+    .card-header h3 {
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .card-body {
+      padding: 21px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-3);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: white;
+      color: var(--navy);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    @media(max-width: 1100px) {
+      :root {
+        --sidebar-width: 245px;
+      }
+
+      .global-search {
+        width: 175px;
+      }
+
+      .page-content {
+        padding: 23px;
+      }
+    }
+
+    @media(max-width: 760px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-area {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .topbar {
+        height: 69px;
+        padding: 0 15px;
+      }
+
+      .global-search {
+        display: none;
+      }
+
+      .admin-info {
+        display: none;
+      }
+
+      .topbar-right {
+        gap: 7px;
+      }
+
+      .page-content {
+        padding: 18px 14px;
+      }
+
+      .section-intro h2 {
+        font-size: 23px;
+      }
+    }
+
+    @media(max-width: 380px) {
+      .topbar {
+        gap: 7px;
+      }
+
+      .page-heading {
+        font-size: 14px;
+      }
+
+      .admin-profile {
+        padding-left: 7px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <!-- MAIN SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand-area">
+      <div class="brand-logo">
+        <div class="brand-symbol">VX</div>
+
+        <div>
+          <div class="brand-name">VANTAGE X</div>
+          <div class="brand-subtitle">GROUP LTD · ESTATES & CO.</div>
+        </div>
+      </div>
+
+      <div class="command-label">
+        <span class="command-dot"></span>
+        SUPER ADMIN COMMAND CENTRE
+      </div>
+    </div>
+
+    <div class="sidebar-scroll">
+
+      <div class="nav-group">
+        <div class="nav-heading">COMMAND CENTRE</div>
+
+        <button class="nav-link active" data-view="overview">
+          <span class="nav-icon">⌂</span>
+          Executive Overview
+        </button>
+
+        <button class="nav-link" data-view="platforms">
+          <span class="nav-icon">▦</span>
+          Platform Management
+        </button>
+
+        <button class="nav-link" data-view="users">
+          <span class="nav-icon">♙</span>
+          Global User Management
+        </button>
+
+        <button class="nav-link" data-view="applications">
+          <span class="nav-icon">▤</span>
+          Applications & Requests
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">BUSINESS PLATFORMS</div>
+
+        <button class="nav-link" data-view="corporate">
+          <span class="nav-icon">⌂</span>
+          Corporate Website
+        </button>
+
+        <button class="nav-link" data-view="community">
+          <span class="nav-icon">◎</span>
+          VANTAGE X Community
+        </button>
+
+        <button class="nav-link" data-view="investors">
+          <span class="nav-icon">◇</span>
+          Investor Portal
+        </button>
+
+        <button class="nav-link" data-view="clients">
+          <span class="nav-icon">♧</span>
+          Client Portal
+        </button>
+
+        <button class="nav-link" data-view="partnerships">
+          <span class="nav-icon">⇄</span>
+          Partnership Portal
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">OPERATIONS</div>
+
+        <button class="nav-link" data-view="projects">
+          <span class="nav-icon">▣</span>
+          Projects & Properties
+        </button>
+
+        <button class="nav-link" data-view="moderation">
+          <span class="nav-icon">⚑</span>
+          Content Moderation
+        </button>
+
+        <button class="nav-link" data-view="messages">
+          <span class="nav-icon">✉</span>
+          Communications
+        </button>
+
+        <button class="nav-link" data-view="documents">
+          <span class="nav-icon">▧</span>
+          Documents & Storage
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">INTELLIGENCE & REPORTS</div>
+
+        <button class="nav-link" data-view="analytics">
+          <span class="nav-icon">▥</span>
+          Executive Analytics
+        </button>
+
+        <button class="nav-link" data-view="visitors">
+          <span class="nav-icon">◉</span>
+          Website Visitors
+        </button>
+
+        <button class="nav-link" data-view="reports">
+          <span class="nav-icon">▤</span>
+          Reports & Exports
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">GOVERNANCE & SECURITY</div>
+
+        <button class="nav-link" data-view="administrators">
+          <span class="nav-icon">♙</span>
+          Administrators
+        </button>
+
+        <button class="nav-link" data-view="permissions">
+          <span class="nav-icon">⚿</span>
+          Roles & Permissions
+        </button>
+
+        <button class="nav-link" data-view="security">
+          <span class="nav-icon">⬡</span>
+          Security Centre
+        </button>
+
+        <button class="nav-link" data-view="audit">
+          <span class="nav-icon">◷</span>
+          Audit & Activity Logs
+        </button>
+
+        <button class="nav-link" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          System Settings
+        </button>
+      </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="security-status">
+        <div class="security-icon">⬡</div>
+        <div>
+          <strong>Security & Governance</strong>
+          <small>Central administration controls</small>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  
+<!-- MAIN APPLICATION CONTENT -->
+
+<main class="main-area">
+
+  <!-- TOP NAVIGATION -->
+
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <div>
+        <div class="breadcrumb">
+          VANTAGE X / SUPER ADMIN / COMMAND CENTRE
+        </div>
+        <h2 class="page-heading" id="pageHeading">
+          Executive Overview
+        </h2>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <div class="global-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Search platforms, users..."
+        >
+      </div>
+
+      <button class="top-icon" aria-label="Notifications">
+        ♧
+        <span class="notification-dot"></span>
+      </button>
+
+      <button class="top-icon" aria-label="System activity">
+        ◷
+      </button>
+
+      <div class="admin-profile">
+
+        <div class="admin-avatar">VX</div>
+
+        <div class="admin-info">
+          <strong id="adminName">Super Administrator</strong>
+          <small id="adminRole">CEO · SUPER ADMIN</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- PAGE CONTENT -->
+
+  <div class="page-content">
+
+    <!-- EXECUTIVE OVERVIEW -->
+
+    <section class="page-section active" id="view-overview">
+
+      <div class="section-intro">
+        <h2>Executive Command Centre</h2>
+        <p>
+          Central administration, business intelligence and operational
+          oversight for the entire VANTAGE X digital ecosystem.
+        </p>
+      </div>
+
+      <!-- WELCOME BANNER -->
+
+      <section class="welcome-banner">
+
+        <div class="welcome-content">
+
+          <span class="welcome-label">
+            VANTAGE X GROUP LTD · CENTRAL OPERATIONS
+          </span>
+
+          <h1>
+            Building Value.<br>
+            Creating Opportunities.
+          </h1>
+
+          <p>
+            Welcome to the VANTAGE X Super Admin Command Centre.
+            Monitor platforms, oversee operations, manage digital
+            infrastructure and maintain governance across the ecosystem.
+          </p>
+
+          <div class="welcome-actions">
+            <button class="btn btn-gold" data-go="platforms">
+              Explore Platforms →
+            </button>
+
+            <button class="btn welcome-secondary" data-go="analytics">
+              View Intelligence
+            </button>
+          </div>
+
+        </div>
+
+        <div class="welcome-decoration">
+          <div class="welcome-emblem">VX</div>
+          <span>GROUP LTD</span>
+          <small>ESTATES & CO.</small>
+        </div>
+
+      </section>
+
+      <!-- GLOBAL STATISTICS -->
+
+      <div class="dashboard-section-heading">
+
+        <div>
+          <h3>Global Performance Overview</h3>
+          <p>Live figures will be connected to the platform databases.</p>
+        </div>
+
+        <span class="period-label">CENTRAL OVERVIEW</span>
+
+      </div>
+
+      <div class="executive-stats">
+
+        <article class="executive-stat">
+          <div class="stat-top">
+            <span>Total Platform Users</span>
+            <span class="stat-icon">♙</span>
+          </div>
+          <h2 id="totalUsers">—</h2>
+          <small>Awaiting database connection</small>
+        </article>
+
+        <article class="executive-stat">
+          <div class="stat-top">
+            <span>Active Platforms</span>
+            <span class="stat-icon">▦</span>
+          </div>
+          <h2 id="activePlatforms">6</h2>
+          <small>Registered platform records</small>
+        </article>
+
+        <article class="executive-stat">
+          <div class="stat-top">
+            <span>Pending Applications</span>
+            <span class="stat-icon">▤</span>
+          </div>
+          <h2 id="pendingApplications">—</h2>
+          <small>Awaiting application integration</small>
+        </article>
+
+        <article class="executive-stat">
+          <div class="stat-top">
+            <span>Website Visitors</span>
+            <span class="stat-icon">◉</span>
+          </div>
+          <h2 id="totalVisitors">—</h2>
+          <small>Awaiting analytics integration</small>
+        </article>
+
+      </div>
+
+      <!-- SECONDARY STATISTICS -->
+
+      <div class="secondary-stats">
+
+        <div class="secondary-stat">
+          <span>Investor Accounts</span>
+          <strong id="investorCount">—</strong>
+        </div>
+
+        <div class="secondary-stat">
+          <span>Client Accounts</span>
+          <strong id="clientCount">—</strong>
+        </div>
+
+        <div class="secondary-stat">
+          <span>Community Members</span>
+          <strong id="communityCount">—</strong>
+        </div>
+
+        <div class="secondary-stat">
+          <span>Partnership Accounts</span>
+          <strong id="partnershipCount">—</strong>
+        </div>
+
+      </div>
+
+      <!-- PLATFORM OVERVIEW -->
+
+      <div class="dashboard-section-heading">
+
+        <div>
+          <h3>VANTAGE X Digital Ecosystem</h3>
+          <p>Central overview of all six platform identities.</p>
+        </div>
+
+        <button class="btn btn-outline" data-go="platforms">
+          Manage Platforms →
+        </button>
+
+      </div>
+
+      <div class="platform-overview-grid">
+
+        <article class="platform-overview-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">VX</div>
+            <span class="platform-type">CORPORATE</span>
+          </div>
+
+          <h3>Corporate Website</h3>
+
+          <p>
+            Main company website, corporate information, services,
+            company profile and public-facing business presence.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Registered platform</span>
+            <button data-go="corporate">Open →</button>
+          </div>
+
+        </article>
+
+        <article class="platform-overview-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">◎</div>
+            <span class="platform-type">COMMUNITY</span>
+          </div>
+
+          <h3>VANTAGE X Community</h3>
+
+          <p>
+            Community membership, creator management, social
+            engagement, content and moderation operations.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Registered platform</span>
+            <button data-go="community">Open →</button>
+          </div>
+
+        </article>
+
+        <article class="platform-overview-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">◇</div>
+            <span class="platform-type">INVESTMENT</span>
+          </div>
+
+          <h3>Investor Portal</h3>
+
+          <p>
+            Investor accounts, investment applications, project
+            information and investor administration.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Existing platform</span>
+            <button data-go="investors">Open →</button>
+          </div>
+
+        </article>
+
+        <article class="platform-overview-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">♧</div>
+            <span class="platform-type">CLIENT SERVICES</span>
+          </div>
+
+          <h3>Client Portal</h3>
+
+          <p>
+            Client accounts, service requests, applications,
+            document submissions and client relations.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Registered platform</span>
+            <button data-go="clients">Open →</button>
+          </div>
+
+        </article>
+
+        <article class="platform-overview-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">⇄</div>
+            <span class="platform-type">PARTNERSHIPS</span>
+          </div>
+
+          <h3>Partnership Portal</h3>
+
+          <p>
+            Business partnerships, collaboration proposals,
+            institutional relationships and partner accounts.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Registered platform</span>
+            <button data-go="partnerships">Open →</button>
+          </div>
+
+        </article>
+
+        <article class="platform-overview-card super-admin-card">
+
+          <div class="platform-card-top">
+            <div class="platform-symbol">⚿</div>
+            <span class="platform-type">GOVERNANCE</span>
+          </div>
+
+          <h3>Super Admin Infrastructure</h3>
+
+          <p>
+            Central administration, platform governance,
+            identity management, permissions and security.
+          </p>
+
+          <div class="platform-card-footer">
+            <span class="platform-status">Administrative platform</span>
+            <button data-go="security">Open →</button>
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- LOWER DASHBOARD -->
+
+      <div class="dashboard-lower-grid">
+
+        <!-- APPLICATION MONITOR -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <div>
+              <h3>Application Monitoring</h3>
+              <p>Central application review overview</p>
+            </div>
+
+            <button class="btn btn-outline" data-go="applications">
+              View All
+            </button>
+          </div>
+
+          <div class="card-body">
+
+            <div class="application-monitor-row">
+              <div>
+                <strong>Investor Applications</strong>
+                <small>Investor Portal</small>
+              </div>
+              <span class="monitor-indicator">Awaiting connection</span>
+            </div>
+
+            <div class="application-monitor-row">
+              <div>
+                <strong>Client Applications</strong>
+                <small>Client Portal</small>
+              </div>
+              <span class="monitor-indicator">Awaiting connection</span>
+            </div>
+
+            <div class="application-monitor-row">
+              <div>
+                <strong>Partnership Proposals</strong>
+                <small>Partnership Portal</small>
+              </div>
+              <span class="monitor-indicator">Awaiting connection</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- SYSTEM HEALTH -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <div>
+              <h3>System Infrastructure</h3>
+              <p>Integration and operational readiness</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+
+            <div class="health-row">
+              <span>Supabase Identity</span>
+              <strong class="health-pending">Integration pending</strong>
+            </div>
+
+            <div class="health-row">
+              <span>Platform Permissions</span>
+              <strong class="health-pending">Integration pending</strong>
+            </div>
+
+            <div class="health-row">
+              <span>Audit Infrastructure</span>
+              <strong class="health-pending">Integration pending</strong>
+            </div>
+
+            <div class="health-row">
+              <span>Analytics Infrastructure</span>
+              <strong class="health-pending">Integration pending</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+
+      <section class="card quick-actions-card">
+
+        <div class="card-header">
+          <div>
+            <h3>Executive Quick Actions</h3>
+            <p>Shortcuts to important administrative areas</p>
+          </div>
+        </div>
+
+        <div class="quick-actions-grid">
+
+          <button class="quick-action" data-go="users">
+            <span>♙</span>
+            <strong>Manage Users</strong>
+            <small>Accounts and memberships</small>
+          </button>
+
+          <button class="quick-action" data-go="applications">
+            <span>▤</span>
+            <strong>Review Applications</strong>
+            <small>Business requests</small>
+          </button>
+
+          <button class="quick-action" data-go="administrators">
+            <span>⚿</span>
+            <strong>Administrators</strong>
+            <small>Staff and access</small>
+          </button>
+
+          <button class="quick-action" data-go="audit">
+            <span>◷</span>
+            <strong>Audit Records</strong>
+            <small>Administrative activities</small>
+          </button>
+
+        </div>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        <strong>VANTAGE X GROUP LTD</strong>
+        <span>Building Value. Creating Opportunities.</span>
+        <small>Central Administration Interface · Development Version</small>
+      </footer>
+
+    </section>
+
+    
+/* EXECUTIVE COMMAND CENTRE */
+
+.welcome-banner {
+  min-height: 285px;
+  padding: 36px;
+  background: linear-gradient(115deg, #091725 0%, #17374d 100%);
+  color: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(9,23,37,.15);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.welcome-label {
+  color: var(--gold-light);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.welcome-banner h1 {
+  margin-top: 17px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.17;
+}
+
+.welcome-banner p {
+  color: #c5d0d8;
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 14px;
+  max-width: 560px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.welcome-secondary {
+  color: white;
+  background: transparent;
+  border-color: rgba(255,255,255,.3);
+}
+
+.welcome-decoration {
+  min-width: 220px;
+  text-align: center;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-emblem {
+  width: 175px;
+  height: 175px;
+  margin: auto;
+  border: 1px solid rgba(197,163,106,.65);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "Playfair Display", serif;
+  font-size: 72px;
+  background: rgba(197,163,106,.06);
+  box-shadow: 0 0 0 12px rgba(197,163,106,.035),
+              0 0 0 24px rgba(197,163,106,.025);
+}
+
+.welcome-decoration span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 20px;
+}
+
+.welcome-decoration small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+  color: #a8b4be;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px 0 16px;
+}
+
+.dashboard-section-heading h3 {
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.dashboard-section-heading p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.period-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #927345;
+  background: #f0e9db;
+  padding: 8px 11px;
+  border-radius: 20px;
+}
+
+.executive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 15px;
+}
+
+.executive-stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-top span:first-child {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #f4efe4;
+  color: #a17e49;
+  font-size: 16px;
+}
+
+.executive-stat h2 {
+  margin-top: 17px;
+  font-size: 29px;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.executive-stat small {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.secondary-stats {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.secondary-stat {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.secondary-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.secondary-stat strong {
+  display: block;
+  font-size: 21px;
+  color: var(--navy);
+  margin-top: 9px;
+}
+
+.platform-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.platform-overview-card {
+  padding: 21px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.platform-overview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(9,23,37,.1);
+}
+
+.platform-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.platform-symbol {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #a27b42;
+  background: #f4efe5;
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.platform-type {
+  font-size: 8px;
+  font-weight: 800;
+  color: #9c8257;
+  letter-spacing: 1px;
+}
+
+.platform-overview-card h3 {
+  margin-top: 19px;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.platform-overview-card p {
+  min-height: 60px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.platform-card-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f0eee8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform-status {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.platform-card-footer button {
+  background: none;
+  border: 0;
+  color: #9b7945;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.super-admin-card {
+  background: linear-gradient(135deg,#10263a,#193b52);
+  border-color: #193b52;
+}
+
+.super-admin-card h3 {
+  color: white;
+}
+
+.super-admin-card p {
+  color: #c1cbd4;
+}
+
+.super-admin-card .platform-symbol {
+  background: rgba(197,163,106,.14);
+  color: var(--gold-light);
+}
+
+.super-admin-card .platform-card-footer {
+  border-color: rgba(255,255,255,.13);
+}
+
+.super-admin-card .platform-status {
+  color: var(--gold-light);
+}
+
+.super-admin-card .platform-card-footer button {
+  color: var(--gold-light);
+}
+
+.dashboard-lower-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.application-monitor-row {
+  padding: 15px 0;
+  border-bottom: 1px solid #f0eee8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.application-monitor-row:last-child {
+  border-bottom: 0;
+}
+
+.application-monitor-row strong {
+  display: block;
+  font-size: 11px;
+}
+
+.application-monitor-row small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 9px;
+}
+
+.monitor-indicator {
+  font-size: 9px;
+  color: #9b7945;
+  background: #f5f0e5;
+  border-radius: 20px;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+.health-row {
+  padding: 13px 0;
+  border-bottom: 1px solid #f0eee8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.health-row:last-child {
+  border-bottom: 0;
+}
+
+.health-pending {
+  color: #9b7945;
+  font-size: 9px;
+  text-align: right;
+}
+
+.quick-actions-card {
+  margin-top: 20px;
+}
+
+.quick-actions-grid {
+  padding: 19px;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+
+.quick-action {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 17px 12px;
+  text-align: left;
+  transition: .2s;
+}
+
+.quick-action:hover {
+  border-color: var(--gold);
+  background: #fbf8f1;
+}
+
+.quick-action span {
+  display: block;
+  color: #a47f48;
+  font-size: 21px;
+  margin-bottom: 13px;
+}
+
+.quick-action strong {
+  display: block;
+  font-size: 10px;
+  color: var(--navy);
+}
+
+.quick-action small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.dashboard-footer {
+  margin-top: 27px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboard-footer strong {
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  color: var(--navy);
+  letter-spacing: 1px;
+}
+
+.dashboard-footer span,
+.dashboard-footer small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+@media(max-width: 1200px) {
+  .executive-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .platform-overview-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 850px) {
+  .welcome-decoration {
+    display: none;
+  }
+
+  .dashboard-lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 600px) {
+  .welcome-banner {
+    padding: 25px 19px;
+    min-height: auto;
+  }
+
+  .welcome-banner h1 {
+    font-size: 30px;
+  }
+
+  .executive-stats,
+  .secondary-stats,
+  .platform-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .quick-actions-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+    }
+
+
+<!-- PLATFORM MANAGEMENT -->
+<section class="page-section" id="view-platforms">
+  <div class="section-heading">
+    <span class="eyebrow">ECOSYSTEM CONTROL</span>
+    <h2>Platform Management</h2>
+    <p>Monitor and manage the digital platforms operating within the VANTAGE X ecosystem.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card">
+      <span class="status-pill status-pending">Integration pending</span>
+      <h3>Corporate Website</h3>
+      <p>Manage corporate information, public pages, announcements and website configuration.</p>
+      <small>Platform code: corporate</small>
+    </article>
+    <article class="management-card">
+      <span class="status-pill status-pending">Integration pending</span>
+      <h3>VANTAGE X COMMUNITY</h3>
+      <p>Oversee community accounts, posts, moderation, engagement and creator activity.</p>
+      <small>Platform code: community</small>
+    </article>
+    <article class="management-card">
+      <span class="status-pill status-pending">Integration pending</span>
+      <h3>Investor Portal</h3>
+      <p>Monitor investor registrations, investment enquiries and investor portal operations.</p>
+      <small>Platform code: investor</small>
+    </article>
+    <article class="management-card">
+      <span class="status-pill status-pending">Integration pending</span>
+      <h3>Client Portal</h3>
+      <p>Oversee client accounts, service requests, submitted applications and reviews.</p>
+      <small>Platform code: client</small>
+    </article>
+    <article class="management-card">
+      <span class="status-pill status-pending">Integration pending</span>
+      <h3>Partnership Portal</h3>
+      <p>Manage partnership enquiries, proposals, organisations and collaboration requests.</p>
+      <small>Platform code: partnership</small>
+    </article>
+    <article class="management-card">
+      <span class="status-pill status-pending">Protected administration</span>
+      <h3>Super Admin</h3>
+      <p>Control authorised administrators, platform permissions, security and system governance.</p>
+      <small>Platform code: super_admin</small>
+    </article>
+  </div>
+</section>
+
+<!-- GLOBAL USER MANAGEMENT -->
+<section class="page-section" id="view-users">
+  <div class="section-heading">
+    <span class="eyebrow">IDENTITY & ACCESS</span>
+    <h2>Global User Management</h2>
+    <p>Central visibility of user accounts across VANTAGE X platforms, while maintaining platform-specific access boundaries.</p>
+  </div>
+
+  <div class="module-stat-grid">
+    <div class="management-card"><span>Total registered users</span><strong>—</strong><small>Awaiting database connection</small></div>
+    <div class="management-card"><span>Active accounts</span><strong>—</strong><small>Awaiting database connection</small></div>
+    <div class="management-card"><span>Restricted accounts</span><strong>—</strong><small>Awaiting database connection</small></div>
+  </div>
+
+  <div class="management-card table-card">
+    <div class="module-toolbar">
+      <div><h3>Platform user directory</h3><p>Account records will appear here after integration.</p></div>
+      <span class="status-pill status-pending">Data connection pending</span>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>User</th><th>Username / Email</th><th>Platform</th><th>Account status</th><th>Registration date</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty-cell">No live user records loaded yet.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="page-section" id="view-applications">
+  <div class="section-heading">
+    <span class="eyebrow">REQUESTS & SUBMISSIONS</span>
+    <h2>Applications & Requests</h2>
+    <p>Central monitoring of incoming applications and requests, with review access governed by the relevant platform permissions.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Investor Applications</h3><p>Investor registration and investment-related submissions.</p><span class="status-pill status-pending">Awaiting connection</span></article>
+    <article class="management-card"><h3>Client Applications</h3><p>Client service requests and submitted client applications.</p><span class="status-pill status-pending">Awaiting connection</span></article>
+    <article class="management-card"><h3>Partnership Requests</h3><p>Business proposals, strategic partnerships and collaboration enquiries.</p><span class="status-pill status-pending">Awaiting connection</span></article>
+    <article class="management-card"><h3>General Enquiries</h3><p>Messages and enquiries submitted through the corporate website.</p><span class="status-pill status-pending">Awaiting connection</span></article>
+  </div>
+
+  <div class="management-card table-card">
+    <h3>Unified request register</h3>
+    <p>Live applications will be displayed here when the authorised data sources are connected.</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Reference</th><th>Applicant</th><th>Request type</th><th>Platform</th><th>Status</th><th>Date received</th></tr></thead>
+        <tbody><tr><td colspan="6" class="empty-cell">No live applications loaded yet.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE WEBSITE -->
+<section class="page-section" id="view-corporate">
+  <div class="section-heading">
+    <span class="eyebrow">PUBLIC PRESENCE</span>
+    <h2>Corporate Website Management</h2>
+    <p>Manage the official VANTAGE X GROUP LTD — Estates & Co. digital presence and corporate information.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Company Information</h3><p>Corporate identity, company overview, leadership information and contact details.</p></article>
+    <article class="management-card"><h3>Company Profile</h3><p>Manage the official company profile document and its public availability.</p></article>
+    <article class="management-card"><h3>Website Content</h3><p>Oversee public pages, announcements, updates and published information.</p></article>
+    <article class="management-card"><h3>Website Configuration</h3><p>Monitor website settings, integrations and platform connectivity.</p></article>
+  </div>
+
+  <div class="management-card">
+    <h3>Corporate identity</h3>
+    <div class="detail-list">
+      <div><span>Business name</span><strong>VANTAGE X GROUP LTD — Estates & Co.</strong></div>
+      <div><span>Tagline</span><strong>Building Value. Creating Opportunities.</strong></div>
+      <div><span>Head office location</span><strong>Kano State, Nigeria</strong></div>
+      <div><span>Website integration</span><span class="status-pill status-pending">Pending</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="page-section" id="view-community">
+  <div class="section-heading">
+    <span class="eyebrow">SOCIAL PLATFORM GOVERNANCE</span>
+    <h2>VANTAGE X COMMUNITY</h2>
+    <p>Administration and oversight of the VANTAGE X social and knowledge-sharing platform.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Community Members</h3><p>Membership records, account status and community access.</p></article>
+    <article class="management-card"><h3>Posts & Videos</h3><p>Content visibility, reports, publishing and platform standards.</p></article>
+    <article class="management-card"><h3>Moderation Centre</h3><p>Reported content, moderation decisions and review history.</p></article>
+    <article class="management-card"><h3>Creators & Businesses</h3><p>Creator tools, business profiles and approved platform privileges.</p></article>
+    <article class="management-card"><h3>Community Settings</h3><p>Community rules, discovery settings and platform configuration.</p></article>
+    <article class="management-card"><h3>Engagement Insights</h3><p>Member activity and content engagement analytics.</p></article>
+  </div>
+
+  <div class="management-card">
+    <h3>Community integration status</h3>
+    <p>The Community remains a separate platform with its own authentication, data and permissions. This dashboard will display authorised administrative information without bypassing its security policies.</p>
+    <span class="status-pill status-pending">Integration pending</span>
+  </div>
+</section>
+
+<!-- INVESTOR PORTAL -->
+<section class="page-section" id="view-investors">
+  <div class="section-heading">
+    <span class="eyebrow">INVESTOR RELATIONS</span>
+    <h2>Investor Portal Management</h2>
+    <p>Monitor investor portal operations while preserving the existing Investor Portal and its administration workflows.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Investor Directory</h3><p>View authorised investor profiles and account information.</p></article>
+    <article class="management-card"><h3>Investor Applications</h3><p>Monitor submissions and review progress.</p></article>
+    <article class="management-card"><h3>Investment Projects</h3><p>Monitor project information made available to investors.</p></article>
+    <article class="management-card"><h3>Investor Communications</h3><p>Oversee investor announcements and authorised communications.</p></article>
+  </div>
+
+  <div class="management-card">
+    <h3>Investor Portal connection</h3>
+    <p>The existing Investor Portal and its current admin workflows will remain in place. Super Admin integration will be added without replacing them.</p>
+    <span class="status-pill status-pending">Integration pending</span>
+  </div>
+</section>
+
+<!-- CLIENT PORTAL -->
+<section class="page-section" id="view-clients">
+  <div class="section-heading">
+    <span class="eyebrow">CLIENT SERVICES</span>
+    <h2>Client Portal Management</h2>
+    <p>Oversee client services, profiles, applications, submitted documents and service requests.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Client Directory</h3><p>Authorised client profiles and account records.</p></article>
+    <article class="management-card"><h3>Client Applications</h3><p>Submitted applications, review stages and decisions.</p></article>
+    <article class="management-card"><h3>Client Documents</h3><p>Document submission and access oversight under existing storage policies.</p></article>
+    <article class="management-card"><h3>Client Reviews</h3><p>Review records, feedback and service history.</p></article>
+  </div>
+
+  <div class="management-card">
+    <h3>Client Portal connection</h3>
+    <p>Client records and private documents will only be accessible to administrators with the appropriate client-platform permissions.</p>
+    <span class="status-pill status-pending">Integration pending</span>
+  </div>
+</section>
+
+<!-- PARTNERSHIP PORTAL -->
+<section class="page-section" id="view-partnerships">
+  <div class="section-heading">
+    <span class="eyebrow">STRATEGIC COLLABORATION</span>
+    <h2>Partnership Portal Management</h2>
+    <p>Manage the partnership ecosystem, business proposals and strategic collaboration requests.</p>
+  </div>
+
+  <div class="management-grid">
+    <article class="management-card"><h3>Partner Directory</h3><p>Approved partner organisations and authorised contact profiles.</p></article>
+    <article class="management-card"><h3>Partnership Applications</h3><p>Incoming partnership proposals and their review progress.</p></article>
+    <article class="management-card"><h3>Collaboration Projects</h3><p>Partnership-related initiatives and project information.</p></article>
+    <article class="management-card"><h3>Partner Communications</h3><p>Official correspondence and partnership announcements.</p></article>
+  </div>
+
+  <div class="management-card">
+    <h3>Partnership Portal connection</h3>
+    <p>Partnership administration will be connected through its own platform-scoped access controls.</p>
+    <span class="status-pill status-pending">Integration pending</span>
+  </div>
+</section>
+
+  </div>
+
+</main>
+    
+
+</div>
+</body>
+</html>
