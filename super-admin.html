@@ -2739,6 +2739,23 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
 
+// Verify actual Super Admin platform permission.
+const {
+  data: canViewSystem,
+  error: permissionError
+} = await window.vxSupabase.rpc(
+  "vx_super_admin_has_permission",
+  {
+    p_permission_code: "view_system"
+  }
+);
+
+if (permissionError || canViewSystem !== true) {
+  console.error("Super Admin permission check failed:", permissionError);
+  denyAccess("Your account does not have verified Super Admin access.");
+  return;
+      }
+    
     // Access check passed.
     if (dashboard) {
       dashboard.style.display = "flex";
@@ -2755,6 +2772,44 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 });
 </script>
+
+  
+<script>
+/* VANTAGE X SUPER ADMIN PERMISSION CONTROLLER */
+
+window.VX_CEO_PERMISSIONS = [
+  "manage_administrators",
+  "manage_permissions",
+  "manage_platforms",
+  "manage_security",
+  "manage_users",
+  "view_audit_logs",
+  "view_system"
+];
+
+window.vxHasPermission = async function (permissionCode) {
+  if (!window.vxSupabase) return false;
+
+  if (!window.VX_CEO_PERMISSIONS.includes(permissionCode)) {
+    return false;
+  }
+
+  const { data, error } = await window.vxSupabase.rpc(
+    "vx_super_admin_has_permission",
+    {
+      p_permission_code: permissionCode
+    }
+  );
+
+  if (error) {
+    console.error("Permission verification failed:", error);
+    return false;
+  }
+
+  return data === true;
+};
+</script>
+
   
 </body>
 </html>
