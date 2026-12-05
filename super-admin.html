@@ -1,6 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="en">
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -547,6 +550,336 @@
         padding-left: 7px;
       }
     }
+
+    
+/* =========================================
+   VANTAGE X SUPER ADMIN
+   MANAGEMENT PAGE DESIGN SYSTEM
+========================================= */
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading .eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 4vw, 34px);
+  margin: 0 0 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 760px;
+  margin: 0;
+}
+
+/* Management card layouts */
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.management-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.management-grid .management-card {
+  margin-bottom: 0;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.management-grid .management-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(9, 23, 37, .11);
+}
+
+.management-card h3 {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 12px 0 9px;
+}
+
+.management-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 13px;
+}
+
+.management-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* Status indicators */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  line-height: 1.4;
+}
+
+.status-pending {
+  color: #85652e;
+  background: #f6efdf;
+  border: 1px solid #ead9b5;
+}
+
+/* Statistics */
+
+.module-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.module-stat-grid .management-card {
+  margin: 0;
+}
+
+.module-stat-grid .management-card > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.module-stat-grid .management-card strong {
+  display: block;
+  color: var(--navy);
+  font-size: 29px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* Tables */
+
+.table-card {
+  overflow: hidden;
+}
+
+.table-card h3 {
+  margin-top: 0;
+}
+
+.module-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.module-toolbar h3 {
+  margin: 0 0 7px;
+}
+
+.module-toolbar p {
+  margin: 0;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f5f3ed;
+  color: var(--navy);
+  padding: 15px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+.data-table td {
+  color: var(--text);
+  padding: 16px 13px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--muted) !important;
+  padding: 30px 15px !important;
+  line-height: 1.7;
+}
+
+/* Company identity information */
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 15px;
+}
+
+.detail-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-list > div:last-child {
+  border-bottom: none;
+}
+
+.detail-list span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.detail-list strong {
+  color: var(--navy);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Security principles */
+
+.security-principles {
+  padding-left: 20px;
+  margin: 15px 0 20px;
+}
+
+.security-principles li {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 9px;
+}
+
+.security-principles li::marker {
+  color: var(--gold);
+}
+
+/* Management page spacing */
+
+.page-section {
+  animation: pageFadeIn .25s ease;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .module-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .management-card {
+    padding: 19px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .management-grid,
+  .module-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .management-card {
+    padding: 18px;
+    border-radius: 13px;
+  }
+
+  .detail-list > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .detail-list strong {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .module-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .data-table {
+    min-width: 600px;
+  }
+      }
+  
   </style>
 </head>
 
@@ -2189,5 +2522,239 @@
     
 
 </div>
+
+  
+<script>
+/* =========================================
+   VANTAGE X SUPER ADMIN
+   NAVIGATION ENGINE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const pageHeading = document.getElementById("pageHeading");
+
+  const navigationButtons = document.querySelectorAll(".nav-link");
+  const pageSections = document.querySelectorAll(".page-section");
+
+  const pageTitles = {
+    overview: "Executive Overview",
+    platforms: "Platform Management",
+    users: "Global User Management",
+    applications: "Applications & Requests",
+    corporate: "Corporate Website",
+    community: "VANTAGE X COMMUNITY",
+    investors: "Investor Portal",
+    clients: "Client Portal",
+    partnerships: "Partnership Portal",
+    projects: "Projects & Properties",
+    moderation: "Content Moderation",
+    messages: "Communications Centre",
+    documents: "Documents & Storage",
+    analytics: "Executive Analytics",
+    visitors: "Website Visitors",
+    reports: "Reports & Exports",
+    administrators: "Administrator Management",
+    permissions: "Roles & Permissions",
+    security: "Security Centre",
+    audit: "Audit & Activity Logs",
+    settings: "System Settings"
+  };
+
+  function openPage(viewName) {
+    const targetSection = document.getElementById("view-" + viewName);
+
+    if (!targetSection) {
+      console.warn("VANTAGE X: Page not found:", viewName);
+      return;
+    }
+
+    pageSections.forEach(function (section) {
+      section.classList.remove("active");
+    });
+
+    targetSection.classList.add("active");
+
+    navigationButtons.forEach(function (button) {
+      button.classList.toggle(
+        "active",
+        button.dataset.view === viewName
+      );
+    });
+
+    if (pageHeading) {
+      pageHeading.textContent =
+        pageTitles[viewName] || "VANTAGE X Administration";
+    }
+
+    if (sidebar) {
+      sidebar.classList.remove("open");
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  navigationButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const viewName = button.dataset.view;
+
+      if (viewName) {
+        openPage(viewName);
+      }
+    });
+  });
+
+  /* Dashboard quick navigation */
+
+  document.querySelectorAll("[data-go]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const viewName = button.dataset.go;
+
+      if (viewName) {
+        openPage(viewName);
+      }
+    });
+  });
+
+  /* Mobile sidebar */
+
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+    });
+  }
+
+  /* Close sidebar when clicking outside it */
+
+  document.addEventListener("click", function (event) {
+    if (!sidebar || !menuToggle) return;
+
+    const clickedInsideSidebar = sidebar.contains(event.target);
+    const clickedMenuButton = menuToggle.contains(event.target);
+
+    if (
+      window.innerWidth <= 760 &&
+      sidebar.classList.contains("open") &&
+      !clickedInsideSidebar &&
+      !clickedMenuButton
+    ) {
+      sidebar.classList.remove("open");
+    }
+  });
+
+  /* Initial page */
+
+  openPage("overview");
+
+});
+    </script>
+
+  
+<script>
+/* VANTAGE X SUPABASE CONNECTION */
+
+const VX_SUPABASE_URL =
+  "https://hwpxxbscoscumkmoqjgs.supabase.co";
+
+const VX_SUPABASE_ANON_KEY =
+  "sb_publishable_AO9n1jSq-xCpG21VhpzWkQ_n4zNpMuv";
+
+if (!window.supabase) {
+  console.error("Supabase library could not be loaded.");
+} else {
+  window.vxSupabase = window.supabase.createClient(
+    VX_SUPABASE_URL,
+    VX_SUPABASE_ANON_KEY
+  );
+
+  console.log("VANTAGE X Supabase client initialized.");
+}
+</script>
+
+  
+<script>
+/* VANTAGE X SUPER ADMIN ACCESS GATE */
+
+document.addEventListener("DOMContentLoaded", async function () {
+  const dashboard = document.querySelector(".app-layout");
+
+  // Keep the dashboard hidden until access is checked.
+  if (dashboard) {
+    dashboard.style.display = "none";
+  }
+
+  function denyAccess(message, redirect = false) {
+    alert(message);
+
+    if (redirect) {
+      window.location.href = "admin.html";
+    }
+  }
+
+  if (!window.vxSupabase) {
+    denyAccess("The security connection could not be established. Please try again.");
+    return;
+  }
+
+  try {
+    // Check whether the visitor has an authenticated session.
+    const {
+      data: { session },
+      error: sessionError
+    } = await window.vxSupabase.auth.getSession();
+
+    if (sessionError || !session) {
+      denyAccess(
+        "Please sign in through the existing VANTAGE X administration system.",
+        true
+      );
+      return;
+    }
+
+    // Retrieve the signed-in user's administrator profile.
+    const {
+      data: adminProfile,
+      error: profileError
+    } = await window.vxSupabase
+      .from("admin_profiles")
+      .select("user_id, full_name, role, is_active")
+      .eq("user_id", session.user.id)
+      .maybeSingle();
+
+    if (profileError || !adminProfile) {
+      denyAccess("Administrator profile not found. Access denied.");
+      return;
+    }
+
+    // Only an active CEO profile may enter this dashboard.
+    if (
+      adminProfile.role !== "CEO" ||
+      adminProfile.is_active !== true
+    ) {
+      denyAccess("This dashboard is restricted to an active CEO account.");
+      return;
+    }
+
+    // Access check passed.
+    if (dashboard) {
+      dashboard.style.display = "flex";
+    }
+
+    console.log(
+      "VANTAGE X Super Admin access verified:",
+      adminProfile.full_name
+    );
+
+  } catch (error) {
+    console.error("Super Admin access check failed:", error);
+    denyAccess("An unexpected security error occurred. Access was not granted.");
+  }
+});
+</script>
+  
 </body>
 </html>
