@@ -3938,35 +3938,127 @@ document.addEventListener("DOMContentLoaded", async function () {
     text-align:center;
   `;
 
-  screen.innerHTML = `
-    <div style="max-width:480px;width:100%">
-      <div style="
-        color:#c5a36a;
-        letter-spacing:3px;
+  
+screen.innerHTML = `
+  <div style="
+    max-width:430px;
+    width:100%;
+    padding:35px 28px;
+    background:#102337;
+    border:1px solid rgba(197,163,106,.35);
+    border-radius:18px;
+    box-shadow:0 25px 80px rgba(0,0,0,.45);
+  ">
+    <div style="
+      color:#c5a36a;
+      letter-spacing:3px;
+      font-size:12px;
+      margin-bottom:25px;
+    ">VANTAGE X GROUP LTD</div>
+
+    <div style="
+      width:58px;
+      height:58px;
+      margin:0 auto 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid #c5a36a;
+      border-radius:50%;
+      color:#c5a36a;
+      font-size:25px;
+    ">◆</div>
+
+    <h1 style="font-size:25px;margin-bottom:10px">
+      Private Command Centre
+    </h1>
+
+    <p style="
+      color:#aebbc8;
+      line-height:1.7;
+      font-size:13px;
+      margin-bottom:25px;
+    ">
+      Restricted executive access.
+      Verify your identity to continue.
+    </p>
+
+    <form id="vxReauthForm" style="text-align:left">
+
+      <label style="display:block;margin-bottom:8px">
+        Email Address
+      </label>
+
+      <input
+        id="vxReauthEmail"
+        type="email"
+        autocomplete="username"
+        required
+        placeholder="CEO email address"
+        style="
+          width:100%;
+          box-sizing:border-box;
+          padding:14px;
+          margin-bottom:18px;
+          background:#091725;
+          color:#fff;
+          border:1px solid #425365;
+          border-radius:8px;
+        "
+      >
+
+      <label style="display:block;margin-bottom:8px">
+        Password
+      </label>
+
+      <input
+        id="vxReauthPassword"
+        type="password"
+        autocomplete="current-password"
+        required
+        placeholder="Enter your password"
+        style="
+          width:100%;
+          box-sizing:border-box;
+          padding:14px;
+          margin-bottom:20px;
+          background:#091725;
+          color:#fff;
+          border:1px solid #425365;
+          border-radius:8px;
+        "
+      >
+
+      <button
+        type="submit"
+        style="
+          width:100%;
+          padding:15px;
+          background:#c5a36a;
+          color:#091725;
+          border:0;
+          border-radius:8px;
+          font-weight:bold;
+          cursor:pointer;
+        "
+      >
+        VERIFY & ENTER COMMAND CENTRE
+      </button>
+
+      <p id="vxReauthMessage" style="
+        color:#c4ccd3;
+        text-align:center;
         font-size:13px;
-        margin-bottom:22px;
-      ">VANTAGE X GROUP LTD</div>
-
-      <h1 style="font-size:27px">
-        Super Admin Access
-      </h1>
-
-      <p id="vxAccessMessage"
-         style="color:#c4ccd3;line-height:1.8">
-        Preparing secure access verification...
+        line-height:1.6;
+        margin-top:18px;
+      ">
+        Secure authentication required.
       </p>
 
-      <div id="vxAccessSpinner" style="
-        width:35px;
-        height:35px;
-        border:3px solid #425365;
-        border-top-color:#c5a36a;
-        border-radius:50%;
-        margin:25px auto;
-        animation:vxAccessSpin 1s linear infinite;
-      "></div>
-    </div>
-  `;
+    </form>
+  </div>
+`;
+  
 
   document.body.appendChild(screen);
 
