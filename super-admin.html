@@ -3914,14 +3914,18 @@ document.addEventListener("DOMContentLoaded", function () {
    VANTAGE X SUPER ADMIN ACCESS CONTROL
    CLEAN REPLACEMENT
 ========================================= */
+    
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", async function () {
-
+  // Keep the dashboard hidden until authentication succeeds.
   const dashboard = document.querySelector(".app-layout");
 
-  // Display a visible verification screen.
-  const screen = document.createElement("div");
+  if (dashboard) {
+    dashboard.style.display = "none";
+  }
 
+  // Create the private login screen.
+  const screen = document.createElement("div");
   screen.id = "vxAccessScreen";
 
   screen.style.cssText = `
@@ -3932,293 +3936,314 @@ document.addEventListener("DOMContentLoaded", async function () {
     align-items:center;
     justify-content:center;
     padding:25px;
+    overflow-y:auto;
     background:#091725;
     color:#f7f5ef;
     font-family:Arial,sans-serif;
     text-align:center;
   `;
 
-  
-screen.innerHTML = `
-  <div style="
-    max-width:430px;
-    width:100%;
-    padding:35px 28px;
-    background:#102337;
-    border:1px solid rgba(197,163,106,.35);
-    border-radius:18px;
-    box-shadow:0 25px 80px rgba(0,0,0,.45);
-  ">
+  screen.innerHTML = `
     <div style="
-      color:#c5a36a;
-      letter-spacing:3px;
-      font-size:12px;
-      margin-bottom:25px;
-    ">VANTAGE X GROUP LTD</div>
-
-    <div style="
-      width:58px;
-      height:58px;
-      margin:0 auto 20px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      border:1px solid #c5a36a;
-      border-radius:50%;
-      color:#c5a36a;
-      font-size:25px;
-    ">◆</div>
-
-    <h1 style="font-size:25px;margin-bottom:10px">
-      Private Command Centre
-    </h1>
-
-    <p style="
-      color:#aebbc8;
-      line-height:1.7;
-      font-size:13px;
-      margin-bottom:25px;
+      max-width:430px;
+      width:100%;
+      padding:35px 28px;
+      box-sizing:border-box;
+      background:#102337;
+      border:1px solid rgba(197,163,106,.35);
+      border-radius:18px;
+      box-shadow:0 25px 80px rgba(0,0,0,.45);
     ">
-      Restricted executive access.
-      Verify your identity to continue.
-    </p>
+      <div style="
+        color:#c5a36a;
+        letter-spacing:3px;
+        font-size:12px;
+        margin-bottom:25px;
+      ">VANTAGE X GROUP LTD</div>
 
-    <form id="vxReauthForm" style="text-align:left">
+      <div style="
+        width:58px;
+        height:58px;
+        margin:0 auto 20px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border:1px solid #c5a36a;
+        border-radius:50%;
+        color:#c5a36a;
+        font-size:25px;
+      ">◆</div>
 
-      <label style="display:block;margin-bottom:8px">
-        Email Address
-      </label>
+      <h1 style="font-size:25px;margin-bottom:10px">
+        Private Command Centre
+      </h1>
 
-      <input
-        id="vxReauthEmail"
-        type="email"
-        autocomplete="username"
-        required
-        placeholder="CEO email address"
-        style="
-          width:100%;
-          box-sizing:border-box;
-          padding:14px;
-          margin-bottom:18px;
-          background:#091725;
-          color:#fff;
-          border:1px solid #425365;
-          border-radius:8px;
-        "
-      >
-
-      <label style="display:block;margin-bottom:8px">
-        Password
-      </label>
-
-      <input
-        id="vxReauthPassword"
-        type="password"
-        autocomplete="current-password"
-        required
-        placeholder="Enter your password"
-        style="
-          width:100%;
-          box-sizing:border-box;
-          padding:14px;
-          margin-bottom:20px;
-          background:#091725;
-          color:#fff;
-          border:1px solid #425365;
-          border-radius:8px;
-        "
-      >
-
-      <button
-        type="submit"
-        style="
-          width:100%;
-          padding:15px;
-          background:#c5a36a;
-          color:#091725;
-          border:0;
-          border-radius:8px;
-          font-weight:bold;
-          cursor:pointer;
-        "
-      >
-        VERIFY & ENTER COMMAND CENTRE
-      </button>
-
-      <p id="vxReauthMessage" style="
-        color:#c4ccd3;
-        text-align:center;
+      <p style="
+        color:#aebbc8;
+        line-height:1.7;
         font-size:13px;
-        line-height:1.6;
-        margin-top:18px;
+        margin-bottom:25px;
       ">
-        Secure authentication required.
+        Restricted executive access.
+        Verify your identity to continue.
       </p>
 
-    </form>
-  </div>
-`;
-  
+      <form id="vxReauthForm" style="text-align:left">
+
+        <label style="display:block;margin-bottom:8px">
+          Email Address
+        </label>
+
+        <input
+          id="vxReauthEmail"
+          type="email"
+          autocomplete="username"
+          required
+          placeholder="CEO email address"
+          style="
+            width:100%;
+            box-sizing:border-box;
+            padding:14px;
+            margin-bottom:18px;
+            background:#091725;
+            color:#fff;
+            border:1px solid #425365;
+            border-radius:8px;
+          "
+        >
+
+        <label style="display:block;margin-bottom:8px">
+          Password
+        </label>
+
+        <input
+          id="vxReauthPassword"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Enter your password"
+          style="
+            width:100%;
+            box-sizing:border-box;
+            padding:14px;
+            margin-bottom:20px;
+            background:#091725;
+            color:#fff;
+            border:1px solid #425365;
+            border-radius:8px;
+          "
+        >
+
+        <button
+          id="vxReauthButton"
+          type="submit"
+          style="
+            width:100%;
+            padding:15px;
+            background:#c5a36a;
+            color:#091725;
+            border:0;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;
+          "
+        >
+          VERIFY & ENTER COMMAND CENTRE
+        </button>
+
+        <p id="vxReauthMessage" style="
+          color:#c4ccd3;
+          text-align:center;
+          font-size:13px;
+          line-height:1.6;
+          margin-top:18px;
+        ">
+          Secure authentication required.
+        </p>
+
+      </form>
+    </div>
+  `;
 
   document.body.appendChild(screen);
 
-  const style = document.createElement("style");
+  const form = document.getElementById("vxReauthForm");
+  const emailInput = document.getElementById("vxReauthEmail");
+  const passwordInput = document.getElementById("vxReauthPassword");
+  const message = document.getElementById("vxReauthMessage");
+  const button = document.getElementById("vxReauthButton");
 
-  style.textContent = `
-    @keyframes vxAccessSpin {
-      to { transform:rotate(360deg); }
-    }
-  `;
+  let verificationInProgress = false;
+  let dashboardUnlocked = false;
 
-  document.head.appendChild(style);
-
-  function showMessage(message, failed = false) {
-    document.getElementById("vxAccessMessage").textContent = message;
-
-    const spinner = document.getElementById("vxAccessSpinner");
-
-    if (spinner) {
-      spinner.style.display = failed ? "none" : "block";
-    }
+  function showMessage(text, failed = false) {
+    message.textContent = text;
+    message.style.color = failed ? "#ff9999" : "#c4ccd3";
   }
 
-  function stopWithError(message) {
-    showMessage(message, true);
-    console.error("VANTAGE X access:", message);
-  }
-
-  try {
-
-    // STEP 1: Check Supabase connection.
-    if (!window.vxSupabase) {
-      throw new Error(
-        "Supabase connection is unavailable. Check Part 9."
-      );
-    }
-
-    showMessage("Checking your administrator session...");
-
-    // STEP 2: Check authenticated user.
-    const {
-      data: sessionData,
-      error: sessionError
-    } = await window.vxSupabase.auth.getSession();
-
-    if (sessionError) {
-      throw sessionError;
-    }
-
-    const session = sessionData.session;
-
-    if (!session || !session.user) {
-      stopWithError(
-        "No active login session. Please sign in through the authorised VANTAGE X administrator login."
-      );
-      return;
-    }
-
-    showMessage("Verifying your CEO administrator profile...");
-
-    // STEP 3: Check CEO administrator profile.
-    const {
-      data: profile,
-      error: profileError
-    } = await window.vxSupabase
-      .from("admin_profiles")
-      .select("user_id, full_name, role, is_active")
-      .eq("user_id", session.user.id)
-      .maybeSingle();
-
-    if (profileError) {
-      throw profileError;
-    }
-
-    if (
-      !profile ||
-      profile.role !== "CEO" ||
-      profile.is_active !== true
-    ) {
-      stopWithError(
-        "Access denied. An active CEO administrator profile is required."
-      );
-      return;
-    }
-
-    showMessage("Checking Super Admin database permissions...");
-
-    // STEP 4: Verify database permission.
-    const {
-      data: permitted,
-      error: permissionError
-    } = await window.vxSupabase.rpc(
-      "vx_super_admin_has_permission",
-      {
-        p_permission_code: "view_system"
-      }
-    );
-
-    if (permissionError) {
-      throw permissionError;
-    }
-
-    if (permitted !== true) {
-      stopWithError(
-        "Access denied. The required view_system permission was not confirmed."
-      );
-      return;
-    }
-
-      // STEP 5: Authorise the verified CEO.
-    window.vxSuperAdmin = {
-      user: session.user,
-      profile: profile,
-      authorized: true
-    };
-
-    document.body.classList.add("vx-authorized");
-
+  function lockDashboard() {
     if (dashboard) {
-      dashboard.style.display = "";
+      dashboard.style.display = "none";
     }
 
-    screen.remove();
+    document.body.classList.remove("vx-authorized");
 
-    console.log(
-      "VANTAGE X Super Admin access successfully verified."
-    );
+    dashboardUnlocked = false;
 
-    // STEP 6: Lock the dashboard when the browser is minimised
-    // or the user switches away from this page.
-    let dashboardLocked = false;
+    emailInput.value = "";
+    passwordInput.value = "";
 
-    async function lockSuperAdmin() {
-      if (dashboardLocked) return;
+    button.disabled = false;
+    button.textContent = "VERIFY & ENTER COMMAND CENTRE";
 
-      dashboardLocked = true;
+    screen.style.display = "flex";
+
+    showMessage("Your private dashboard is locked. Sign in to continue.");
+
+    console.log("VANTAGE X Super Admin dashboard locked.");
+  }
+
+  // Always require fresh credentials when this page opens.
+  lockDashboard();
+
+  // Authenticate and verify the CEO.
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (verificationInProgress) return;
+
+    verificationInProgress = true;
+    button.disabled = true;
+    button.textContent = "VERIFYING...";
+    
+    try {
+
+      if (!window.vxSupabase) {
+        throw new Error("Supabase connection is unavailable. Check Part 9.");
+      }
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        throw new Error("Enter your email address and password.");
+      }
+
+      showMessage("Authenticating your credentials...");
+
+      const { data: loginData, error: loginError } =
+        await window.vxSupabase.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+      if (loginError) throw loginError;
+
+      if (!loginData.user) {
+        throw new Error("Authentication could not be completed.");
+      }
+
+      showMessage("Verifying CEO administrator profile...");
+
+      const {
+        data: profile,
+        error: profileError
+      } = await window.vxSupabase
+        .from("admin_profiles")
+        .select("user_id, full_name, role, is_active")
+        .eq("user_id", loginData.user.id)
+        .maybeSingle();
+
+      if (profileError) throw profileError;
+
+      if (
+        !profile ||
+        profile.role !== "CEO" ||
+        profile.is_active !== true
+      ) {
+        await window.vxSupabase.auth.signOut();
+
+        throw new Error(
+          "Access denied. An active CEO administrator account is required."
+        );
+      }
+
+      showMessage("Checking Super Admin permissions...");
+
+      const {
+        data: permitted,
+        error: permissionError
+      } = await window.vxSupabase.rpc(
+        "vx_super_admin_has_permission",
+        {
+          p_permission_code: "view_system"
+        }
+      );
+
+      if (permissionError) throw permissionError;
+
+      if (permitted !== true) {
+        await window.vxSupabase.auth.signOut();
+
+        throw new Error(
+          "Access denied. Super Admin permission was not confirmed."
+        );
+      }
+
+      // All security checks passed.
+      window.vxSuperAdmin = {
+        user: loginData.user,
+        profile: profile,
+        authorized: true
+      };
+
+      dashboardUnlocked = true;
+
+      document.body.classList.add("vx-authorized");
 
       if (dashboard) {
-        dashboard.style.display = "none";
+        dashboard.style.display = "";
       }
 
-      document.body.classList.remove("vx-authorized");
+      screen.style.display = "none";
 
-      window.vxSuperAdmin.authorized = false;
+      passwordInput.value = "";
 
-      await window.vxSupabase.auth.signOut();
+      console.log(
+        "VANTAGE X Super Admin access successfully verified."
+      );
 
-      window.location.reload();
+    } catch (error) {
+
+      console.error("Super Admin verification failed:", error);
+
+      lockDashboard();
+
+      showMessage(
+        error.message || "Verification failed. Please try again.",
+        true
+      );
+
+    } finally {
+
+      verificationInProgress = false;
+
+      if (!dashboardUnlocked) {
+        button.disabled = false;
+        button.textContent = "VERIFY & ENTER COMMAND CENTRE";
+      }
+
     }
+  });
 
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden") {
-        lockSuperAdmin();
-      }
-    });
+  // Lock the dashboard when the browser tab becomes hidden.
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && dashboardUnlocked) {
+      lockDashboard();
+    }
+  });
 
-    window.addEventListener("pagehide", function () {
-      lockSuperAdmin();
-    });
-    
+});
 </script>
   
 <script>
