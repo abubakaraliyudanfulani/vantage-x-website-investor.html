@@ -4076,7 +4076,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
 
-    // STEP 5: Allow access only after all checks pass.
+      // STEP 5: Authorise the verified CEO.
     window.vxSuperAdmin = {
       user: session.user,
       profile: profile,
@@ -4095,21 +4095,38 @@ document.addEventListener("DOMContentLoaded", async function () {
       "VANTAGE X Super Admin access successfully verified."
     );
 
-  } catch (error) {
+    // STEP 6: Lock the dashboard when the browser is minimised
+    // or the user switches away from this page.
+    let dashboardLocked = false;
 
-    console.error(
-      "VANTAGE X Super Admin verification failed:",
-      error
-    );
+    async function lockSuperAdmin() {
+      if (dashboardLocked) return;
 
-    stopWithError(
-      "Verification failed: " +
-      (error.message || "Unknown system error.")
-    );
+      dashboardLocked = true;
 
-  }
+      if (dashboard) {
+        dashboard.style.display = "none";
+      }
 
-});
+      document.body.classList.remove("vx-authorized");
+
+      window.vxSuperAdmin.authorized = false;
+
+      await window.vxSupabase.auth.signOut();
+
+      window.location.reload();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        lockSuperAdmin();
+      }
+    });
+
+    window.addEventListener("pagehide", function () {
+      lockSuperAdmin();
+    });
+    
 </script>
   
 <script>
