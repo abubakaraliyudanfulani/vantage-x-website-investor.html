@@ -3912,158 +3912,151 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 /* =========================================
    VANTAGE X SUPER ADMIN ACCESS CONTROL
+   CLEAN REPLACEMENT
 ========================================= */
 
-(async function () {
+document.addEventListener("DOMContentLoaded", async function () {
+
   const dashboard = document.querySelector(".app-layout");
 
-  // Keep the dashboard hidden while access is checked.
-  if (dashboard) {
-    dashboard.style.display = "none";
+  // Display a visible verification screen.
+  const screen = document.createElement("div");
 
-document.body.style.background = "#091725";
-  }
+  screen.id = "vxAccessScreen";
 
-  // Create a temporary access-screen message.
-  const accessScreen = document.createElement("div");
-  accessScreen.id = "vxAccessScreen";
-
-  accessScreen.style.cssText = `
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: #091725;
-    color: #f7f5ef;
-    font-family: Arial, sans-serif;
-    text-align: center;
+  screen.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:#091725;
+    color:#f7f5ef;
+    font-family:Arial,sans-serif;
+    text-align:center;
   `;
 
-  accessScreen.innerHTML = `
-    <div style="max-width:480px">
+  screen.innerHTML = `
+    <div style="max-width:480px;width:100%">
       <div style="
         color:#c5a36a;
-        font-size:13px;
         letter-spacing:3px;
-        margin-bottom:18px;
+        font-size:13px;
+        margin-bottom:22px;
       ">VANTAGE X GROUP LTD</div>
 
-      <h1 style="font-size:27px;margin-bottom:12px">
-        Verifying Administrator Access
+      <h1 style="font-size:27px">
+        Super Admin Access
       </h1>
 
-      <p style="color:#c4ccd3;line-height:1.7">
-        Please wait while we securely verify your identity
-        and Super Admin permissions.
+      <p id="vxAccessMessage"
+         style="color:#c4ccd3;line-height:1.8">
+        Preparing secure access verification...
       </p>
 
-      <div style="
-        width:34px;height:34px;
+      <div id="vxAccessSpinner" style="
+        width:35px;
+        height:35px;
         border:3px solid #425365;
         border-top-color:#c5a36a;
         border-radius:50%;
         margin:25px auto;
-        animation:vxSpin 1s linear infinite;
+        animation:vxAccessSpin 1s linear infinite;
       "></div>
-
-      <p id="vxAccessMessage" style="color:#dfc391">
-        Checking your session...
-      </p>
     </div>
   `;
 
-  const animationStyle = document.createElement("style");
-  animationStyle.textContent = `
-    @keyframes vxSpin {
-      to { transform: rotate(360deg); }
+  document.body.appendChild(screen);
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    @keyframes vxAccessSpin {
+      to { transform:rotate(360deg); }
     }
   `;
 
-  document.head.appendChild(animationStyle);
-  document.body.appendChild(accessScreen);
-  accessScreen.style.display = "flex";
-accessScreen.style.visibility = "visible";
-accessScreen.style.opacity = "1";
+  document.head.appendChild(style);
 
-  function showAccessMessage(message) {
-    const messageElement =
-      document.getElementById("vxAccessMessage");
+  function showMessage(message, failed = false) {
+    document.getElementById("vxAccessMessage").textContent = message;
 
-    if (messageElement) {
-      messageElement.textContent = message;
+    const spinner = document.getElementById("vxAccessSpinner");
+
+    if (spinner) {
+      spinner.style.display = failed ? "none" : "block";
     }
   }
 
-  function denyAccess(message) {
-    showAccessMessage(message);
-
-    const spinner = accessScreen.querySelector("div div");
-
-    if (spinner) {
-      spinner.style.display = "none";
-    }
-
-    const explanation = document.createElement("p");
-    explanation.style.cssText =
-      "color:#c4ccd3;line-height:1.7;margin-top:20px";
-
-    explanation.textContent =
-      "The command centre has not been opened. Please use the authorised VANTAGE X sign-in process or contact the system administrator.";
-
-    accessScreen.querySelector("div").appendChild(explanation);
+  function stopWithError(message) {
+    showMessage(message, true);
+    console.error("VANTAGE X access:", message);
   }
 
   try {
+
+    // STEP 1: Check Supabase connection.
     if (!window.vxSupabase) {
-      throw new Error("Supabase connection is unavailable.");
+      throw new Error(
+        "Supabase connection is unavailable. Check Part 9."
+      );
     }
 
-    // 1. Confirm authenticated session.
+    showMessage("Checking your administrator session...");
+
+    // STEP 2: Check authenticated user.
     const {
       data: sessionData,
       error: sessionError
     } = await window.vxSupabase.auth.getSession();
 
-    if (sessionError) throw sessionError;
+    if (sessionError) {
+      throw sessionError;
+    }
 
     const session = sessionData.session;
 
     if (!session || !session.user) {
-      denyAccess("No active administrator session was found.");
+      stopWithError(
+        "No active login session. Please sign in through the authorised VANTAGE X administrator login."
+      );
       return;
     }
 
-    const userId = session.user.id;
+    showMessage("Verifying your CEO administrator profile...");
 
-    showAccessMessage("Verifying CEO administrator profile...");
-
-    // 2. Verify the administrator profile.
+    // STEP 3: Check CEO administrator profile.
     const {
-      data: adminProfile,
+      data: profile,
       error: profileError
     } = await window.vxSupabase
       .from("admin_profiles")
       .select("user_id, full_name, role, is_active")
-      .eq("user_id", userId)
+      .eq("user_id", session.user.id)
       .maybeSingle();
 
-    if (profileError) throw profileError;
+    if (profileError) {
+      throw profileError;
+    }
 
     if (
-      !adminProfile ||
-      adminProfile.role !== "CEO" ||
-      adminProfile.is_active !== true
+      !profile ||
+      profile.role !== "CEO" ||
+      profile.is_active !== true
     ) {
-      denyAccess("Your account is not authorised as an active CEO administrator.");
+      stopWithError(
+        "Access denied. An active CEO administrator profile is required."
+      );
       return;
     }
 
-    showAccessMessage("Verifying Super Admin permissions...");
+    showMessage("Checking Super Admin database permissions...");
 
-    // 3. Verify the database permission.
+    // STEP 4: Verify database permission.
     const {
-      data: hasPermission,
+      data: permitted,
       error: permissionError
     } = await window.vxSupabase.rpc(
       "vx_super_admin_has_permission",
@@ -4072,15 +4065,23 @@ accessScreen.style.opacity = "1";
       }
     );
 
-    if (permissionError) throw permissionError;
+    if (permissionError) {
+      throw permissionError;
+    }
 
-    if (hasPermission !== true) {
-      denyAccess("Your account does not have permission to view the Super Admin system.");
+    if (permitted !== true) {
+      stopWithError(
+        "Access denied. The required view_system permission was not confirmed."
+      );
       return;
     }
 
-    // All checks passed.
-    showAccessMessage("Access verified.");
+    // STEP 5: Allow access only after all checks pass.
+    window.vxSuperAdmin = {
+      user: session.user,
+      profile: profile,
+      authorized: true
+    };
 
     document.body.classList.add("vx-authorized");
 
@@ -4088,24 +4089,27 @@ accessScreen.style.opacity = "1";
       dashboard.style.display = "";
     }
 
-    accessScreen.remove();
+    screen.remove();
 
-    window.vxSuperAdmin = {
-      user: session.user,
-      profile: adminProfile,
-      authorized: true
-    };
-
-    console.log("VANTAGE X Super Admin access verified.");
+    console.log(
+      "VANTAGE X Super Admin access successfully verified."
+    );
 
   } catch (error) {
-    console.error("VANTAGE X access verification error:", error);
 
-    denyAccess(
-      "Access verification could not be completed. Please check your connection and administrator configuration."
+    console.error(
+      "VANTAGE X Super Admin verification failed:",
+      error
     );
+
+    stopWithError(
+      "Verification failed: " +
+      (error.message || "Unknown system error.")
+    );
+
   }
-})();
+
+});
 </script>
   
 <script>
