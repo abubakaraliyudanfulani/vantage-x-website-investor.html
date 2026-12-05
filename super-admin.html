@@ -4108,5 +4108,56 @@ accessScreen.style.opacity = "1";
 })();
 </script>
   
+<script>
+/* VANTAGE X VISIBLE ERROR DIAGNOSTIC */
+
+window.addEventListener("error", function (event) {
+  document.body.innerHTML = `
+    <div style="
+      min-height:100vh;
+      background:#091725;
+      color:#f7f5ef;
+      padding:30px;
+      font-family:Arial,sans-serif;
+    ">
+      <h2 style="color:#c5a36a">
+        VANTAGE X System Diagnostic
+      </h2>
+      <p>A JavaScript error was detected:</p>
+      <pre style="
+        white-space:pre-wrap;
+        background:#10263a;
+        padding:16px;
+        border-radius:10px;
+      ">${String(event.message || "Unknown error")}</pre>
+      <p>Please share this error message for troubleshooting.</p>
+    </div>
+  `;
+});
+
+window.addEventListener("unhandledrejection", function (event) {
+  document.body.innerHTML = `
+    <div style="
+      min-height:100vh;
+      background:#091725;
+      color:#f7f5ef;
+      padding:30px;
+      font-family:Arial,sans-serif;
+    ">
+      <h2 style="color:#c5a36a">
+        VANTAGE X System Diagnostic
+      </h2>
+      <p>Authentication or database operation failed:</p>
+      <pre style="
+        white-space:pre-wrap;
+        background:#10263a;
+        padding:16px;
+        border-radius:10px;
+      ">${String(event.reason?.message || event.reason || "Unknown error")}</pre>
+    </div>
+  `;
+});
+</script>
+  
 </body>
 </html>
