@@ -4444,6 +4444,113 @@ actionCell.appendChild(viewButton);
   }
 }
 
+      
+async function openUserDetails(userId) {
+  const db = window.vxSupabase;
+
+  try {
+    const [profileResult, membershipResult] = await Promise.all([
+      db.from("vx_profiles")
+        .select("id, username, full_name, avatar_url, account_status, created_at, updated_at")
+        .eq("id", userId)
+        .single(),
+
+      db.from("vx_platform_memberships")
+        .select("platform_id, membership_status, created_at")
+        .eq("profile_id", userId)
+    ]);
+
+    if (profileResult.error) throw profileResult.error;
+    if (membershipResult.error) throw membershipResult.error;
+
+    const user = profileResult.data;
+    const memberships = membershipResult.data || [];
+
+    const existing = document.getElementById("vxUserDetails");
+
+    if (existing) existing.remove();
+
+    const panel = document.createElement("div");
+    panel.id = "vxUserDetails";
+
+    panel.style.cssText =
+      "position:fixed;inset:0;background:rgba(5,15,25,.75);" +
+      "z-index:99999;display:flex;justify-content:center;" +
+      "align-items:center;padding:18px;overflow:auto;";
+
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "background:white;width:100%;max-width:600px;padding:25px;" +
+      "border-radius:16px;max-height:90vh;overflow:auto;";
+
+    const heading = document.createElement("h2");
+    heading.textContent = user.full_name || "User profile";
+
+    const details = document.createElement("div");
+
+    const fields = [
+      ["Username", user.username || "Not provided"],
+      ["Full name", user.full_name || "Not provided"],
+      ["Account status", user.account_status || "Unknown"],
+      ["User ID", user.id],
+      ["Registered", user.created_at
+        ? new Date(user.created_at).toLocaleString()
+        : "Unknown"],
+      ["Last updated", user.updated_at
+        ? new Date(user.updated_at).toLocaleString()
+        : "Unknown"]
+    ];
+
+    fields.forEach(([label, value]) => {
+      const line = document.createElement("p");
+      line.style.cssText = "padding:9px 0;border-bottom:1px solid #eee;";
+      line.textContent = label + ": " + value;
+      details.appendChild(line);
+    });
+
+    const membershipHeading = document.createElement("h3");
+    membershipHeading.textContent = "Platform Memberships";
+
+    const membershipList = document.createElement("ul");
+
+    memberships.forEach(item => {
+      const entry = document.createElement("li");
+      entry.textContent =
+        "Platform ID: " + item.platform_id +
+        " — Status: " + item.membership_status;
+      membershipList.appendChild(entry);
+    });
+
+    if (!memberships.length) {
+      membershipList.textContent = "No memberships found.";
+    }
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "Close";
+    closeButton.style.cssText =
+      "background:#091725;color:#c5a36a;border:0;padding:11px 25px;" +
+      "border-radius:8px;cursor:pointer;margin-top:18px;";
+
+    closeButton.addEventListener("click", () => panel.remove());
+
+    card.append(
+      heading,
+      details,
+      membershipHeading,
+      membershipList,
+      closeButton
+    );
+
+    panel.appendChild(card);
+    document.body.appendChild(panel);
+
+  } catch (error) {
+    console.error("Unable to open user details:", error);
+    alert("Unable to load this user's details. Check database permissions.");
+  }
+}
+      
 loadGlobalUsers();
       
       
