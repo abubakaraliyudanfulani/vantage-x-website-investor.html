@@ -4411,7 +4411,21 @@ async function loadGlobalUsers() {
       });
 
       const actionCell = row.insertCell();
-      actionCell.textContent = "View only";
+      const viewButton = document.createElement("button");
+
+viewButton.type = "button";
+viewButton.textContent = "View Details";
+viewButton.className = "view-user-button";
+
+viewButton.style.cssText =
+  "background:#091725;color:#c5a36a;border:1px solid #c5a36a;" +
+  "padding:8px 12px;border-radius:7px;cursor:pointer;font-weight:700;";
+
+viewButton.addEventListener("click", function () {
+  openUserDetails(user.id);
+});
+
+actionCell.appendChild(viewButton);
     });
 
     console.log("Global User Management loaded successfully.");
