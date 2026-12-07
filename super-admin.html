@@ -3766,41 +3766,91 @@
 </div>
   
 <script>
+
+<script>
 /* =========================================
    VANTAGE X SUPER ADMIN NAVIGATION
+   INTERNAL BACK BUTTON
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
+
   const navigationItems = document.querySelectorAll("[data-view]");
   const sections = document.querySelectorAll(".page-section");
 
-  function openView(viewName) {
+  let currentView = null;
+  const viewHistory = [];
+
+  function openView(viewName, saveHistory = true) {
+
     if (!viewName) return;
 
     const targetSection = document.getElementById("view-" + viewName);
 
     if (!targetSection) {
-      console.warn("VANTAGE X: Section not found:", viewName);
+      console.warn("Section not found:", viewName);
       return;
     }
 
-    // Hide every dashboard section
-    sections.forEach(function (section) {
+    if (currentView && currentView !== viewName && saveHistory) {
+      viewHistory.push(currentView);
+    }
+
+    currentView = viewName;
+
+    sections.forEach(section => {
       section.classList.remove("active");
     });
 
-    // Display the selected section
     targetSection.classList.add("active");
 
-    // Update selected navigation item
-    navigationItems.forEach(function (item) {
+    navigationItems.forEach(item => {
       item.classList.toggle(
         "active",
         item.dataset.view === viewName
       );
     });
 
-    // Close mobile sidebar after selection
+    // Create internal Back button
+    let backBar = targetSection.querySelector(".vx-back-bar");
+
+    if (!backBar) {
+
+      backBar = document.createElement("div");
+      backBar.className = "vx-back-bar";
+
+      backBar.style.cssText =
+        "display:flex;align-items:center;gap:12px;margin-bottom:22px;";
+
+      const backButton = document.createElement("button");
+
+      backButton.type = "button";
+      backButton.textContent = "← Back";
+      backButton.style.cssText =
+        "background:#091725;color:#c5a36a;border:1px solid #c5a36a;" +
+        "padding:11px 20px;border-radius:9px;font-weight:700;" +
+        "cursor:pointer;font-size:13px;";
+
+      backButton.addEventListener("click", goBack);
+
+      const homeButton = document.createElement("button");
+
+      homeButton.type = "button";
+      homeButton.textContent = "Executive Overview";
+      homeButton.style.cssText =
+        "background:transparent;color:#091725;border:1px solid #c5a36a;" +
+        "padding:11px 15px;border-radius:9px;font-weight:600;" +
+        "cursor:pointer;font-size:12px;";
+
+      homeButton.addEventListener("click", function () {
+        viewHistory.length = 0;
+        openView("overview", false);
+      });
+
+      backBar.append(backButton, homeButton);
+      targetSection.insertBefore(backBar, targetSection.firstChild);
+    }
+
     const sidebar = document.querySelector(".sidebar");
 
     if (sidebar) {
@@ -3813,22 +3863,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function goBack() {
+
+    const previousView = viewHistory.pop();
+
+    if (previousView) {
+      openView(previousView, false);
+    } else {
+      openView("overview", false);
+    }
+  }
+
   // Sidebar navigation
-  navigationItems.forEach(function (item) {
+  navigationItems.forEach(item => {
     item.addEventListener("click", function (event) {
       event.preventDefault();
       openView(item.dataset.view);
     });
   });
 
-  // Quick-action navigation buttons
-  document.querySelectorAll("[data-go]").forEach(function (button) {
+  // Dashboard quick actions
+  document.querySelectorAll("[data-go]").forEach(button => {
     button.addEventListener("click", function () {
       openView(button.dataset.go);
     });
   });
 
-  // Optional mobile sidebar toggle
+  // Mobile sidebar
   const sidebarToggle = document.getElementById("sidebarToggle");
   const sidebar = document.querySelector(".sidebar");
 
@@ -3838,19 +3899,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Close sidebar with Escape key
+  // Escape closes mobile sidebar
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && sidebar) {
       sidebar.classList.remove("open");
     }
   });
 
-  // Start at Executive Overview
-  openView("overview");
+  openView("overview", false);
 
-  console.log("VANTAGE X Super Admin navigation initialized.");
+  console.log("VANTAGE X navigation and internal Back buttons ready.");
+
 });
 </script>
+  
   
 <script>
 /* =========================================
