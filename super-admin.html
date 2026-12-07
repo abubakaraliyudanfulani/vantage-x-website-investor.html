@@ -4206,7 +4206,56 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       screen.style.display = "none";
+      
 
+      // LOAD LIVE EXECUTIVE STATISTICS
+      async function loadExecutiveStatistics() {
+        const client = window.vxSupabase;
+
+        if (!client) {
+          console.error("Supabase client unavailable.");
+          return;
+        }
+
+        try {
+          const [users, platforms, investors, clients] =
+            await Promise.all([
+              client.from("vx_profiles")
+                .select("*", { count: "exact", head: true }),
+
+              client.from("vx_platforms")
+                .select("*", { count: "exact", head: true })
+                .eq("is_active", true),
+
+              client.from("investor_applications")
+                .select("*", { count: "exact", head: true }),
+
+              client.from("vx_client_applications")
+                .select("*", { count: "exact", head: true })
+            ]);
+
+          const results = [users, platforms, investors, clients];
+
+          for (const result of results) {
+            if (result.error) throw result.error;
+          }
+
+          document.getElementById("totalUsers").textContent =
+            users.count ?? "—";
+
+          document.getElementById("activePlatforms").textContent =
+            platforms.count ?? "—";
+
+          document.getElementById("pendingApplications").textContent =
+            (investors.count ?? 0) + (clients.count ?? 0);
+
+        } catch (error) {
+          console.error("Executive statistics failed:", error);
+        }
+      }
+
+      loadExecutiveStatistics();
+      
       passwordInput.value = "";
 
       console.log(
