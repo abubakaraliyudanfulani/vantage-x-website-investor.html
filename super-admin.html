@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4255,6 +4256,120 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       loadExecutiveStatistics();
+
+      
+async function loadGlobalUsers() {
+  const db = window.vxSupabase;
+
+  if (!db) return;
+
+  const table = document.getElementById("globalUsersTable");
+
+  try {
+    const [profilesResult, membershipsResult, platformsResult] =
+      await Promise.all([
+        db.from("vx_profiles")
+          .select("id, username, full_name, avatar_url, account_status, created_at")
+          .order("created_at", { ascending: false }),
+
+        db.from("vx_platform_memberships")
+          .select("profile_id, platform_id, membership_status"),
+
+        db.from("vx_platforms")
+          .select("id, platform_name, platform_code")
+      ]);
+
+    if (profilesResult.error) throw profilesResult.error;
+    if (membershipsResult.error) throw membershipsResult.error;
+    if (platformsResult.error) throw platformsResult.error;
+
+    const profiles = profilesResult.data || [];
+    const memberships = membershipsResult.data || [];
+    const platforms = platformsResult.data || [];
+
+    const activeUsers = profiles.filter(
+      user => user.account_status === "active"
+    );
+
+    const restrictedUsers = profiles.filter(
+      user => user.account_status !== "active"
+    );
+
+    document.getElementById("globalUserCount").textContent =
+      profiles.length;
+
+    document.getElementById("activeUserCount").textContent =
+      activeUsers.length;
+
+    document.getElementById("membershipCount").textContent =
+      memberships.length;
+
+    document.getElementById("restrictedUserCount").textContent =
+      restrictedUsers.length;
+
+    table.replaceChildren();
+
+    if (!profiles.length) {
+      const row = table.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 6;
+      cell.className = "table-empty";
+      cell.textContent = "No user records are visible to your account.";
+      return;
+    }
+
+    profiles.forEach(user => {
+      const row = table.insertRow();
+
+      const userMemberships = memberships.filter(
+        item => item.profile_id === user.id
+      );
+
+      const platformNames = userMemberships.map(item => {
+        const platform = platforms.find(
+          p => p.id === item.platform_id
+        );
+
+        return platform ? platform.platform_name : "Unknown platform";
+      });
+
+      const values = [
+        user.full_name || "Unnamed user",
+        user.username ? "@" + user.username : "No username",
+        user.account_status || "Unknown",
+        platformNames.join(", ") || "No memberships",
+        user.created_at
+          ? new Date(user.created_at).toLocaleDateString()
+          : "Unknown"
+      ];
+
+      values.forEach(value => {
+        const cell = row.insertCell();
+        cell.textContent = value;
+      });
+
+      const actionCell = row.insertCell();
+      actionCell.textContent = "View only";
+    });
+
+    console.log("Global User Management loaded successfully.");
+
+  } catch (error) {
+    console.error("Global User Management error:", error);
+
+    table.replaceChildren();
+
+    const row = table.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 6;
+    cell.className = "table-empty";
+    cell.textContent =
+      "Unable to load user records. Check database permissions.";
+  }
+}
+
+loadGlobalUsers();
+      
       
       passwordInput.value = "";
 
