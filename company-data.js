@@ -40,6 +40,17 @@
           element.textContent = company[field] || "";
         }
       });
+      document.querySelectorAll("[data-company-href]").forEach((element) => {
+  const field = element.dataset.companyHref;
+
+  if (company[field]) {
+    const value = field === "email"
+      ? `mailto:${company[field]}`
+      : company[field];
+
+    element.setAttribute("href", value);
+  }
+});
 
       document.dispatchEvent(
         new CustomEvent("vantage:company-loaded", {
