@@ -45,8 +45,10 @@
 
   if (company[field]) {
     const value = field === "email"
-      ? `mailto:${company[field]}`
-      : company[field];
+  ? `mailto:${company[field]}`
+  : field === "phone"
+    ? `https://wa.me/${String(company[field]).replace(/\D/g, "")}`
+    : company[field];
 
     element.setAttribute("href", value);
   }
