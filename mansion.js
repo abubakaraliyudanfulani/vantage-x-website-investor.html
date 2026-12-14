@@ -224,3 +224,78 @@ if (renderer) {
   entranceGlow.position.set(0, 4, 7);
   mansion.add(entranceGlow);
 }
+
+/* ==========================================
+   VANTAGE X — GRAND DOUBLE ENTRANCE DOORS
+========================================== */
+
+let leftDoor;
+let rightDoor;
+
+if (renderer) {
+  const doorMaterial = new THREE.MeshStandardMaterial({
+    color: "#241B12",
+    roughness: 0.28,
+    metalness: 0.65
+  });
+
+  const doorWidth = 1.8;
+  const doorHeight = 4.4;
+  const doorDepth = 0.25;
+
+  leftDoor = new THREE.Group();
+  rightDoor = new THREE.Group();
+
+  leftDoor.position.set(-doorWidth, 0.2, 4.85);
+  rightDoor.position.set(doorWidth, 0.2, 4.85);
+
+  const leftPanel = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      doorWidth,
+      doorHeight,
+      doorDepth
+    ),
+    doorMaterial
+  );
+
+  const rightPanel = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      doorWidth,
+      doorHeight,
+      doorDepth
+    ),
+    doorMaterial
+  );
+
+  leftPanel.position.x = doorWidth / 2;
+  rightPanel.position.x = -doorWidth / 2;
+
+  leftDoor.add(leftPanel);
+  rightDoor.add(rightPanel);
+
+  mansion.add(leftDoor);
+  mansion.add(rightDoor);
+
+  // Gold door handles
+  const handleGeometry = new THREE.SphereGeometry(
+    0.09,
+    16,
+    16
+  );
+
+  const leftHandle = new THREE.Mesh(
+    handleGeometry,
+    gold
+  );
+
+  const rightHandle = new THREE.Mesh(
+    handleGeometry,
+    gold
+  );
+
+  leftHandle.position.set(1.5, 2.1, 0.18);
+  rightHandle.position.set(-1.5, 2.1, 0.18);
+
+  leftDoor.add(leftHandle);
+  rightDoor.add(rightHandle);
+}
