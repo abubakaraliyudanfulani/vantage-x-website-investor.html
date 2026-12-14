@@ -1,0 +1,153 @@
+
+/* =========================================
+   VANTAGE X DIGITAL HEADQUARTERS
+   MANSION EXPERIENCE
+========================================= */
+
+.vx-mansion-intro {
+  position: relative;
+  min-height: 100vh;
+  background: #080808;
+  overflow: hidden;
+}
+
+.vx-mansion-scene {
+  position: relative;
+  width: 100%;
+  min-height: 720px;
+  height: 100vh;
+  max-height: 1000px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #292319 0%,
+      #151515 45%,
+      #080808 100%
+    );
+}
+
+#mansionCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.vx-mansion-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  text-align: center;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8,8,8,.35),
+      rgba(8,8,8,.12) 45%,
+      rgba(8,8,8,.78)
+    );
+}
+
+.vx-mansion-overlay > * {
+  max-width: 850px;
+}
+
+.vx-mansion-overlay .vx-eyebrow {
+  color: #D6B779;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.vx-mansion-overlay h1 {
+  color: #FFFFFF;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 92px);
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.vx-mansion-overlay > p {
+  color: #E8D8B5;
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.vx-mansion-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+  pointer-events: auto;
+}
+
+.vx-mansion-actions button {
+  min-width: 190px;
+}
+
+.vx-mansion-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.vx-mansion-note {
+  color: #929292 !important;
+  font-size: 11px !important;
+  margin-top: 30px !important;
+}
+
+.vx-mansion-scene[data-3d-status="unavailable"] {
+  background:
+    radial-gradient(
+      ellipse at center,
+      #302718,
+      #080808 75%
+    );
+}
+
+@media (max-width: 760px) {
+  .vx-mansion-scene {
+    min-height: 650px;
+    height: 85vh;
+  }
+
+  .vx-mansion-overlay h1 {
+    font-size: 48px;
+  }
+
+  .vx-mansion-overlay .vx-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .vx-mansion-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .vx-mansion-actions button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-mansion-intro *,
+  .vx-mansion-intro *::before,
+  .vx-mansion-intro *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
