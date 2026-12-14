@@ -47,12 +47,22 @@ function initializeMansion() {
     650
   );
 
-  const camera = new THREE.PerspectiveCamera(
-    45,
-    sceneWidth / sceneHeight,
-    0.1,
-    1000
-  );
+  const sceneWidth = Math.max(
+  sceneContainer.clientWidth,
+  1
+);
+
+const sceneHeight = Math.max(
+  sceneContainer.clientHeight,
+  650
+);
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  sceneWidth / sceneHeight,
+  0.1,
+  1000
+);
    
 
   camera.position.set(0, 5, 18);
