@@ -208,6 +208,7 @@
   });
 })();
                
+
 /* =========================================
    VANTAGE X FLOATING WHATSAPP BUTTON
 ========================================= */
@@ -215,7 +216,14 @@
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
 
+    // Remove existing copies to prevent duplication
+    document.querySelectorAll(".vx-whatsapp-float").forEach(function (button) {
+      button.remove();
+    });
+
     const whatsappButton = document.createElement("a");
+
+    whatsappButton.className = "vx-whatsapp-float";
 
     whatsappButton.href =
       "https://wa.me/2347084125531?text=" +
@@ -223,9 +231,9 @@
         "Hello VANTAGE X GROUP LTD. I would like to make an enquiry."
       );
 
-    whatsappButton.className = "vx-whatsapp-float";
     whatsappButton.target = "_blank";
     whatsappButton.rel = "noopener noreferrer";
+
     whatsappButton.setAttribute(
       "aria-label",
       "Chat with VANTAGE X GROUP LTD on WhatsApp"
@@ -236,11 +244,45 @@
         <path fill="currentColor"
           d="M16.04 3C8.86 3 3.02 8.84 3.02 16.02c0 2.3.61 4.55 1.77 6.53L3 29l6.62-1.74a13 13 0 0 0 6.42 1.69h.01c7.18 0 13.02-5.84 13.02-13.02A13 13 0 0 0 16.04 3zm0 23.76h-.01a10.8 10.8 0 0 1-5.5-1.51l-.4-.24-3.93 1.03 1.05-3.83-.26-.42a10.74 10.74 0 1 1 9.05 4.97zm5.9-8.05c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.32c.16.21 2.27 3.47 5.5 4.86.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/>
       </svg>
-      <span>Chat with us</span>
     `;
 
+    // Force a circular floating appearance
+    const styles = {
+      position: "fixed",
+      right: "22px",
+      bottom: "22px",
+      width: "58px",
+      height: "58px",
+      display: "flex",
+      "align-items": "center",
+      "justify-content": "center",
+      "background-color": "#25D366",
+      color: "#ffffff",
+      "border-radius": "50%",
+      "text-decoration": "none",
+      "box-shadow": "0 5px 18px rgba(0,0,0,0.25)",
+      "z-index": "999999",
+      padding: "0",
+      border: "none",
+      outline: "none"
+    };
+
+    Object.keys(styles).forEach(function (property) {
+      whatsappButton.style.setProperty(
+        property,
+        styles[property],
+        "important"
+      );
+    });
+
+    const icon = whatsappButton.querySelector("svg");
+
+    icon.style.width = "32px";
+    icon.style.height = "32px";
+    icon.style.display = "block";
+
     document.body.appendChild(whatsappButton);
-whatsappButton.style.display = "inline-flex";
 
   });
 })();
+
