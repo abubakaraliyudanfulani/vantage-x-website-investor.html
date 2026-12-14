@@ -173,48 +173,34 @@ h3 {
    HERO SECTION
 ========================================= */
 
+
 .vx-hero {
   position: relative;
-  min-height: 690px;
+  min-height: 720px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  color: var(--vx-white);
-  background:
-    radial-gradient(
-      ellipse at 78% 35%,
-      rgba(57, 79, 111, 0.35),
-      transparent 42%
-    ),
+  color: #FFFFFF;
+
+  background-image:
     linear-gradient(
-      115deg,
-      #07090D 0%,
-      #101D35 58%,
-      #171C24 100%
-    );
+      90deg,
+      rgba(5, 8, 14, 0.92) 0%,
+      rgba(5, 8, 14, 0.72) 55%,
+      rgba(5, 8, 14, 0.35) 100%
+    ),
+    url("assets/vantage-mansion.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.vx-hero::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -150px;
-  top: 70px;
-  border: 1px solid rgba(217, 222, 229, 0.13);
-  border-radius: 50%;
-}
-
+.vx-hero::before,
 .vx-hero::after {
-  content: "";
-  position: absolute;
-  width: 390px;
-  height: 390px;
-  right: -85px;
-  top: 135px;
-  border: 1px solid rgba(217, 222, 229, 0.10);
-  border-radius: 50%;
+  content: none;
 }
+
 
 .vx-hero-content {
   position: relative;
