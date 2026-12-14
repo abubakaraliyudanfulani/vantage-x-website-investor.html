@@ -1,1055 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="VANTAGE X GROUP LTD - Real estate, property opportunities, investment and corporate services in Nigeria.">
+  <title>VANTAGE X GROUP LTD. | Building Value. Creating Opportunities.</title>
 
-  <meta name="theme-color" content="#091725">
+  <meta
+    name="description"
+    content="Discover VANTAGE X GROUP LTD. — Estates & Co., a Nigerian enterprise focused on real estate, investment, business development, corporate services and strategic partnerships."
+  >
 
-  <title>VANTAGE X GROUP LTD | Building Value. Creating Opportunities.</title>
+  <meta name="theme-color" content="#080808">
+
+  <meta property="og:title" content="VANTAGE X GROUP LTD.">
+  <meta
+    property="og:description"
+    content="Building Value. Creating Opportunities."
+  >
+  <meta property="og:type" content="website">
 
   <link rel="stylesheet" href="style.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="icon"
+    type="image/png"
+    href="vantage-x-logo.png"
+  >
 </head>
 
-  <script src="supabase-config.js"></script>
-<script src="company-data.js"></script>
 <body>
 
-  <!-- ==============================
-       HEADER
-  =============================== -->
+  <!-- CORPORATE TOPBAR -->
+  <div class="vx-topbar">
+    <div class="vx-container vx-topbar-inner">
+      <span>Kano State, Nigeria</span>
+      <span>Building Value. Creating Opportunities.</span>
+      <a href="mailto:vantagexgroup.office@gmail.com">
+        vantagexgroup.office@gmail.com
+      </a>
+    </div>
+  </div>
 
-  <header class="header">
+  <!-- MAIN NAVIGATION -->
+  <header class="vx-header">
+    <div class="vx-container vx-navbar">
 
-    <a href="#home" class="logo">
+      <a href="index.html" class="vx-brand" aria-label="VANTAGE X homepage">
+        <img
+          src="vantage-x-logo.png"
+          alt="VANTAGE X GROUP LTD. logo"
+        >
 
-      <img
-        src="vantage-x-logo.png"
-        alt="VANTAGE X Logo"
+        <span class="vx-brand-name">
+          <strong>VANTAGE X GROUP LTD.</strong>
+          <span>ESTATES &amp; CO.</span>
+        </span>
+      </a>
+
+      <button
+        class="vx-menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navigation"
       >
+        ☰
+      </button>
 
-      <span class="logo-text">
-        <strong>VANTAGE X</strong>
-        <strong>GROUP LTD</strong>
-        <small>ESTATES &amp; CO.</small>
-      </span>
+      <nav class="vx-nav-links" id="navigation" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="company.html">Company Profile</a>
+        <a href="#divisions">Our Divisions</a>
+        <a href="#projects">Projects</a>
+        <a href="#portals">Platforms</a>
+        <a href="https://vantage-x-platform.vercel.app/" target="_blank" rel="noopener noreferrer">Community</a>
+        <a href="#contact">Contact</a>
+        <a href="investor.html">Login</a>
+      </nav>
 
-    </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="Open navigation"
-      aria-controls="navigation"
-      aria-expanded="false">
-
-      ☰
-
-    </button>
-
-    <nav class="navigation" id="navigation">
-
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#services">Services</a>
-      <a href="#properties">Properties</a>
-      <a href="#investment">Investment</a>
-      <a href="#contact">Contact</a>
-      <a href="company.html">Company Profile</a>
-      <a href="portals.html" class="portal-nav-link">Portal Access</a>
-
-    </nav>
-
+    </div>
   </header>
 
+  <!-- DIGITAL MANSION EXPERIENCE -->
+  <section class="vx-mansion-intro" id="mansionIntro">
 
-  <main>
+    <div
+      class="vx-mansion-scene"
+      id="mansionScene"
+      aria-label="Interactive three-dimensional VANTAGE X headquarters experience"
+    >
+      <canvas id="mansionCanvas"></canvas>
 
-    <!-- ==============================
-         HERO SECTION
-    =============================== -->
+      <div class="vx-mansion-overlay">
+        <span class="vx-eyebrow">WELCOME TO OUR DIGITAL HEADQUARTERS</span>
 
-    <section class="hero" id="home">
+        <h1>Enter the World of VANTAGE X</h1>
 
-      <div class="hero-content">
-
-        <p class="eyebrow">
-          REAL ESTATE · INVESTMENT · CORPORATE SERVICES
+        <p>
+          A new standard of enterprise, opportunity and long-term value.
         </p>
 
-        <h1>
-          Building Value.<br>
-          <span>Creating Opportunities.</span>
-        </h1>
+        <a class="vx-btn vx-btn-outline" href="#headquarters">
+          Explore Our Headquarters
+        </a>
 
-        <p class="hero-description">
-          VANTAGE X GROUP LTD is an emerging corporate enterprise
-          focused on real estate, responsible investment, business
-          development and professional services. We are building
-          a foundation for sustainable growth, meaningful partnerships
-          and long-term value creation.
+        <p class="vx-mansion-note">
+          The interactive 3D mansion experience will be connected during
+          the dedicated Three.js and GSAP development stage.
         </p>
-
-        <div class="hero-buttons">
-
-          <a href="#properties" class="btn-primary">
-            EXPLORE OUR PROPERTIES
-          </a>
-
-          <a href="#contact" class="btn-outline">
-            MAKE AN ENQUIRY
-          </a>
-
-          <a href="portals.html" class="btn-outline">
-            PORTAL ACCESS
-          </a>
-
-        </div>
-
-        <p class="hero-location">
-          KANO STATE, NIGERIA
-        </p>
-
       </div>
-
-    </section>
-
-
-    <!-- ==============================
-         ABOUT SECTION
-    =============================== -->
-
-    
-<section class="section about" id="about">
-
-  <div class="about-container">
-
-    <div class="about-intro">
-
-      <p class="eyebrow">ABOUT VANTAGE X GROUP LTD</p>
-
-      <h2>
-        Building a Future of
-        <span>Value, Innovation</span>
-        and Excellence.
-      </h2>
-
-      <p class="about-description">
-        VANTAGE X GROUP LTD is an emerging Nigerian business
-        enterprise established with a vision to explore
-        opportunities across real estate, investment,
-        business development and professional corporate
-        services.
-      </p>
-
-      <p class="about-description">
-        We are guided by the belief that sustainable business
-        growth is built on integrity, strategic thinking,
-        innovation, responsible decision-making and meaningful
-        relationships. Our approach is centred on identifying
-        opportunities, developing ideas and creating a
-        foundation for long-term value.
-      </p>
-
-      <p class="about-description">
-        As we develop our corporate operations, we are
-        committed to building a professional organisation
-        that connects people, ideas, businesses and
-        opportunities while maintaining transparency,
-        accountability and customer-focused service.
-      </p>
-
-      <a href="company.html" class="text-link">
-        DISCOVER OUR COMPANY →
-      </a>
-
     </div>
 
-    <div class="about-information">
-
-      <div class="about-info-card">
-        <span class="about-info-number">01</span>
-        <h3>Our Vision</h3>
-        <p>
-          To become a respected and forward-thinking
-          business group recognised for creating
-          opportunities, building lasting value and
-          contributing to sustainable development.
-        </p>
-      </div>
-
-      <div class="about-info-card">
-        <span class="about-info-number">02</span>
-        <h3>Our Mission</h3>
-        <p>
-          To pursue valuable business opportunities,
-          provide professional services and develop
-          meaningful partnerships through integrity,
-          innovation and excellence.
-        </p>
-      </div>
-
-      <div class="about-info-card">
-        <span class="about-info-number">03</span>
-        <h3>Our Philosophy</h3>
-        <p>
-          We believe that lasting success comes from
-          trust, responsible leadership, sound strategy
-          and a consistent commitment to delivering
-          meaningful value.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="about-bottom">
-
-    <p>
-      OUR COMMITMENT
-    </p>
-
-    <h3>
-      Integrity in Every Decision.
-      Excellence in Every Endeavour.
-    </h3>
-
-    <span>
-      BUILDING VALUE. CREATING OPPORTUNITIES.
-    </span>
-
-  </div>
-
-</section>
-    
-
-    <!-- ==============================
-         SERVICES SECTION
-    =============================== -->
-
-    
-<section class="section services" id="services">
-
-  <div class="services-heading">
-
-    <p class="eyebrow">OUR BUSINESS DIVISIONS</p>
-
-    <h2>Business Solutions Built Around Opportunity</h2>
-
-    <p class="section-description">
-      VANTAGE X GROUP LTD is developing a diversified
-      business platform focused on real estate, investment,
-      enterprise development and professional corporate
-      services.
-    </p>
-
-  </div>
-
-
-  <div class="service-grid">
-
-    <!-- REAL ESTATE -->
-
-    <article class="service-card service-real-estate">
-
-      <div class="service-image"></div>
-
-      <div class="service-content">
-
-        <h3>Real Estate &amp; Property</h3>
-
-        <p>
-          Exploring property opportunities across residential
-          and commercial markets, with an emphasis on property
-          sourcing, marketing, acquisition support and
-          development initiatives.
-        </p>
-
-        <div class="service-divider"></div>
-
-        <ul class="service-features">
-          <li>Residential and commercial properties</li>
-          <li>Property sourcing and marketing</li>
-          <li>Acquisition support</li>
-          <li>Property development opportunities</li>
-        </ul>
-
-        <a href="#properties" class="service-link">
-          EXPLORE PROPERTY OPPORTUNITIES
-          <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-
-    <!-- INVESTMENT -->
-
-    <article class="service-card service-investment">
-
-      <div class="service-image"></div>
-
-      <div class="service-content">
-
-        <h3>Investment &amp; Strategic Opportunities</h3>
-
-        <p>
-          Exploring investment possibilities and strategic
-          business interests through research, informed
-          evaluation, planning and responsible partnership
-          development.
-        </p>
-
-        <div class="service-divider"></div>
-
-        <ul class="service-features">
-          <li>Investment opportunity exploration</li>
-          <li>Strategic investment planning</li>
-          <li>Business investment discussions</li>
-          <li>Potential investment partnerships</li>
-        </ul>
-
-        <a href="#investment" class="service-link">
-          EXPLORE INVESTMENT
-          <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-
-    <!-- BUSINESS DEVELOPMENT -->
-
-    <article class="service-card service-business">
-
-      <div class="service-image"></div>
-
-      <div class="service-content">
-
-        <h3>Business Development &amp; Enterprise</h3>
-
-        <p>
-          Supporting business ambitions through enterprise
-          development initiatives, commercial collaboration,
-          opportunity identification and strategic
-          relationships.
-        </p>
-
-        <div class="service-divider"></div>
-
-        <ul class="service-features">
-          <li>Enterprise development</li>
-          <li>Business growth initiatives</li>
-          <li>Commercial collaboration</li>
-          <li>Strategic business networking</li>
-        </ul>
-
-        <a href="#contact" class="service-link">
-          DISCUSS COLLABORATION
-          <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-
-    <!-- CORPORATE SERVICES -->
-
-    <article class="service-card service-corporate">
-
-      <div class="service-image"></div>
-
-      <div class="service-content">
-
-        <h3>Corporate &amp; Professional Services</h3>
-
-        <p>
-          Developing professional business support and
-          corporate solutions through organisational
-          coordination, advisory initiatives and
-          relationship management.
-        </p>
-
-        <div class="service-divider"></div>
-
-        <ul class="service-features">
-          <li>Corporate business support</li>
-          <li>Professional advisory initiatives</li>
-          <li>Business coordination</li>
-          <li>Corporate relationship development</li>
-        </ul>
-
-        <a href="portals.html" class="service-link">
-          CONNECT WITH US
-          <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-  </div>
-
-
-  <div class="services-footer">
-
-    <p class="eyebrow">LET'S BUILD SOMETHING VALUABLE</p>
-
-    <h3>
-      Your Next Opportunity Could Begin With a Conversation.
-    </h3>
-
-    <p>
-      Connect with VANTAGE X GROUP LTD to discuss business
-      enquiries, property interests, investment discussions
-      and potential partnerships.
-    </p>
-
-    <a href="#contact" class="btn-primary">
-      CONTACT OUR TEAM
-    </a>
-
-  </div>
-
-</section>
-    
-
-
-    <!-- ==============================
-         PROPERTY SHOWCASE
-    =============================== -->
-
-<section class="section properties" id="properties">
-
-  <div class="properties-heading">
-
-    <p class="eyebrow">PROPERTY PORTFOLIO</p>
-
-    <h2>
-      Discover Spaces.
-      <span>Explore Possibilities.</span>
-    </h2>
-
-    <p class="section-description">
-      Explore residential property categories, premium real estate
-      interests and emerging development opportunities through
-      VANTAGE X GROUP LTD.
-    </p>
-
-  </div>
-
-  <div class="property-grid">
-
-    <article class="property-card property-one">
-
-      <div class="property-info">
-
-        <span class="property-category">RESIDENTIAL LIVING</span>
-
-        <h3>Luxury Residences</h3>
-
-        <p>
-          Explore modern residential property concepts
-          centred on comfort, elegant architecture,
-          quality and contemporary living.
-        </p>
-
-        <a
-          href="https://wa.me/2347084125531?text=Hello%20VANTAGE%20X%20GROUP%20LTD.%20I%20am%20interested%20in%20Luxury%20Residences."
-          class="service-link"
-          target="_blank"
-          rel="noopener noreferrer">
-          MAKE AN ENQUIRY <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-    <article class="property-card property-two">
-
-      <div class="property-info">
-
-        <span class="property-category">PREMIUM REAL ESTATE</span>
-
-        <h3>Premium Properties</h3>
-
-        <p>
-          Discover property interests with consideration
-          for location, quality, functionality and
-          long-term value.
-        </p>
-
-        <a
-          href="https://wa.me/2347084125531?text=Hello%20VANTAGE%20X%20GROUP%20LTD.%20I%20am%20interested%20in%20Premium%20Properties."
-          class="service-link"
-          target="_blank"
-          rel="noopener noreferrer">
-          MAKE AN ENQUIRY <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-    <article class="property-card property-three">
-
-      <div class="property-info">
-
-        <span class="property-category">PROPERTY DEVELOPMENT</span>
-
-        <h3>Modern Developments</h3>
-
-        <p>
-          Explore contemporary architectural concepts
-          and potential property development opportunities
-          as our portfolio grows.
-        </p>
-
-        <a
-          href="https://wa.me/2347084125531?text=Hello%20VANTAGE%20X%20GROUP%20LTD.%20I%20am%20interested%20in%20Modern%20Developments."
-          class="service-link"
-          target="_blank"
-          rel="noopener noreferrer">
-          DISCUSS OPPORTUNITIES <span>→</span>
-        </a>
-
-      </div>
-
-    </article>
-
-  </div>
-
-  <div class="portfolio-note">
-    Property categories are presented for illustrative purposes.
-    They do not represent confirmed listings or available inventory.
-    Please contact our team to discuss current opportunities.
-  </div>
-
-</section>
-    
-
-    <!-- ==============================
-         LIVE PROJECTS FROM ADMIN
-    =============================== -->
-
-    <section class="section properties" id="live-projects">
-
-      <p class="eyebrow">OUR DEVELOPMENTS</p>
-
-      <h2>Featured Projects</h2>
-
-      <p class="section-description">
-        Explore projects and developments presented by
-        VANTAGE X GROUP LTD.
-      </p>
-
-      <div id="publicProjects" class="property-grid">
-
-        <p>Loading our projects...</p>
-
-      </div>
-
-    </section>
-
-
-    
-<!-- =========================================
-     INVESTMENT & STRATEGIC PARTNERSHIPS
-========================================= -->
-
-<section class="section investment" id="investment">
-
-  <div class="investment-container">
-
-    <!-- SECTION INTRODUCTION -->
-
-    <div class="investment-heading">
-
-      <p class="eyebrow">INVESTMENT &amp; PARTNERSHIPS</p>
-
-      <h2>
-        Capitalising on Vision.
-        <span>Creating Lasting Value.</span>
-      </h2>
-
-      <p class="investment-description">
-        At VANTAGE X GROUP LTD, we are interested in
-        exploring meaningful business opportunities,
-        responsible investment interests and strategic
-        partnerships that support sustainable growth
-        and long-term value creation.
-      </p>
-
-    </div>
-
-
-    <!-- OPPORTUNITY CATEGORIES -->
-
-    <div class="investment-grid">
-
-      <article class="investment-card">
-
-        <span class="investment-label">
-          REAL ESTATE
-        </span>
-
-        <h3>Property Investment Interests</h3>
-
-        <p>
-          Exploring residential, commercial and property
-          development opportunities with attention to
-          location, market conditions and long-term potential.
-        </p>
-
-        <a href="investor-application.html">
-          DISCUSS PROPERTY INTERESTS <span>→</span>
-        </a>
-
-      </article>
-
-
-      <article class="investment-card">
-
-        <span class="investment-label">
-          BUSINESS GROWTH
-        </span>
-
-        <h3>Strategic Business Opportunities</h3>
-
-        <p>
-          Exploring business initiatives, commercial
-          interests and potential investment collaborations
-          across relevant sectors.
-        </p>
-
-        <a href="investor-application.html">
-          DISCUSS BUSINESS OPPORTUNITIES <span>→</span>
-        </a>
-
-      </article>
-
-
-      <article class="investment-card">
-
-        <span class="investment-label">
-          COLLABORATION
-        </span>
-
-        <h3>Partnership &amp; Development</h3>
-
-        <p>
-          Building relationships with individuals,
-          organisations and prospective partners who
-          share an interest in responsible development
-          and business growth.
-        </p>
-
-        <a href="portals.html">
-          EXPLORE PARTNERSHIP ENQUIRIES <span>→</span>
-        </a>
-
-      </article>
-
-    </div>
-
-
-    <!-- INVESTOR PROCESS -->
-
-    <div class="investment-process">
-
-      <div class="investment-process-heading">
-
-        <p class="eyebrow">OUR APPROACH</p>
-
-        <h3>From Initial Interest to Informed Engagement.</h3>
-
-      </div>
-
-      <div class="investment-steps">
-
-        <div class="investment-step">
-          <span>01</span>
-          <h4>Make an Enquiry</h4>
-          <p>Share your investment interests or partnership proposal.</p>
-        </div>
-
-        <div class="investment-step">
-          <span>02</span>
-          <h4>Initial Discussion</h4>
-          <p>Discuss relevant interests, objectives and potential opportunities.</p>
-        </div>
-
-        <div class="investment-step">
-          <span>03</span>
-          <h4>Review &amp; Evaluation</h4>
-          <p>Consider available information, requirements and associated risks.</p>
-        </div>
-
-        <div class="investment-step">
-          <span>04</span>
-          <h4>Formal Engagement</h4>
-          <p>Proceed only where appropriate terms and documentation are agreed.</p>
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- INVESTOR CALL TO ACTION -->
-
-    <div class="investment-cta">
-
-      <p class="eyebrow">LET'S EXPLORE WHAT'S POSSIBLE</p>
-
-      <h3>
-        The Right Partnership Can Create
-        Extraordinary Possibilities.
-      </h3>
-
-      <p>
-        Connect with our team to discuss investment interests,
-        business proposals and potential strategic partnerships.
-      </p>
-
-      <a href="investor-application.html" class="btn-primary">
-        SUBMIT AN INVESTOR ENQUIRY
-      </a>
-
-    </div>
-
-
-    <!-- IMPORTANT DISCLOSURE -->
-
-    <p class="investment-disclaimer">
-      All investment and partnership opportunities are subject
-      to availability, due diligence, appropriate risk assessment,
-      formal agreements and applicable regulatory requirements.
-      Investment involves risk, and no financial return or profit
-      is guaranteed. Submission of an enquiry does not constitute
-      an investment offer or acceptance.
-    </p>
-
-  </div>
-
-</section>
-    
-
-
-    <!-- ==============================
-         LEADERSHIP SECTION
-    =============================== -->
-
-    <section class="section leadership">
-
-      <p class="eyebrow">
-        OUR LEADERSHIP
-      </p>
-
-      <h2>
-        Meet the Founder
-      </h2>
-
-      <div class="leader-card">
-
-        <div class="leader-image">
-
-          <img
-            src="ceo-founder.png"
-            alt="Abubakar Aliyu, Founder and CEO of VANTAGE X GROUP LTD"
-          >
-
-        </div>
-
-        <div class="leader-details">
-
-          <h3>Abubakar Aliyu</h3>
-
-          <p>
-            Founder &amp; Chief Executive Officer
+  </section>
+  
+  <!-- MAIN CORPORATE HEADQUARTERS -->
+  <main id="headquarters">
+
+    <!-- CORPORATE INTRODUCTION -->
+    <section class="vx-section vx-section-black" id="about">
+      <div class="vx-container">
+
+        <div class="vx-section-heading">
+          <span class="vx-eyebrow">WHO WE ARE</span>
+
+          <h2 class="vx-heading">
+            Building Value.
+            <span class="vx-gold-text">Creating Opportunities.</span>
+          </h2>
+
+          <p class="vx-description">
+            VANTAGE X GROUP LTD. — Estates &amp; Co. is a developing
+            Nigerian enterprise focused on real estate, investment,
+            business development, corporate services and strategic
+            partnerships.
           </p>
+        </div>
 
-          <p>
-            Leading the vision of VANTAGE X GROUP LTD
-            with a commitment to building value,
-            creating opportunities and pursuing excellence.
-          </p>
+        <div class="vx-grid">
+
+          <article class="vx-card">
+            <h3>Our Purpose</h3>
+            <p>
+              To identify meaningful opportunities, develop valuable
+              ventures and build relationships that support sustainable
+              growth.
+            </p>
+          </article>
+
+          <article class="vx-card">
+            <h3>Our Approach</h3>
+            <p>
+              We combine strategic thinking, responsible business
+              practices, innovation and collaboration to pursue
+              long-term value.
+            </p>
+          </article>
+
+          <article class="vx-card">
+            <h3>Our Direction</h3>
+            <p>
+              Beginning in Kano State, Nigeria, with an ambition to
+              expand our business activities and partnerships across
+              wider markets.
+            </p>
+          </article>
 
         </div>
 
-      </div>
+        <div style="margin-top:35px;">
+          <a href="company.html" class="vx-btn vx-btn-gold">
+            Discover Our Company
+          </a>
+        </div>
 
+      </div>
     </section>
-
-
-    
-<!-- =========================================
-     CONTACT & CORPORATE ENQUIRIES
-========================================= -->
-
-<section class="section contact" id="contact">
-
-  <div class="contact-container">
-
-    <div class="contact-heading">
-
-      <p class="eyebrow">CONNECT WITH VANTAGE X</p>
-
-      <h2>
-        Every Great Opportunity
-        <span>Begins With a Conversation.</span>
-      </h2>
-
-      <p class="contact-description">
-        Whether you are exploring property opportunities,
-        considering a business partnership or making a
-        corporate enquiry, our team welcomes the opportunity
-        to connect with you.
-      </p>
-
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-card">
-
-        <span class="contact-label">EMAIL ENQUIRIES</span>
-
-        <h3>Let's Talk Business.</h3>
-
-        <p>
-          Reach out to us for general enquiries,
-          corporate communication and partnership discussions.
-        </p>
-
-        <a
-          href="mailto:vantagexgroupltd@gmail.com"
-          class="contact-link">
-          vantagexgroupltd@gmail.com
-          <span>→</span>
-        </a>
-
-      </div>
-
-      <div class="contact-card">
-
-        <span class="contact-label">DIRECT COMMUNICATION</span>
-
-        <h3>Connect on WhatsApp.</h3>
-
-        <p>
-          Start a conversation with our team about
-          property interests, investment enquiries
-          and potential business opportunities.
-        </p>
-
-        <a
-          href="https://wa.me/2347084125531"
-          class="contact-link"
-          target="_blank"
-          rel="noopener noreferrer">
-          CHAT WITH OUR TEAM
-          <span>→</span>
-        </a>
-
-      </div>
-
-      <div class="contact-card">
-
-        <span class="contact-label">OUR LOCATION</span>
-
-        <h3>Kano State, Nigeria.</h3>
-
-        <p>
-          VANTAGE X GROUP LTD is building its business
-          presence from Kano State, Nigeria, with a
-          forward-looking outlook.
-        </p>
-
-        <span class="contact-location">
-          KANO STATE · NIGERIA
-        </span>
-
-      </div>
-
-    </div>
-
-    <div class="contact-bottom">
-
-      <p class="eyebrow">VANTAGE X GROUP LTD · ESTATES &amp; CO.</p>
-
-      <h3>
-        Building Relationships.
-        Creating Lasting Value.
-      </h3>
-
-      <p>
-        We look forward to meaningful conversations,
-        valuable connections and opportunities for
-        responsible collaboration.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-    
-
-
-
-<!-- =========================================
-     VANTAGE X GROUP LTD — CORPORATE FOOTER
-========================================= -->
-
-<footer class="footer">
-
-  <div class="footer-container">
-
-    <!-- COMPANY IDENTITY -->
-
-    <div class="footer-brand">
-
-      <h3>VANTAGE X GROUP LTD</h3>
-
-      <span class="footer-subtitle">ESTATES &amp; CO.</span>
-
-      <p class="footer-motto">
-        Building Value. Creating Opportunities.
-      </p>
-
-      <p class="footer-description">
-        Exploring opportunities across real estate,
-        investment, business development and professional
-        corporate services.
-      </p>
-
-    </div>
-
-    <!-- QUICK NAVIGATION -->
-
-    <div class="footer-column">
-
-      <h4>QUICK LINKS</h4>
-
-      <a href="index.html">Home</a>
-      <a href="company.html">About Our Company</a>
-      <a href="index.html#services">Our Services</a>
-      <a href="index.html#properties">Property Portfolio</a>
-      <a href="index.html#investment">Investment &amp; Partnerships</a>
-      <a href="index.html#contact">Contact Us</a>
-
-    </div>
 
     <!-- BUSINESS DIVISIONS -->
+    <section class="vx-section" id="divisions">
+      <div class="vx-container">
 
-    <div class="footer-column">
+        <div class="vx-section-heading">
+          <span class="vx-eyebrow">OUR BUSINESS PORTFOLIO</span>
 
-      <h4>OUR BUSINESS</h4>
+          <h2 class="vx-heading">
+            Our Business <span class="vx-gold-text">Divisions</span>
+          </h2>
 
-      <a href="index.html#services">Real Estate &amp; Property</a>
-      <a href="index.html#investment">Investment Opportunities</a>
-      <a href="index.html#services">Business Development</a>
-      <a href="index.html#services">Corporate Services</a>
+          <p class="vx-description">
+            Our business structure brings together complementary areas
+            of enterprise under one corporate identity.
+          </p>
+        </div>
 
-      <a href="portals.html">Investor &amp; Client Portals</a>
+        <div class="vx-grid">
 
-    </div>
+          <article class="vx-card">
+            <h3>Real Estate</h3>
+            <p>
+              Property opportunities, development, property services
+              and real estate investment initiatives.
+            </p>
+          </article>
 
-    <!-- CONTACT INFORMATION -->
+          <article class="vx-card">
+            <h3>Investment</h3>
+            <p>
+              Strategic investment opportunities and responsible
+              approaches to building long-term business value.
+            </p>
+          </article>
 
-    <div class="footer-column footer-contact">
+          <article class="vx-card">
+            <h3>Business Development</h3>
+            <p>
+              Enterprise development, commercial opportunities,
+              growth strategies and business relationships.
+            </p>
+          </article>
 
-      <h4>GET IN TOUCH</h4>
+          <article class="vx-card">
+            <h3>Corporate Services</h3>
+            <p>
+              Business support, corporate coordination and
+              professional services for clients and organisations.
+            </p>
+          </article>
 
-      <p>Kano State, Nigeria</p>
+          <article class="vx-card">
+            <h3>Strategic Partnerships</h3>
+            <p>
+              Collaboration with organisations, professionals,
+              developers and other business stakeholders.
+            </p>
+          </article>
 
-      <a href="mailto:vantagexgroupltd@gmail.com">
-        vantagexgroupltd@gmail.com
-      </a>
+        </div>
 
-      <a href="https://wa.me/2347084125531"
-         target="_blank"
-         rel="noopener noreferrer">
-        WhatsApp: +234 708 412 5531
-      </a>
+      </div>
+    </section>
 
-      <a href="https://wa.me/2349168420095"
-         target="_blank"
-         rel="noopener noreferrer">
-        WhatsApp: +234 916 842 0095
-      </a>
+    <!-- CORPORATE PROJECTS -->
+    <section class="vx-section vx-section-dark" id="projects">
+      <div class="vx-container">
 
-    </div>
+        <div class="vx-section-heading">
+          <span class="vx-eyebrow">OUR DEVELOPMENTS</span>
 
-  </div>
+          <h2 class="vx-heading">
+            Projects &amp; <span class="vx-gold-text">Opportunities</span>
+          </h2>
 
-  <!-- FOOTER BOTTOM -->
+          <p class="vx-description">
+            Explore projects and business initiatives published
+            through our corporate platform.
+          </p>
+        </div>
 
-  <div class="footer-bottom">
+        <div id="publicProjects" class="vx-grid">
+          <div class="vx-loading">
+            Loading published projects...
+          </div>
+        </div>
 
-    <div class="footer-legal">
+        <div style="margin-top:30px;">
+          <a href="investor.html" class="vx-btn vx-btn-outline">
+            Explore Investor Portal
+          </a>
+        </div>
 
-      <a href="company.html">COMPANY PROFILE</a>
-
-      <a href="privacy.html">PRIVACY POLICY</a>
-
-      <a href="portals.html">PORTALS</a>
-
-    </div>
-
-    <p>
-      © <span id="year">2026</span>
-      VANTAGE X GROUP LTD. All Rights Reserved.
-    </p>
-
-    <p class="footer-signature">
-      BUILDING VALUE. CREATING OPPORTUNITIES.
-    </p>
-
-  </div>
-
-</footer>
+      </div>
+    </section>
     
+    <!-- FOUR CORPORATE PLATFORMS -->
+    <section class="vx-section vx-section-black" id="portals">
+      <div class="vx-container">
 
+        <div class="vx-section-heading">
+          <span class="vx-eyebrow">CONNECTED DIGITAL ECOSYSTEM</span>
 
-  <!-- ==============================
-       WHATSAPP FLOATING BUTTON
-  =============================== -->
+          <h2 class="vx-heading">
+            Explore Our <span class="vx-gold-text">Platforms</span>
+          </h2>
 
-  <a
-    href="https://wa.me/2347084125531?text=Hello%20VANTAGE%20X%20GROUP%20LTD.%20I%20would%20like%20to%20make%20an%20enquiry."
-    class="whatsapp-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with VANTAGE X GROUP LTD on WhatsApp">
+          <p class="vx-description">
+            Access the dedicated digital platforms of VANTAGE X GROUP LTD.
+            Each platform provides services and experiences designed
+            for its respective community.
+          </p>
+        </div>
 
-    <span class="whatsapp-icon">☏</span>
+        <div class="vx-portal-grid">
 
-    <span>CHAT WITH US</span>
+          <article class="vx-portal-card">
+            <h3>Investor Portal</h3>
+            <p>
+              Access investor registration, applications,
+              investment opportunities and application updates.
+            </p>
+            <a href="investor.html" class="vx-btn vx-btn-gold">
+              Enter Investor Portal
+            </a>
+          </article>
 
-  </a>
+          <article class="vx-portal-card">
+            <h3>Client Portal</h3>
+            <p>
+              A dedicated environment for client services,
+              requests, project updates and communication.
+            </p>
+            <a href="mailto:vantagexgroup.office@gmail.com?subject=Client%20Portal%20Enquiry"
+               class="vx-btn vx-btn-outline">
+              Enquire About Client Access
+            </a>
+          </article>
 
+          <article class="vx-portal-card">
+            <h3>Partnership Portal</h3>
+            <p>
+              Connect with VANTAGE X for partnership proposals,
+              collaboration opportunities and business development.
+            </p>
+            <a href="mailto:vantagexgroup.office@gmail.com?subject=Partnership%20Enquiry"
+               class="vx-btn vx-btn-outline">
+              Propose a Partnership
+            </a>
+          </article>
 
-  <!-- ==============================
-       JAVASCRIPT
-  =============================== -->
+          <article class="vx-portal-card">
+            <h3>VANTAGE X COMMUNITY</h3>
+            <p>
+              Discover our separate digital community for
+              content, learning, business and meaningful connections.
+            </p>
+            <a
+              href="https://vantage-x-platform.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="vx-btn vx-btn-gold"
+            >
+              Enter Community
+            </a>
+          </article>
 
-  <script src="script.js?v=3"></script>
+        </div>
 
-</body>
+      </div>
+    </section>
+
+    <!-- CORPORATE CONTACT -->
+    <section class="vx-section" id="contact">
+      <div class="vx-container">
+
+        <div class="vx-section-heading">
+          <span class="vx-eyebrow">CONNECT WITH US</span>
+
+          <h2 class="vx-heading">
+            Let's Create <span class="vx-gold-text">Opportunities</span>
+          </h2>
+
+          <p class="vx-description">
+            For business enquiries, property opportunities,
+            investment enquiries and strategic partnerships,
+            contact our corporate office.
+          </p>
+        </div>
+
+        <div class="vx-grid">
+
+          <article class="vx-card">
+            <h3>Corporate Office</h3>
+            <p>Kano State, Nigeria</p>
+          </article>
+
+          <article class="vx-card">
+            <h3>Email</h3>
+            <p>
+              <a href="mailto:vantagexgroup.office@gmail.com">
+                vantagexgroup.office@gmail.com
+              </a>
+            </p>
+          </article>
+
+          <article class="vx-card">
+            <h3>WhatsApp</h3>
+            <p>
+              <a
+                href="https://wa.me/2347084125531"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +234 708 412 5531
+              </a>
+            </p>
+          </article>
+
+        </div>
+
+        <div style="margin-top:35px;">
+          <a
+            href="https://wa.me/2347084125531"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vx-btn vx-btn-gold"
+          >
+            Contact Our Office
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    
+    </main>
+
+    <!-- CORPORATE FOOTER -->
+    <footer class="vx-footer">
+      <div class="vx-container">
+
+        <div class="vx-footer-grid">
+
+          <div>
+            <a href="index.html" class="vx-brand">
+              <img
+                src="vantage-x-logo.png"
+                alt="VANTAGE X GROUP LTD. logo"
+              >
+            </a>
+
+            <h3 style="margin-top:20px;">
+              VANTAGE X GROUP LTD. — Estates &amp; Co.
+            </h3>
+
+            <p>
+              Building Value. Creating Opportunities.
+            </p>
+
+            <p style="margin-top:12px;">
+              A developing Nigerian enterprise pursuing real estate,
+              investment, business development and strategic partnerships.
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="company.html">Company Profile</a></p>
+            <p><a href="#divisions">Business Divisions</a></p>
+            <p><a href="#projects">Projects</a></p>
+            <p><a href="#portals">Digital Platforms</a></p>
+          </div>
+
+          <div>
+            <h3>Corporate Platforms</h3>
+            <p><a href="investor.html">Investor Portal</a></p>
+            <p><a href="mailto:vantagexgroup.office@gmail.com?subject=Client%20Portal%20Enquiry">Client Portal Enquiries</a></p>
+            <p><a href="mailto:vantagexgroup.office@gmail.com?subject=Partnership%20Enquiry">Partnership Enquiries</a></p>
+            <p>
+              <a
+                href="https://vantage-x-platform.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VANTAGE X COMMUNITY
+              </a>
+            </p>
+          </div>
+
+        </div>
+
+        <div class="vx-footer-bottom">
+          <p>
+            &copy; <span id="copyrightYear">2026</span>
+            VANTAGE X GROUP LTD. All rights reserved.
+          </p>
+
+          <p style="margin-top:8px;">
+            <a href="privacy.html">Privacy Policy</a>
+            &nbsp; | &nbsp;
+            <a href="mailto:vantagexgroup.office@gmail.com">
+              Contact Corporate Office
+            </a>
+          </p>
+
+          <p style="margin-top:8px;">
+            Kano State, Nigeria
+          </p>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- WHATSAPP CONTACT -->
+    <a
+      href="https://wa.me/2347084125531"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact VANTAGE X GROUP LTD. on WhatsApp"
+      style="
+        position:fixed;
+        right:20px;
+        bottom:20px;
+        z-index:999;
+        background:#D6B779;
+        color:#080808;
+        padding:13px 18px;
+        border-radius:30px;
+        font-weight:700;
+        font-size:12px;
+        box-shadow:0 8px 25px rgba(0,0,0,.35);
+      "
+    >
+      WhatsApp
+    </a>
+
+    <!-- SHARED WEBSITE CONFIGURATION -->
+    <script src="supabase-config.js" defer></script>
+    <script src="company-data.js" defer></script>
+
+    <!-- EXISTING WEBSITE FUNCTIONALITY -->
+    <script src="script.js" defer></script>
+
+    <!-- COPYRIGHT YEAR -->
+    <script>
+      document.getElementById("copyrightYear").textContent =
+        new Date().getFullYear();
+    </script>
+
+  </body>
 </html>
-
