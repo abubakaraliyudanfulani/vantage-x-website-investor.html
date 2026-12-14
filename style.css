@@ -1102,8 +1102,3 @@ button:focus-visible {
   display: inline !important;
   white-space: nowrap;
 }
-
-html,
-body {
-  overflow-x: hidden;
-}
