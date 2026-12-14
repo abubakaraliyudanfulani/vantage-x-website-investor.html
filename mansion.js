@@ -95,3 +95,132 @@ if (renderer) {
   window.addEventListener("resize", resizeScene);
   resizeScene();
 }
+
+/* ==========================================
+   VANTAGE X — MANSION ARCHITECTURE
+========================================== */
+
+if (renderer) {
+  const mansion = new THREE.Group();
+  scene.add(mansion);
+
+  const blackStone = new THREE.MeshStandardMaterial({
+    color: "#171717",
+    roughness: 0.32,
+    metalness: 0.45
+  });
+
+  const darkGlass = new THREE.MeshStandardMaterial({
+    color: "#15191c",
+    roughness: 0.12,
+    metalness: 0.65
+  });
+
+  const gold = new THREE.MeshStandardMaterial({
+    color: "#D6B779",
+    metalness: 0.75,
+    roughness: 0.22
+  });
+
+  const windowLight = new THREE.MeshStandardMaterial({
+    color: "#FFE1A3",
+    emissive: "#D69C42",
+    emissiveIntensity: 1.8
+  });
+
+  function buildingPart(
+    width,
+    height,
+    depth,
+    x,
+    y,
+    z,
+    material
+  ) {
+    const part = new THREE.Mesh(
+      new THREE.BoxGeometry(width, height, depth),
+      material
+    );
+
+    part.position.set(x, y, z);
+    mansion.add(part);
+
+    return part;
+  }
+
+  // MAIN CENTRAL BUILDING
+  buildingPart(15, 8, 8, 0, 4, 0, blackStone);
+  buildingPart(15, 0.35, 8.5, 0, 8.1, 0, gold);
+
+  // LEFT AND RIGHT WINGS
+  buildingPart(8, 5.5, 7, -11.5, 2.75, 0, blackStone);
+  buildingPart(8, 5.5, 7, 11.5, 2.75, 0, blackStone);
+
+  buildingPart(8, 0.3, 7.5, -11.5, 5.6, 0, gold);
+  buildingPart(8, 0.3, 7.5, 11.5, 5.6, 0, gold);
+
+  // UPPER CENTRAL FLOOR
+  buildingPart(10, 4.5, 6, 0, 10.3, 0, blackStone);
+
+  // CENTRAL ROOFLINE
+  buildingPart(11, 0.35, 7, 0, 12.6, 0, gold);
+
+  // FRONT WINDOWS
+  for (let side of [-1, 1]) {
+    for (let level of [2.8, 9.8]) {
+      for (let position of [-3, 3]) {
+        buildingPart(
+          1.8,
+          2.4,
+          0.12,
+          position,
+          level,
+          4.08,
+          windowLight
+        );
+      }
+    }
+  }
+
+  // WING WINDOWS
+  for (let side of [-1, 1]) {
+    for (let position of [-12, -10, 10, 12]) {
+      buildingPart(
+        1.1,
+        2.1,
+        0.12,
+        position,
+        2.8,
+        3.56,
+        windowLight
+      );
+    }
+  }
+
+  // GRAND ENTRANCE FRAME
+  buildingPart(4.5, 5.2, 0.5, 0, 2.6, 4.35, gold);
+  buildingPart(3.8, 4.7, 0.25, 0, 2.35, 4.65, darkGlass);
+
+  // FRONT ENTRANCE STEPS
+  for (let step = 0; step < 5; step++) {
+    buildingPart(
+      7 + step * 1.3,
+      0.3,
+      1.2,
+      0,
+      0.2 + step * 0.3,
+      5.2 + step * 1.1,
+      blackStone
+    );
+  }
+
+  // GOLD LIGHTING AT THE ENTRANCE
+  const entranceGlow = new THREE.PointLight(
+    0xffd58a,
+    100,
+    20
+  );
+
+  entranceGlow.position.set(0, 4, 7);
+  mansion.add(entranceGlow);
+}
