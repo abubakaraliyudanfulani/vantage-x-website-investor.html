@@ -28,6 +28,8 @@ camera.position.set(0, 7, 38);
 camera.lookAt(0, 5, 0);
 
 let renderer;
+let mansion;
+let gold;
 
 try {
   renderer = new THREE.WebGLRenderer({
