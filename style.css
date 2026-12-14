@@ -1003,3 +1003,37 @@ button:focus-visible {
     padding: 27px;
   }
 }
+
+/* PREMIUM COMPANY PROFILE BUTTON */
+
+.vx-hero-actions .vx-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 0 28px;
+  background: #D9DEE5;
+  color: #07090D;
+  border: 1px solid #D9DEE5;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  transition: all 0.3s ease;
+}
+
+.vx-hero-actions .vx-button-primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.vx-hero-actions .vx-button-primary span {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.vx-hero-actions .vx-button-primary:hover span {
+  transform: translate(3px, -3px);
+}
