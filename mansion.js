@@ -301,3 +301,102 @@ if (renderer) {
   leftDoor.add(leftHandle);
   rightDoor.add(rightHandle);
 }
+
+/* ==========================================
+   VANTAGE X — CINEMATIC ANIMATION
+========================================== */
+
+if (renderer && leftDoor && rightDoor) {
+  const clock = new THREE.Clock();
+
+  let animationTime = 0;
+  let entranceReady = false;
+  let hasEntered = false;
+
+  const animationDuration = 8;
+
+  if (enterButton) {
+    enterButton.disabled = true;
+    enterButton.textContent = "Preparing Headquarters...";
+    enterButton.style.opacity = "0";
+    enterButton.style.pointerEvents = "none";
+  }
+
+  function revealEntrance() {
+    entranceReady = true;
+
+    if (enterButton) {
+      enterButton.disabled = false;
+      enterButton.textContent = "ENTER VANTAGE X";
+      enterButton.style.opacity = "1";
+      enterButton.style.pointerEvents = "auto";
+    }
+  }
+
+  function finishAnimation() {
+    animationTime = animationDuration;
+
+    camera.position.set(0, 7, 25);
+    camera.lookAt(0, 5, 0);
+
+    leftDoor.rotation.y = -1.15;
+    rightDoor.rotation.y = 1.15;
+
+    revealEntrance();
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const delta = Math.min(clock.getDelta(), 0.05);
+
+    if (!entranceReady) {
+      animationTime += delta;
+
+      const progress = Math.min(
+        animationTime / animationDuration,
+        1
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      camera.position.z = 38 - (13 * eased);
+      camera.position.y = 7 - (0.5 * eased);
+      camera.lookAt(0, 5, 0);
+
+      const doorProgress = Math.max(
+        0,
+        Math.min((progress - 0.55) / 0.45, 1)
+      );
+
+      const doorOpening = doorProgress * doorProgress *
+        (3 - 2 * doorProgress);
+
+      leftDoor.rotation.y = -1.15 * doorOpening;
+      rightDoor.rotation.y = 1.15 * doorOpening;
+
+      if (progress >= 1) {
+        revealEntrance();
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  if (enterButton) {
+    enterButton.addEventListener("click", function () {
+      if (!entranceReady || hasEntered) return;
+
+      hasEntered = true;
+      enterButton.textContent = "WELCOME TO VANTAGE X";
+
+      window.location.href = "home.html";
+    });
+  }
+
+  if (skipButton) {
+    skipButton.addEventListener("click", finishAnimation);
+  }
+}
