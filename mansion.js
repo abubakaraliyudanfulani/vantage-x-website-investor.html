@@ -1,40 +1,50 @@
-
 /* =========================================
    VANTAGE X GROUP LTD.
-   3D DIGITAL HEADQUARTERS
-   MANSION ENGINE
+   DIGITAL HEADQUARTERS
+   MANSION EXPERIENCE CONTROLLER
 ========================================= */
 
 import * as THREE from
-  "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+  "https://esm.sh/three@0.180.0";
 
 import { GLTFLoader } from
-  "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
+  "https://esm.sh/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
 
 const canvas = document.getElementById("mansionCanvas");
 const sceneContainer = document.getElementById("mansionScene");
 
-if (!canvas || !sceneContainer) {
-  console.info("VANTAGE X 3D experience is not present on this page.");
-} else {
+const enterButton = document.getElementById("enterHeadquarters");
+const skipButton = document.getElementById("skipMansionIntro");
+
+const headquarters = document.getElementById("headquarters");
+
+if (canvas && sceneContainer) {
   initializeMansion();
 }
 
 function initializeMansion() {
+  let renderer;
+  let animationFrame;
+  let mansionModel = null;
+  let sceneReady = false;
+  let entered = false;
+
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  let renderer;
-  let animationFrame;
-  let mansionModel = null;
+  sceneContainer.style.position = "relative";
+  sceneContainer.style.minHeight = "650px";
+  canvas.style.width = "100%";
+  canvas.style.height = "650px";
+  canvas.style.display = "block";
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#080808");
 
   const camera = new THREE.PerspectiveCamera(
     45,
-    sceneContainer.clientWidth / sceneContainer.clientHeight,
+    sceneContainer.clientWidth / 650,
     0.1,
     1000
   );
@@ -43,7 +53,7 @@ function initializeMansion() {
 
   try {
     renderer = new THREE.WebGLRenderer({
-      canvas: canvas,
+      canvas,
       antialias: true,
       alpha: false,
       powerPreference: "high-performance"
@@ -54,24 +64,21 @@ function initializeMansion() {
   }
 
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
+    Math.min(window.devicePixelRatio || 1, 1.5)
   );
 
   renderer.setSize(
     sceneContainer.clientWidth,
-    sceneContainer.clientHeight
+    650
   );
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   /* LIGHTING */
 
-  const ambientLight = new THREE.AmbientLight(
-    0xffffff,
-    1.5
+  scene.add(
+    new THREE.AmbientLight(0xffffff, 1.5)
   );
-
-  scene.add(ambientLight);
 
   const sunlight = new THREE.DirectionalLight(
     0xffe5b5,
@@ -90,28 +97,21 @@ function initializeMansion() {
   entranceLight.position.set(0, 4, 5);
   scene.add(entranceLight);
 
-  /* TEMPORARY ARCHITECTURAL PLACEHOLDER */
-
-  const groundGeometry = new THREE.PlaneGeometry(
-    100,
-    100
-  );
-
-  const groundMaterial = new THREE.MeshStandardMaterial({
-    color: "#151515",
-    roughness: 0.9
-  });
+  /* TEMPORARY GROUND */
 
   const ground = new THREE.Mesh(
-    groundGeometry,
-    groundMaterial
+    new THREE.PlaneGeometry(100, 100),
+    new THREE.MeshStandardMaterial({
+      color: "#151515",
+      roughness: 0.9
+    })
   );
 
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.1;
   scene.add(ground);
 
-  /* LOAD THE FUTURE MANSION MODEL */
+  /* LOAD MANSION MODEL */
 
   const loader = new GLTFLoader();
 
@@ -120,39 +120,73 @@ function initializeMansion() {
 
     function (gltf) {
       mansionModel = gltf.scene;
-
-      mansionModel.position.set(0, 0, 0);
-      mansionModel.scale.set(1, 1, 1);
-
       scene.add(mansionModel);
 
-      sceneContainer.classList.add("vx-scene-ready");
+      sceneReady = true;
+
+      if (enterButton) {
+        enterButton.disabled = false;
+        enterButton.textContent = "Enter Headquarters";
+      }
+
+      sceneContainer.setAttribute(
+        "data-3d-status",
+        "ready"
+      );
     },
 
     undefined,
 
-    function () {
-      console.info(
-        "Mansion model is not installed yet. The 3D scene remains in fallback mode."
-      );
+    function (error) {
+      console.error("Mansion model loading failed:", error);
+      showFallback();
     }
   );
 
-  /* RESPONSIVE CAMERA */
+  /* ENTER HEADQUARTERS */
+
+  if (enterButton) {
+    enterButton.addEventListener("click", function () {
+      if (!sceneReady || entered) return;
+
+      entered = true;
+
+      enterButton.disabled = true;
+      enterButton.textContent = "Entering Headquarters...";
+
+      if (headquarters) {
+        headquarters.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth"
+        });
+      }
+    });
+  }
+
+  /* SKIP INTRO */
+
+  if (skipButton) {
+    skipButton.addEventListener("click", function () {
+      if (headquarters) {
+        headquarters.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth"
+        });
+      }
+    });
+  }
+
+  /* RESPONSIVE RENDERING */
 
   function resizeScene() {
     const width = sceneContainer.clientWidth;
-    const height = Math.max(
-      sceneContainer.clientHeight,
-      400
-    );
+    const height = 650;
 
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
 
     renderer.setSize(width, height);
+
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 2)
+      Math.min(window.devicePixelRatio || 1, 1.5)
     );
   }
 
@@ -175,11 +209,15 @@ function initializeMansion() {
   /* FALLBACK */
 
   function showFallback() {
-    sceneContainer.classList.add("vx-scene-fallback");
     sceneContainer.setAttribute(
       "data-3d-status",
-      "unsupported"
+      "unavailable"
     );
+
+    if (enterButton) {
+      enterButton.disabled = true;
+      enterButton.textContent = "3D Experience Unavailable";
+    }
   }
 
   /* CLEANUP */
@@ -189,21 +227,6 @@ function initializeMansion() {
     window.removeEventListener("resize", resizeScene);
 
     renderer.dispose();
-
-    if (mansionModel) {
-      mansionModel.traverse(function (object) {
-        if (object.geometry) object.geometry.dispose();
-
-        if (object.material) {
-          const materials = Array.isArray(object.material)
-            ? object.material
-            : [object.material];
-
-          materials.forEach(function (material) {
-            material.dispose();
-          });
-        }
-      });
-    }
   });
 }
+
