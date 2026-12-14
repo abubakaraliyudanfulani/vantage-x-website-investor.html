@@ -192,7 +192,7 @@ h3 {
       rgba(5, 12, 22, 0.70) 42%,
       rgba(5, 12, 22, 0.25) 100%
     ),
-    url("assets/vantage-mansion.jpg");
+    url("vantage-mansion.jpg");
 
   background-size: cover;
   background-position: center 55%;
