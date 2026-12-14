@@ -118,7 +118,7 @@ if (renderer) {
     metalness: 0.65
   });
 
-  const gold = new THREE.MeshStandardMaterial({
+  gold = new THREE.MeshStandardMaterial({
     color: "#D6B779",
     metalness: 0.75,
     roughness: 0.22
