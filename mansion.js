@@ -33,21 +33,27 @@ function initializeMansion() {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  sceneContainer.style.position = "relative";
-  sceneContainer.style.minHeight = "650px";
-  canvas.style.width = "100%";
-  canvas.style.height = "650px";
-  canvas.style.display = "block";
-
+  
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#080808");
 
+  const sceneWidth = Math.max(
+    sceneContainer.clientWidth,
+    1
+  );
+
+  const sceneHeight = Math.max(
+    sceneContainer.clientHeight,
+    650
+  );
+
   const camera = new THREE.PerspectiveCamera(
     45,
-    sceneContainer.clientWidth / 650,
+    sceneWidth / sceneHeight,
     0.1,
     1000
   );
+   
 
   camera.position.set(0, 5, 18);
 
