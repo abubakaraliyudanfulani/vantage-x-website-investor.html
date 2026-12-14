@@ -240,6 +240,7 @@
     `;
 
     document.body.appendChild(whatsappButton);
+whatsappButton.style.display = "inline-flex";
 
   });
 })();
