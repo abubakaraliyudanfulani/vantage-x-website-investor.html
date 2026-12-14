@@ -103,7 +103,7 @@ if (renderer) {
 ========================================== */
 
 if (renderer) {
-  const mansion = new THREE.Group();
+  mansion = new THREE.Group();
   scene.add(mansion);
 
   const blackStone = new THREE.MeshStandardMaterial({
