@@ -169,50 +169,60 @@ h3 {
   cursor: pointer;
 }
 
-/* =========================================
-   HERO SECTION
-========================================= */
 
+/* =========================================
+   VANTAGE X — REAL ESTATE & CONSTRUCTION HERO
+========================================= */
 
 .vx-hero {
   position: relative;
-  min-height: 720px;
+  min-height: 780px;
   display: flex;
   align-items: center;
   overflow: hidden;
+  isolation: isolate;
   color: #FFFFFF;
+
+  background-color: #172638;
 
   background-image:
     linear-gradient(
       90deg,
-      rgba(5, 8, 14, 0.92) 0%,
-      rgba(5, 8, 14, 0.72) 55%,
-      rgba(5, 8, 14, 0.35) 100%
+      rgba(5, 12, 22, 0.88) 0%,
+      rgba(5, 12, 22, 0.70) 42%,
+      rgba(5, 12, 22, 0.25) 100%
     ),
     url("assets/vantage-mansion.jpg");
 
   background-size: cover;
-  background-position: center;
+  background-position: center 55%;
   background-repeat: no-repeat;
 }
+
+/* Remove previous decorative smoke effects */
 
 .vx-hero::before,
 .vx-hero::after {
   content: none;
 }
 
+/* HERO CONTENT */
 
 .vx-hero-content {
   position: relative;
   z-index: 2;
   width: min(92%, var(--vx-container));
   margin: 0 auto;
-  padding: 110px 0;
+  padding: 120px 0;
 }
 
 .vx-hero .vx-eyebrow {
-  color: var(--vx-silver);
+  color: #D9DEE5;
   margin-bottom: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .vx-hero h1 {
@@ -223,11 +233,12 @@ h3 {
   letter-spacing: -1.5px;
   line-height: 1.12;
   margin-bottom: 28px;
+  color: #FFFFFF;
 }
 
 .vx-hero-description {
-  max-width: 620px;
-  color: #C4CBD5;
+  max-width: 650px;
+  color: #E0E5EC;
   font-size: 16px;
   line-height: 1.9;
   margin-bottom: 38px;
@@ -242,11 +253,30 @@ h3 {
 
 .vx-hero-caption {
   margin-top: 65px;
-  color: #AEB7C4;
+  color: #D0D7E0;
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+
+/* MOBILE HERO */
+
+@media (max-width: 680px) {
+  .vx-hero {
+    min-height: 680px;
+    background-position: 60% center;
+  }
+
+  .vx-hero-content {
+    padding: 100px 0;
+  }
+
+  .vx-hero-description {
+    font-size: 14px;
+  }
+}
+
 
 /* =========================================
    BUTTON SYSTEM
