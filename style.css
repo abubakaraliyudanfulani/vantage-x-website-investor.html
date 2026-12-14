@@ -765,3 +765,107 @@ button:focus-visible {
     padding: 28px;
   }
 }
+
+/* VANTAGE X DIGITAL PLATFORM SHOWCASE */
+
+.vx-platform-section {
+  background: #080B11;
+  color: #FFFFFF;
+}
+
+.vx-platform-heading {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.vx-platform-heading h2 {
+  color: #FFFFFF;
+}
+
+.vx-platform-heading > p:last-child {
+  color: #AEB8C6;
+  line-height: 1.9;
+}
+
+.vx-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.vx-platform-card {
+  min-height: 300px;
+  padding: 38px;
+  border: 1px solid rgba(217, 222, 229, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #172235, #0B1019);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.vx-platform-card:hover {
+  transform: translateY(-6px);
+  border-color: #D9DEE5;
+}
+
+.vx-platform-label {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #B8C6D8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.vx-platform-card h3 {
+  color: #FFFFFF;
+  font-family: var(--vx-heading);
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.vx-platform-card p {
+  color: #B9C2CF;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.vx-platform-action {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  align-self: flex-start;
+  padding: 12px 18px;
+  border-radius: 4px;
+  background: #D9DEE5;
+  color: #07090D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  transition: background 0.25s ease;
+}
+
+.vx-platform-action:hover {
+  background: #FFFFFF;
+}
+
+.vx-platform-action span {
+  font-size: 19px;
+}
+
+@media (max-width: 680px) {
+  .vx-platform-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vx-platform-card {
+    min-height: 260px;
+    padding: 27px;
+  }
+}
