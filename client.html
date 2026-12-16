@@ -1837,6 +1837,94 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 </script>
+  
+<script>
+/* VANTAGE X DASHBOARD NAVIGATION */
+
+function navigateTo(page) {
+
+  document.querySelectorAll(".portal-page").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById("page-" + page)?.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  const title = document.getElementById("pageTitle");
+
+  if (title) {
+    title.textContent =
+      page.charAt(0).toUpperCase() + page.slice(1);
+  }
+
+  closeMobileSidebar();
+}
+
+function closeMobileSidebar() {
+
+  document.getElementById("sidebar")?.classList.remove("open");
+
+  document.getElementById("mobileOverlay")?.classList.remove("show");
+
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+
+    button.addEventListener("click", () => {
+      navigateTo(button.dataset.page);
+    });
+
+  });
+
+  document.getElementById("logoutButton")
+    ?.addEventListener("click", logoutClient);
+
+  document.getElementById("settingsLogoutButton")
+    ?.addEventListener("click", logoutClient);
+
+  document.getElementById("mobileMenuButton")
+    ?.addEventListener("click", () => {
+      document.getElementById("sidebar")?.classList.add("open");
+      document.getElementById("mobileOverlay")?.classList.add("show");
+    });
+
+  document.getElementById("mobileOverlay")
+    ?.addEventListener("click", closeMobileSidebar);
+
+  const date = document.getElementById("currentDate");
+
+  if (date) {
+    date.textContent = new Date().toLocaleDateString("en-NG", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  }
+
+  if (currentProfile) {
+    const name = currentProfile.full_name || "Client";
+    const initial = name.charAt(0).toUpperCase();
+
+    document.getElementById("sidebarName").textContent = name;
+    document.getElementById("topClientName").textContent = name;
+    document.getElementById("welcomeName").textContent = name;
+
+    document.getElementById("sidebarAvatar").textContent = initial;
+    document.getElementById("topAvatar").textContent = initial;
+  }
+
+});
+</script>
+  
 </body>
 </html>
 
