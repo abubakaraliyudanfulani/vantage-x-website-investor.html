@@ -732,7 +732,502 @@
       <span id="topClientName">Client Account</span>
     </header>
 
-    <div id="portalContent"></div>
+    
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="dashboard-sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <strong>VANTAGE X</strong>
+      <span>CLIENT PORTAL</span>
+    </div>
+
+    <div class="sidebar-client">
+      <div class="client-avatar" id="sidebarAvatar">C</div>
+      <div>
+        <strong id="sidebarName">Client Account</strong>
+        <small>Verified Client</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-navigation">
+
+      <button class="nav-btn active" data-page="dashboard">
+        <i class="fa-solid fa-house"></i> Overview
+      </button>
+
+      <button class="nav-btn" data-page="projects">
+        <i class="fa-solid fa-building"></i> My Projects
+      </button>
+
+      <button class="nav-btn" data-page="invoices">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Invoices
+      </button>
+
+      <button class="nav-btn" data-page="documents">
+        <i class="fa-solid fa-folder-open"></i> Documents
+      </button>
+
+      <button class="nav-btn" data-page="messages">
+        <i class="fa-solid fa-comments"></i> Messages
+      </button>
+
+      <button class="nav-btn" data-page="notifications">
+        <i class="fa-solid fa-bell"></i> Notifications
+      </button>
+
+      <button class="nav-btn" data-page="support">
+        <i class="fa-solid fa-headset"></i> Support Centre
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <button class="nav-btn" data-page="profile">
+        <i class="fa-solid fa-user"></i> My Profile
+      </button>
+
+      <button class="nav-btn" data-page="settings">
+        <i class="fa-solid fa-gear"></i> Account Settings
+      </button>
+
+    </nav>
+
+    <button class="sidebar-logout" id="logoutButton">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Sign Out
+    </button>
+
+  </aside>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- MAIN WORKSPACE -->
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+
+      <button class="mobile-menu" id="mobileMenuButton"
+              aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div>
+        <h2 id="pageTitle">Overview</h2>
+        <p id="currentDate"></p>
+      </div>
+
+      <div class="header-client">
+        <span id="topClientName">Client Account</span>
+        <div class="client-avatar small" id="topAvatar">C</div>
+      </div>
+
+    </header>
+
+    <div class="dashboard-content">
+
+      <!-- OVERVIEW -->
+
+      <section class="portal-page" id="page-dashboard">
+
+        <div class="welcome-panel">
+          <div>
+            <span class="welcome-label">CLIENT WORKSPACE</span>
+            <h1>Welcome, <span id="welcomeName">Client</span></h1>
+            <p>Your projects and services, all in one place.</p>
+          </div>
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <div class="dashboard-stats">
+
+          <article class="stat-card">
+            <div class="stat-icon cyan">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <span>Active Projects</span>
+            <strong id="activeProjects">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon gold">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <span>Completed Projects</span>
+            <strong id="completedProjects">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fa-solid fa-file-invoice"></i>
+            </div>
+            <span>Pending Invoices</span>
+            <strong id="pendingInvoices">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon green">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <span>Unread Messages</span>
+            <strong id="unreadMessages">0</strong>
+          </article>
+
+        </div>
+
+        <div class="dashboard-panels">
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>My Projects</h3>
+              <button class="subtle-btn" data-page="projects">
+                View All
+              </button>
+            </div>
+            <div id="dashboardProjects" class="dashboard-list">
+              <p class="empty-state">Your project information will appear here.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Recent Activities</h3>
+            </div>
+            <div id="recentActivities" class="dashboard-list">
+              <p class="empty-state">No recent activities available.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Recent Invoices</h3>
+            <button class="subtle-btn" data-page="invoices">
+              View All
+            </button>
+          </div>
+          <div id="dashboardInvoices" class="dashboard-list">
+            <p class="empty-state">No invoice records available.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- PROJECTS -->
+
+      <section class="portal-page hidden" id="page-projects">
+        <div class="page-heading">
+          <h2>My Projects</h2>
+          <p>Monitor your VANTAGE X project activities and progress.</p>
+        </div>
+
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Reference</th>
+                  <th>Status</th>
+                  <th>Start Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody">
+                <tr><td colspan="5">No project records available.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- INVOICES -->
+
+      <section class="portal-page hidden" id="page-invoices">
+        <div class="page-heading">
+          <h2>Invoices & Payments</h2>
+          <p>Review your financial records and payment status.</p>
+        </div>
+
+        <div class="dashboard-stats">
+          <article class="stat-card">
+            <span>Total Invoices</span>
+            <strong id="totalInvoices">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Paid Invoices</span>
+            <strong id="paidInvoices">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Unpaid Invoices</span>
+            <strong id="unpaidInvoices">0</strong>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesTableBody">
+                <tr><td colspan="6">No invoices available.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- DOCUMENTS -->
+
+      <section class="portal-page hidden" id="page-documents">
+        <div class="page-heading">
+          <h2>My Documents</h2>
+          <p>Access documents shared with you by VANTAGE X.</p>
+        </div>
+
+        <article class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>File Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="documentsTableBody">
+                <tr><td colspan="5">No documents available.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- MESSAGES -->
+
+      <section class="portal-page hidden" id="page-messages">
+        <div class="page-heading">
+          <h2>Messages</h2>
+          <p>Communicate with the VANTAGE X team.</p>
+        </div>
+
+        <div class="messages-layout">
+          <article class="panel conversation-panel">
+            <h3>Conversations</h3>
+            <div id="conversationList">
+              <p class="empty-state">No conversations available.</p>
+            </div>
+          </article>
+
+          <article class="panel message-panel">
+            <h3 id="messageContactName">Select a conversation</h3>
+            <div id="messageBody" class="message-body">
+              <p class="empty-state">Your messages will appear here.</p>
+            </div>
+
+            <form id="messageForm" class="message-form">
+              <input id="messageInput" type="text"
+                     placeholder="Write a message..." required>
+              <button type="submit" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+
+      <section class="portal-page hidden" id="page-notifications">
+        <div class="page-heading">
+          <h2>Notifications</h2>
+          <p>Stay informed about your account and projects.</p>
+          <button class="subtle-btn" id="markNotificationsButton">
+            Mark All as Read
+          </button>
+        </div>
+        <article class="panel" id="notificationsList">
+          <p class="empty-state">No notifications available.</p>
+        </article>
+      </section>
+
+      <!-- SUPPORT -->
+
+      <section class="portal-page hidden" id="page-support">
+        <div class="page-heading">
+          <h2>Support Centre</h2>
+          <p>Submit a request and receive assistance from our team.</p>
+        </div>
+
+        <div class="support-grid">
+          <article class="panel">
+            <h3>Submit a Support Request</h3>
+
+            <form id="supportForm">
+              <div class="form-group">
+                <label for="supportSubject">Subject</label>
+                <input class="form-control" id="supportSubject"
+                       placeholder="What do you need help with?" required>
+              </div>
+
+              <div class="form-group">
+                <label for="supportCategory">Category</label>
+                <select class="form-control" id="supportCategory" required>
+                  <option value="">Select category</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Invoices">Invoices & Payments</option>
+                  <option value="Documents">Documents</option>
+                  <option value="Account">Account</option>
+                  <option value="General">General Enquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="supportMessage">Message</label>
+                <textarea class="form-control" id="supportMessage"
+                          rows="5" placeholder="Describe your request..."
+                          required></textarea>
+              </div>
+
+              <button class="primary-btn" type="submit">
+                Submit Request
+              </button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h3>My Support Requests</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="supportRequestsBody">
+                  <tr><td colspan="4">No support requests yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+
+      <section class="portal-page hidden" id="page-profile">
+        <div class="page-heading">
+          <h2>My Profile</h2>
+          <p>Manage your personal and contact information.</p>
+        </div>
+
+        <article class="panel">
+          <div class="profile-header">
+            <div class="client-avatar large" id="profileAvatar">C</div>
+            <div>
+              <h3 id="profileDisplayName">Client Name</h3>
+              <p id="profileEmailDisplay"></p>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="profileFirstName">First Name</label>
+                <input class="form-control" id="profileFirstName" required>
+              </div>
+
+              <div class="form-group">
+                <label for="profileLastName">Last Name</label>
+                <input class="form-control" id="profileLastName">
+              </div>
+
+              <div class="form-group">
+                <label for="profilePhone">Phone</label>
+                <input class="form-control" id="profilePhone">
+              </div>
+
+              <div class="form-group">
+                <label for="profileCompany">Company</label>
+                <input class="form-control" id="profileCompany">
+              </div>
+
+              <div class="form-group">
+                <label for="profileCountry">Country</label>
+                <input class="form-control" id="profileCountry">
+              </div>
+
+            </div>
+
+            <button class="primary-btn" type="submit">
+              Save Profile
+            </button>
+          </form>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+
+      <section class="portal-page hidden" id="page-settings">
+        <div class="page-heading">
+          <h2>Account Settings</h2>
+          <p>Manage your client portal preferences.</p>
+        </div>
+
+        <article class="panel">
+          <h3>Notification Preferences</h3>
+
+          <label class="setting-option">
+            <span>Email notifications</span>
+            <input type="checkbox" id="emailNotifications" checked>
+          </label>
+
+          <label class="setting-option">
+            <span>Project updates</span>
+            <input type="checkbox" id="projectNotifications" checked>
+          </label>
+
+          <label class="setting-option">
+            <span>Payment notifications</span>
+            <input type="checkbox" id="paymentNotifications" checked>
+          </label>
+
+          <button class="primary-btn" id="saveSettingsButton">
+            Save Preferences
+          </button>
+        </article>
+
+        <article class="panel danger-panel">
+          <h3>Account Security</h3>
+          <p>Always sign out when using a shared device.</p>
+          <button class="sidebar-logout" id="settingsLogoutButton">
+            Sign Out
+          </button>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  </div>
+    
 
   </section>
 
