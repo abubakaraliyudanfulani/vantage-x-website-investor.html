@@ -2,1413 +2,1350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07090D">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Client Portal | VANTAGE X GROUP LTD.</title>
+  <title>Client Portal | VANTAGE X GROUP LTD</title>
 
-<meta name="description" content="Securely access your VANTAGE X GROUP LTD. client account.">
+  <meta name="description" content="Secure VANTAGE X GROUP LTD Client Portal. Access your projects, invoices, documents and support services.">
 
-<style>
-:root {
-  --black: #07090D;
-  --navy: #101D35;
-  --silver: #D9DEE5;
-  --white: #F4F6F8;
-  --muted: #8994A4;
-  --border: #273345;
-  --green: #55C995;
-  --red: #F08080;
-}
+  <meta name="theme-color" content="#111323">
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-body {
-  min-height: 100vh;
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  <style>
+    :root {
+      --bg: #111323;
+      --panel: #191b30;
+      --panel2: #20243a;
+      --cyan: #08d9e8;
+      --cyan2: #00aebd;
+      --gold: #d8bd83;
+      --text: #f5f7fb;
+      --muted: #a8aec2;
+      --line: rgba(255,255,255,.11);
+      --success: #39d69a;
+      --danger: #ff6b78;
+      --shadow: 0 0 28px rgba(0,217,232,.16);
+    }
 
-.header {
-  min-height: 82px;
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: #090D15;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.brand {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.brand small {
-  display: block;
-  color: var(--silver);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-top: 4px;
-}
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
 
-.back-link {
-  font-size: 13px;
-  color: var(--silver);
-}
+    button, input, select, textarea {
+      font: inherit;
+    }
 
-.main {
-  min-height: calc(100vh - 145px);
-  padding: 65px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(
-      circle at 50% 15%,
-      rgba(35,54,83,.35),
-      transparent 55%
-    ),
-    var(--black);
-}
+    button {
+      cursor: pointer;
+    }
 
-.portal-container {
-  width: 100%;
-  max-width: 480px;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.intro {
-  text-align: center;
-  margin-bottom: 32px;
-}
+    .hidden {
+      display: none !important;
+    }
 
-.eyebrow {
-  color: var(--silver);
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
+    .portal-footer {
+      padding: 22px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+    }
 
-.intro h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(32px, 6vw, 43px);
-  margin-bottom: 12px;
-}
+    /* AUTHENTICATION SCREEN */
 
-.intro p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
+    #authView {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 18px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(8,217,232,.10), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(216,189,131,.08), transparent 30%),
+        var(--bg);
+    }
 
-.auth-card {
-  background: #101722;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 30px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.35);
-}
+    .auth-shell {
+      width: 100%;
+      max-width: 1080px;
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
 
-.tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 5px;
-  background: #080D15;
-  border-radius: 5px;
-  margin-bottom: 28px;
-}
+    .auth-brand {
+      padding: 55px 45px;
+      background:
+        linear-gradient(145deg, rgba(8,217,232,.18), transparent 65%),
+        linear-gradient(35deg, #17253a, #191b30);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
 
-.tab {
-  border: none;
-  padding: 13px 8px;
-  background: transparent;
-  color: #AAB3C0;
-  font-weight: bold;
-  font-size: 12px;
-  cursor: pointer;
-  border-radius: 4px;
-}
+    .auth-brand::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(8,217,232,.17);
+      border-radius: 50%;
+      right: -120px;
+      bottom: -100px;
+      box-shadow: 0 0 0 35px rgba(8,217,232,.025),
+                  0 0 0 75px rgba(8,217,232,.02);
+    }
 
-.tab.active {
-  background: var(--silver);
-  color: var(--black);
-}
+    .brand-logo {
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
 
-.form-title {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  margin-bottom: 7px;
-}
+    .brand-logo span {
+      display: block;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      margin-top: 7px;
+    }
 
-.form-description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
+    .brand-content {
+      position: relative;
+      z-index: 1;
+    }
 
-.form-group {
-  margin-bottom: 17px;
-}
+    .brand-content .eyebrow {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
 
-label {
-  display: block;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: .6px;
-  margin-bottom: 8px;
-  color: var(--silver);
-}
+    .brand-content h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
 
-input {
-  width: 100%;
-  padding: 14px;
-  background: #080D15;
-  border: 1px solid #344052;
-  border-radius: 4px;
-  color: white;
-  font-size: 14px;
-  outline: none;
-}
+    .brand-content h1 span {
+      color: var(--cyan);
+    }
 
-input:focus {
-  border-color: var(--silver);
-}
+    .brand-content p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 390px;
+    }
 
-input::placeholder {
-  color: #667184;
-}
+    .brand-bottom {
+      position: relative;
+      z-index: 1;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
 
-.password-wrap {
-  position: relative;
-}
+    .auth-form-side {
+      padding: 48px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-.password-wrap input {
-  padding-right: 75px;
-}
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 35px;
+      transition: .2s;
+    }
 
-.show-password {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--silver);
-  font-size: 11px;
-  cursor: pointer;
-}
+    .back-link:hover {
+      color: var(--cyan);
+    }
 
-.forgot {
-  display: block;
-  text-align: right;
-  font-size: 12px;
-  color: var(--silver);
-  margin: -4px 0 21px;
-}
+    .auth-heading {
+      margin-bottom: 27px;
+    }
 
-.submit-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 4px;
-  background: var(--silver);
-  color: var(--black);
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-  font-size: 12px;
-}
+    .auth-heading h2 {
+      font-size: 26px;
+      margin-bottom: 9px;
+    }
 
-.submit-button:hover {
-  background: white;
-}
+    .auth-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
 
-.submit-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 25px;
+    }
 
-.secondary-button {
-  width: 100%;
-  margin-top: 12px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--silver);
-  cursor: pointer;
-  font-size: 12px;
-}
+    .auth-tab {
+      border: 0;
+      padding: 12px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-.terms {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-  margin-top: 20px;
-  text-align: center;
-}
+    .auth-tab.active {
+      background: var(--panel2);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(8,217,232,.10);
+    }
 
-.terms a {
-  color: var(--silver);
-  text-decoration: underline;
-}
+    .form-group {
+      margin-bottom: 17px;
+    }
 
-.hidden {
-  display: none !important;
-}
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-.message {
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 4px;
-  background: #19263A;
-  color: var(--silver);
-  font-size: 12px;
-  line-height: 1.6;
-  display: none;
-  overflow-wrap: anywhere;
-}
+    .input-wrap {
+      position: relative;
+    }
 
-.message.show {
-  display: block;
-}
+    .input-wrap > i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-.message.success {
-  border: 1px solid rgba(85,201,149,.4);
-  color: var(--green);
-}
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 15px 13px 43px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      font-size: 13px;
+      transition: .2s;
+    }
 
-.message.error {
-  border: 1px solid rgba(240,128,128,.4);
-  color: var(--red);
-}
+    .form-control:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(8,217,232,.08);
+    }
 
-.account-panel {
-  margin-top: 20px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: #080D15;
-}
+    .form-control::placeholder {
+      color: #777f98;
+    }
 
-.account-panel p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+    }
 
-.account-panel strong {
-  color: var(--silver);
-}
+    .auth-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 5px 0 22px;
+      font-size: 11px;
+      color: var(--muted);
+    }
 
-.footer {
-  text-align: center;
-  padding: 25px 15px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.9;
-}
+    .auth-options a,
+    .text-link {
+      color: var(--cyan);
+    }
 
-@media(max-width:520px) {
-  .header {
-    padding: 17px 5%;
-  }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-  .brand {
-    font-size: 17px;
-  }
+    .primary-btn {
+      width: 100%;
+      min-height: 49px;
+      border: 0;
+      border-radius: 9px;
+      color: #07151a;
+      background: linear-gradient(100deg, var(--cyan), var(--cyan2));
+      font-size: 13px;
+      font-weight: 800;
+      transition: .2s;
+    }
 
-  .brand small {
-    font-size: 8px;
-  }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(8,217,232,.18);
+    }
 
-  .back-link {
-    font-size: 11px;
-  }
+    .form-message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
 
-  .main {
-    padding: 45px 15px;
-  }
+    .form-message.show {
+      display: block;
+    }
 
-  .auth-card {
-    padding: 22px 18px;
-  }
-}
-</style>
+    .form-message.error {
+      color: var(--danger);
+      background: rgba(255,107,120,.10);
+    }
+
+    .form-message.success {
+      color: var(--success);
+      background: rgba(57,214,154,.10);
+    }
+
+    .auth-legal {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    /* PORTAL FOUNDATION */
+
+    #portalView {
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .portal-topbar {
+      min-height: 70px;
+      padding: 15px 25px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .portal-topbar strong {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .portal-topbar span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .portal-footer a {
+      color: var(--cyan);
+    }
+
+    @media(max-width: 800px) {
+      .auth-shell {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+      }
+
+      .auth-brand {
+        min-height: 260px;
+        padding: 30px;
+      }
+
+      .brand-content h1 {
+        font-size: 30px;
+      }
+
+      .brand-bottom {
+        margin-top: 25px;
+      }
+
+      .auth-form-side {
+        padding: 32px 25px;
+      }
+    }
+
+    @media(max-width: 420px) {
+      #authView {
+        padding: 12px;
+      }
+
+      .auth-shell {
+        border-radius: 15px;
+      }
+
+      .auth-form-side {
+        padding: 27px 19px;
+      }
+
+      .auth-brand {
+        min-height: 230px;
+        padding: 25px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="header">
+  <!-- AUTHENTICATION VIEW -->
 
-  <a href="index.html" class="brand">
-    VANTAGE X
-    <small>GROUP LTD. — ESTATES & CO.</small>
-  </a>
+  <main id="authView">
 
-  <a href="index.html" class="back-link">
-    ← Back to Website
-  </a>
+    <div class="auth-shell">
 
-</header>
+      <section class="auth-brand">
 
-<main class="main">
-
-  <div class="portal-container">
-
-    <div class="intro">
-      <div class="eyebrow">SECURE CLIENT ACCESS</div>
-
-      <h1>Welcome to VANTAGE X</h1>
-
-      <p>
-        Your dedicated gateway to our services,
-        business opportunities and corporate support.
-      </p>
-    </div>
-
-    <section class="auth-card">
-
-      <div class="tabs" id="authTabs">
-
-        <button
-          class="tab active"
-          id="loginTab"
-          type="button">
-          SIGN IN
-        </button>
-
-        <button
-          class="tab"
-          id="registerTab"
-          type="button">
-          CREATE ACCOUNT
-        </button>
-
-      </div>
-
-      <!-- CLIENT SIGN IN -->
-
-      <form id="loginForm">
-
-        <h2 class="form-title">Client Sign In</h2>
-
-        <p class="form-description">
-          Access your registered client account.
-        </p>
-
-        <div class="form-group">
-
-          <label for="loginEmail">EMAIL ADDRESS</label>
-
-          <input
-            type="email"
-            id="loginEmail"
-            placeholder="Enter your registered email"
-            autocomplete="username"
-            required>
-
+        <div class="brand-logo">
+          VANTAGE X GROUP LTD
+          <span>ESTATES &amp; CO.</span>
         </div>
 
-        <div class="form-group">
+        <div class="brand-content">
+          <div class="eyebrow">Exclusive Client Access</div>
 
-          <label for="loginPassword">PASSWORD</label>
+          <h1>
+            Your Business.<br>
+            Your Projects.<br>
+            <span>Your VANTAGE.</span>
+          </h1>
 
-          <div class="password-wrap">
-
-            <input
-              type="password"
-              id="loginPassword"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required>
-
-            <button
-              class="show-password"
-              type="button"
-              data-target="loginPassword">
-              SHOW
-            </button>
-
-          </div>
-
+          <p>
+            Welcome to your dedicated client environment.
+            Access your projects, financial records, documents
+            and professional support through one secure portal.
+          </p>
         </div>
 
-        <a href="#" class="forgot" id="forgotPassword">
-          Forgot your password?
+        <div class="brand-bottom">
+          BUILDING VALUE. CREATING OPPORTUNITIES.
+        </div>
+
+      </section>
+
+      <section class="auth-form-side">
+
+        <a class="back-link"
+           href="https://abubakaraliyudanfulani.github.io/vantage-x-website-investor.html/">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Website
         </a>
 
-        <button
-          class="submit-button"
-          id="loginButton"
-          type="submit">
-          SIGN IN TO YOUR ACCOUNT →
-        </button>
-
-        <div
-          class="message"
-          id="loginMessage"
-          role="status">
+        <div class="auth-heading">
+          <h2 id="authHeading">Welcome Back</h2>
+          <p id="authDescription">
+            Sign in to access your VANTAGE X client account.
+          </p>
         </div>
 
-      </form>
+        <div class="auth-tabs" id="authTabs">
 
-      <!-- CLIENT REGISTRATION -->
+          <button type="button"
+                  class="auth-tab active"
+                  id="loginTab">
+            Sign In
+          </button>
 
-      <form id="registerForm" class="hidden">
-
-        <h2 class="form-title">Create Your Account</h2>
-
-        <p class="form-description">
-          Register as a VANTAGE X client.
-        </p>
-
-        <div class="form-group">
-
-          <label for="fullName">FULL LEGAL NAME</label>
-
-          <input
-            type="text"
-            id="fullName"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            maxlength="100"
-            required>
+          <button type="button"
+                  class="auth-tab"
+                  id="registerTab">
+            Create Account
+          </button>
 
         </div>
 
-        <div class="form-group">
+        <!-- LOGIN FORM -->
 
-          <label for="username">USERNAME</label>
+        <form id="loginForm">
 
-          <input
-            type="text"
-            id="username"
-            placeholder="Choose a username"
-            autocomplete="username"
-            minlength="3"
-            maxlength="24"
-            pattern="[A-Za-z0-9_]+"
-            required>
+          <div id="loginMessage" class="form-message"></div>
 
-        </div>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
 
-        <div class="form-group">
-
-          <label for="registerEmail">EMAIL ADDRESS</label>
-
-          <input
-            type="email"
-            id="registerEmail"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required>
-
-        </div>
-
-        <div class="form-group">
-
-          <label for="phone">PHONE NUMBER</label>
-
-          <input
-            type="tel"
-            id="phone"
-            placeholder="Enter your phone number"
-            autocomplete="tel"
-            maxlength="25"
-            required>
-
-        </div>
-
-        <div class="form-group">
-
-          <label for="registerPassword">CREATE PASSWORD</label>
-
-          <div class="password-wrap">
-
-            <input
-              type="password"
-              id="registerPassword"
-              placeholder="Create a strong password"
-              autocomplete="new-password"
-              minlength="8"
-              required>
-
-            <button
-              class="show-password"
-              type="button"
-              data-target="registerPassword">
-              SHOW
-            </button>
-
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input class="form-control"
+                     type="email"
+                     id="loginEmail"
+                     placeholder="Enter your email"
+                     autocomplete="email"
+                     required>
+            </div>
           </div>
 
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input class="form-control"
+                     type="password"
+                     id="loginPassword"
+                     placeholder="Enter your password"
+                     autocomplete="current-password"
+                     required>
+
+              <button class="password-toggle"
+                      type="button"
+                      data-toggle-password="loginPassword"
+                      aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-options">
+            <label class="check-label">
+              <input type="checkbox" id="rememberMe">
+              Remember me
+            </label>
+
+            <a href="#" id="forgotPasswordLink">
+              Forgot Password?
+            </a>
+          </div>
+
+          <button class="primary-btn" type="submit" id="loginButton">
+            Sign In Securely
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+        </form>
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="registerForm" class="hidden">
+
+          <div id="registerMessage" class="form-message"></div>
+
+          <div class="form-group">
+            <label for="registerName">Full Name</label>
+
+            <div class="input-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input class="form-control"
+                     type="text"
+                     id="registerName"
+                     placeholder="Your full legal name"
+                     autocomplete="name"
+                     required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="registerUsername">Username</label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-at"></i>
+              <input class="form-control"
+                     type="text"
+                     id="registerUsername"
+                     placeholder="Choose a unique username"
+                     minlength="3"
+                     maxlength="24"
+                     pattern="[A-Za-z0-9_]{3,24}"
+                     autocomplete="username"
+                     required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input class="form-control"
+                     type="email"
+                     id="registerEmail"
+                     placeholder="Your email address"
+                     autocomplete="email"
+                     required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPhone">Phone Number</label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input class="form-control"
+                     type="tel"
+                     id="registerPhone"
+                     placeholder="+234..."
+                     autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Create Password</label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input class="form-control"
+                     type="password"
+                     id="registerPassword"
+                     placeholder="At least 8 characters"
+                     minlength="8"
+                     autocomplete="new-password"
+                     required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input class="form-control"
+                     type="password"
+                     id="confirmPassword"
+                     placeholder="Repeat your password"
+                     autocomplete="new-password"
+                     required>
+            </div>
+          </div>
+
+          <div class="auth-options">
+            <label class="check-label">
+              <input type="checkbox" id="acceptTerms" required>
+              I accept the
+              <a href="privacy.html" target="_blank">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button class="primary-btn" type="submit" id="registerButton">
+            Create Client Account
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+        </form>
+
+        <!-- PASSWORD RECOVERY FORM -->
+
+        <form id="forgotForm" class="hidden">
+
+          <div id="forgotMessage" class="form-message"></div>
+
+          <div class="form-group">
+            <label for="forgotEmail">Registered Email Address</label>
+
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input class="form-control"
+                     type="email"
+                     id="forgotEmail"
+                     placeholder="Enter your registered email"
+                     required>
+            </div>
+          </div>
+
+          <button class="primary-btn" type="submit" id="resetButton">
+            Send Recovery Link
+          </button>
+
+          <p style="text-align:center;margin-top:20px;font-size:12px;">
+            <a href="#" class="text-link" id="backToLogin">
+              Return to Sign In
+            </a>
+          </p>
+
+        </form>
+
+        <div class="auth-legal">
+          Protected client access.
+          Your account information is handled through
+          VANTAGE X GROUP LTD's secure authentication system.
         </div>
 
-        <div class="form-group">
+      </section>
 
-          <label for="confirmPassword">CONFIRM PASSWORD</label>
+    </div>
 
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Enter your password again"
-            autocomplete="new-password"
-            minlength="8"
-            required>
+  </main>
 
-        </div>
+  <!-- CLIENT DASHBOARD WILL BE BUILT IN THE NEXT PART -->
 
-        <button
-          class="submit-button"
-          id="registerButton"
-          type="submit">
-          CREATE CLIENT ACCOUNT →
-        </button>
+  <section id="portalView" class="hidden">
 
-        <div
-          class="message"
-          id="registerMessage"
-          role="status">
-        </div>
+    <header class="portal-topbar">
+      <strong>VANTAGE X | CLIENT PORTAL</strong>
+      <span id="topClientName">Client Account</span>
+    </header>
 
-        <p class="terms">
+    <div id="portalContent"></div>
 
-          By registering, you agree to our
+  </section>
 
-          <a href="privacy.html">Privacy Policy</a>
-
-          and applicable client account terms.
-
-        </p>
-
-      </form>
-
-      <!-- PASSWORD RECOVERY -->
-
-      <form id="recoveryForm" class="hidden">
-
-        <h2 class="form-title">Reset Your Password</h2>
-
-        <p class="form-description">
-          Enter your registered email address.
-          We will send you a secure password-reset link.
-        </p>
-
-        <div class="form-group">
-
-          <label for="recoveryEmail">EMAIL ADDRESS</label>
-
-          <input
-            type="email"
-            id="recoveryEmail"
-            autocomplete="email"
-            placeholder="Your registered email"
-            required>
-
-        </div>
-
-        <button
-          class="submit-button"
-          id="recoveryButton"
-          type="submit">
-          SEND RESET LINK →
-        </button>
-
-        <button
-          class="secondary-button"
-          id="backToLogin"
-          type="button">
-          BACK TO SIGN IN
-        </button>
-
-        <div
-          class="message"
-          id="recoveryMessage"
-          role="status">
-        </div>
-
-      </form>
-
-      <!-- NEW PASSWORD -->
-
-      <form id="newPasswordForm" class="hidden">
-
-        <h2 class="form-title">Choose a New Password</h2>
-
-        <p class="form-description">
-          Enter and confirm your new account password.
-        </p>
-
-        <div class="form-group">
-
-          <label for="newPassword">NEW PASSWORD</label>
-
-          <input
-            type="password"
-            id="newPassword"
-            minlength="8"
-            autocomplete="new-password"
-            placeholder="Enter your new password"
-            required>
-
-        </div>
-
-        <div class="form-group">
-
-          <label for="confirmNewPassword">
-            CONFIRM NEW PASSWORD
-          </label>
-
-          <input
-            type="password"
-            id="confirmNewPassword"
-            minlength="8"
-            autocomplete="new-password"
-            placeholder="Confirm your new password"
-            required>
-
-        </div>
-
-        <button
-          class="submit-button"
-          id="updatePasswordButton"
-          type="submit">
-          UPDATE PASSWORD →
-        </button>
-
-        <div
-          class="message"
-          id="newPasswordMessage"
-          role="status">
-        </div>
-
-      </form>
-
-      <!-- ACCOUNT SESSION -->
-
-      <div
-        id="accountPanel"
-        class="account-panel hidden">
-
-        <p>
-          <strong>Account session active</strong>
-
-          <br>
-
-          Signed in as:
-
-          <span id="accountEmail"></span>
-        </p>
-
-        <button
-          class="secondary-button"
-          id="signOutButton"
-          type="button">
-          SIGN OUT
-        </button>
-
-      </div>
-
-    </section>
-
-  </div>
-
-</main>
-
-<footer class="footer">
-
-  © 2026 VANTAGE X GROUP LTD. — Estates & Co.
-
-  <br>
-
-  Building Value. Creating Opportunities.
-
-  <br>
-
-  Kano State, Nigeria.
-
+  <footer class="portal-footer">
+    © <span id="currentYear"></span>
+    VANTAGE X GROUP LTD. All rights reserved.
+    <br>
+    Client Portal | Excellence. Innovation. Trust.
   </footer>
 
+  <!-- Libraries and project configuration -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
   
-<!-- ======================================
-     SUPABASE LIBRARY
-====================================== -->
-
-<script src="supabase-config.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-
 "use strict";
 
-/* ======================================
+/* =========================================
+   VANTAGE X CLIENT PORTAL
+   AUTHENTICATION ENGINE
+========================================= */
+
+let supabaseClient = null;
+let currentClient = null;
+let currentProfile = null;
+let authListener = null;
+
+/* =========================================
    INITIALIZE SUPABASE
-====================================== */
+========================================= */
 
-const config = window.VANTAGE_X_CONFIG;
+function initializeSupabase() {
 
-if (
-  !config ||
-  !config.supabase ||
-  !config.supabase.url ||
-  !config.supabase.publishableKey ||
-  !window.supabase
-) {
-  throw new Error(
-    "Supabase configuration or library is unavailable."
-  );
-}
+    const config = window.VANTAGE_X_CONFIG;
 
-const supabaseClient = window.supabase.createClient(
-  config.supabase.url,
-  config.supabase.publishableKey,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
+    if (!window.supabase || !config?.supabase?.url ||
+        !config?.supabase?.publishableKey) {
+
+        console.error("Supabase configuration unavailable.");
+        return false;
     }
-  }
-);
 
-/* ======================================
-   PAGE ELEMENTS
-====================================== */
+    supabaseClient = window.supabase.createClient(
+        config.supabase.url,
+        config.supabase.publishableKey
+    );
 
-const loginTab = document.getElementById("loginTab");
-const registerTab = document.getElementById("registerTab");
+    console.log("VANTAGE X authentication initialized.");
 
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-const recoveryForm = document.getElementById("recoveryForm");
-const newPasswordForm = document.getElementById("newPasswordForm");
-
-const authTabs = document.getElementById("authTabs");
-const accountPanel = document.getElementById("accountPanel");
-
-const loginMessage = document.getElementById("loginMessage");
-const registerMessage = document.getElementById("registerMessage");
-const recoveryMessage = document.getElementById("recoveryMessage");
-const newPasswordMessage = document.getElementById("newPasswordMessage");
-
-/* ======================================
-   INTERFACE FUNCTIONS
-====================================== */
-
-function hideAllForms() {
-  loginForm.classList.add("hidden");
-  registerForm.classList.add("hidden");
-  recoveryForm.classList.add("hidden");
-  newPasswordForm.classList.add("hidden");
+    return true;
 }
 
-function clearMessages() {
-  [
-    loginMessage,
-    registerMessage,
-    recoveryMessage,
-    newPasswordMessage
-  ].forEach(message => {
-    message.textContent = "";
-    message.className = "message";
-  });
+
+/* =========================================
+   DISPLAY MESSAGES
+========================================= */
+
+function showFormMessage(elementId, message, type = "error") {
+
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.className = "form-message show " + type;
 }
 
-function showMessage(element, text, type = "success") {
-  element.textContent = text;
-  element.className = "message show " + type;
+
+/* =========================================
+   AUTHENTICATION FORM NAVIGATION
+========================================= */
+
+function showAuthForm(formName) {
+
+    const forms = [
+        "loginForm",
+        "registerForm",
+        "forgotForm"
+    ];
+
+    forms.forEach(id => {
+        document.getElementById(id)?.classList.add("hidden");
+    });
+
+    document.getElementById("authTabs")?.classList.remove("hidden");
+
+    document.getElementById(formName + "Form")
+        ?.classList.remove("hidden");
+
+    document.getElementById("loginTab")
+        ?.classList.toggle("active", formName === "login");
+
+    document.getElementById("registerTab")
+        ?.classList.toggle("active", formName === "register");
+
+    const heading = document.getElementById("authHeading");
+    const description = document.getElementById("authDescription");
+
+    if (heading) {
+        heading.textContent = {
+            login: "Welcome Back",
+            register: "Create Your Account",
+            forgot: "Reset Your Password"
+        }[formName] || "Welcome";
+    }
+
+    if (description) {
+        description.textContent = {
+            login: "Sign in to access your VANTAGE X client account.",
+            register: "Register for secure access to your client services.",
+            forgot: "We'll send a password recovery link to your email."
+        }[formName] || "";
+    }
+
+    if (formName === "forgot") {
+        document.getElementById("authTabs")?.classList.add("hidden");
+    }
 }
 
-function showLogin() {
-  hideAllForms();
-  clearMessages();
 
-  loginForm.classList.remove("hidden");
-  authTabs.classList.remove("hidden");
-
-  loginTab.classList.add("active");
-  registerTab.classList.remove("active");
-}
-
-function showRegister() {
-  hideAllForms();
-  clearMessages();
-
-  registerForm.classList.remove("hidden");
-  authTabs.classList.remove("hidden");
-
-  registerTab.classList.add("active");
-  loginTab.classList.remove("active");
-}
-
-function showRecovery() {
-  hideAllForms();
-  clearMessages();
-
-  recoveryForm.classList.remove("hidden");
-  authTabs.classList.add("hidden");
-}
-
-function showNewPassword() {
-  hideAllForms();
-  clearMessages();
-
-  newPasswordForm.classList.remove("hidden");
-  authTabs.classList.add("hidden");
-}
-
-function setLoading(button, loading, originalText) {
-  button.disabled = loading;
-  button.textContent = loading
-    ? "PLEASE WAIT..."
-    : originalText;
-}
-
-/* ======================================
-   TAB BUTTONS
-====================================== */
-
-loginTab.addEventListener("click", showLogin);
-registerTab.addEventListener("click", showRegister);
-
-/* ======================================
+/* =========================================
    PASSWORD VISIBILITY
-====================================== */
+========================================= */
 
-document.querySelectorAll(".show-password").forEach(button => {
+function togglePassword(inputId, button) {
 
-  button.addEventListener("click", function() {
+    const input = document.getElementById(inputId);
 
-    const field = document.getElementById(
-      this.dataset.target
-    );
+    if (!input) return;
 
-    const visible = field.type === "text";
+    input.type = input.type === "password" ? "text" : "password";
 
-    field.type = visible ? "password" : "text";
+    const icon = button?.querySelector("i");
 
-    this.textContent = visible ? "SHOW" : "HIDE";
-
-  });
-
-});
-
-/* ======================================
-   CLIENT PORTAL REDIRECT
-====================================== */
-
-function getClientPortalRedirect() {
-  return window.location.origin + window.location.pathname;
+    if (icon) {
+        icon.classList.toggle("fa-eye");
+        icon.classList.toggle("fa-eye-slash");
+    }
 }
 
 
-/* ======================================
+/* =========================================
    CLIENT REGISTRATION
-====================================== */
+========================================= */
 
-registerForm.addEventListener("submit", async function(event) {
+async function registerClient(event) {
 
-  event.preventDefault();
-  clearMessages();
+    event.preventDefault();
 
-  const fullName = document.getElementById("fullName").value.trim();
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+    if (!supabaseClient) {
+        showFormMessage(
+            "registerMessage",
+            "Connection unavailable. Please try again later."
+        );
+        return;
+    }
 
-  const registerButton = document.getElementById("registerButton");
+    const fullName = document.getElementById("registerName").value.trim();
 
-  if (!fullName || !username || !email || !password) {
-    showMessage(
-      registerMessage,
-      "Please complete all required fields.",
-      "error"
-    );
-    return;
-  }
+    const username = document.getElementById("registerUsername")
+        .value.trim().toLowerCase();
 
-  if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
-    showMessage(
-      registerMessage,
-      "Username must be 3–24 characters and contain only letters, numbers or underscores.",
-      "error"
-    );
-    return;
-  }
+    const email = document.getElementById("registerEmail")
+        .value.trim().toLowerCase();
 
-  if (password.length < 8) {
-    showMessage(
-      registerMessage,
-      "Your password must contain at least 8 characters.",
-      "error"
-    );
-    return;
-  }
+    const phone = document.getElementById("registerPhone").value.trim();
 
-  if (password !== confirmPassword) {
-    showMessage(
-      registerMessage,
-      "Your passwords do not match.",
-      "error"
-    );
-    return;
-  }
+    const password = document.getElementById("registerPassword").value;
 
-  setLoading(registerButton, true, "CREATE ACCOUNT");
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-  try {
+    if (!fullName || !username || !email || !password) {
+        showFormMessage(
+            "registerMessage",
+            "Please complete all required fields."
+        );
+        return;
+    }
 
-    const { data, error } = await supabaseClient.auth.signUp({
+    if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+        showFormMessage(
+            "registerMessage",
+            "Username must contain 3–24 letters, numbers or underscores."
+        );
+        return;
+    }
 
-      email: email,
-      password: password,
+    if (password.length < 8) {
+        showFormMessage(
+            "registerMessage",
+            "Your password must contain at least 8 characters."
+        );
+        return;
+    }
 
-      options: {
-        emailRedirectTo: getClientPortalRedirect(),
+    if (password !== confirmPassword) {
+        showFormMessage(
+            "registerMessage",
+            "Your passwords do not match."
+        );
+        return;
+    }
 
-        data: {
-          full_name: fullName,
-          username: username,
-          phone: phone,
-          account_type: "client"
-        }
-      }
+    const button = document.getElementById("registerButton");
 
-    });
+    button.disabled = true;
+    button.textContent = "Creating Account...";
 
-    if (error) throw error;
+    try {
 
-    if (data.session) {
+        const { data, error } = await supabaseClient.auth.signUp({
 
-      showMessage(
-        registerMessage,
-        "Your account has been created. You are now signed in.",
-        "success"
-      );
+            email,
+            password,
 
-    } else {
+            options: {
+                data: {
+                    account_type: "client",
+                    full_name: fullName,
+                    username: username,
+                    phone: phone
+                },
 
-      showMessage(
-        registerMessage,
-        "Registration received. Please check your email and verify your address before signing in.",
-        "success"
-      );
+                emailRedirectTo:
+                    "https://abubakaraliyudanfulani.github.io/vantage-x-website-investor.html/client.html"
+            }
+
+        });
+
+        if (error) throw error;
+
+        showFormMessage(
+            "registerMessage",
+            "Registration submitted. Please check your email and verify your address. Your client account will require administrator approval before dashboard access.",
+            "success"
+        );
+
+        document.getElementById("registerForm").reset();
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        showFormMessage(
+            "registerMessage",
+            error.message || "Unable to create your account."
+        );
+
+    } finally {
+
+        button.disabled = false;
+        button.innerHTML =
+            'Create Client Account <i class="fa-solid fa-arrow-right"></i>';
 
     }
 
-    registerForm.reset();
-
-  } catch (error) {
-
-    showMessage(
-      registerMessage,
-      error.message || "Registration failed. Please try again.",
-      "error"
-    );
-
-  } finally {
-
-    setLoading(registerButton, false, "CREATE ACCOUNT");
-
-  }
-
-});
+}
 
 
-/* ======================================
-   CLIENT SIGN-IN
-====================================== */
+/* =========================================
+   CLIENT LOGIN
+========================================= */
 
-loginForm.addEventListener("submit", async function(event) {
+async function loginClient(event) {
 
-  event.preventDefault();
-  clearMessages();
+    event.preventDefault();
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+    if (!supabaseClient) {
+        showFormMessage(
+            "loginMessage",
+            "Authentication service is unavailable."
+        );
+        return;
+    }
 
-  const loginButton = document.getElementById("loginButton");
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
 
-  if (!email || !password) {
+    const password = document.getElementById("loginPassword").value;
 
-    showMessage(
-      loginMessage,
-      "Enter your email address and password.",
-      "error"
-    );
+    const button = document.getElementById("loginButton");
 
-    return;
-  }
+    button.disabled = true;
+    button.textContent = "Verifying Account...";
 
-  setLoading(loginButton, true, "SIGN IN");
+    try {
 
-  try {
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        if (error) throw error;
 
-      email: email,
-      password: password
+        currentClient = data.user;
 
-    });
+        await checkClientAccess();
 
-    if (error) throw error;
+    } catch (error) {
 
-    if (!data.session) {
+        console.error("Login error:", error);
 
-      throw new Error("Sign-in could not be completed. Please try again.");
+        showFormMessage(
+            "loginMessage",
+            error.message || "Unable to sign in."
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+        button.innerHTML =
+            'Sign In Securely <i class="fa-solid fa-arrow-right"></i>';
 
     }
 
-    showMessage(
-      loginMessage,
-      "Sign-in successful. Your account session is active.",
-      "success"
-    );
-
-    loginForm.reset();
-
-    await updateAccountPanel(data.session);
-
-  } catch (error) {
-
-    showMessage(
-      loginMessage,
-      error.message || "Sign-in failed. Check your details and try again.",
-      "error"
-    );
-
-  } finally {
-
-    setLoading(loginButton, false, "SIGN IN");
-
-  }
-
-});
+}
 
 
-/* ======================================
-   FORGOT PASSWORD BUTTON
-====================================== */
+/* =========================================
+   VERIFY CLIENT ACCOUNT STATUS
+========================================= */
 
-document.getElementById("forgotPassword").addEventListener(
-  "click",
-  showRecovery
-);
+async function checkClientAccess() {
 
-/* ======================================
-   RETURN TO SIGN-IN
-====================================== */
+    if (!supabaseClient || !currentClient) return false;
 
-document.getElementById("backToLogin").addEventListener(
-  "click",
-  showLogin
-);
+    const { data: profile, error } = await supabaseClient
+        .from("client_profiles")
+        .select("id, full_name, username, email, phone, account_status")
+        .eq("id", currentClient.id)
+        .maybeSingle();
 
-    
-/* ======================================
+    if (error) {
+
+        console.error("Client profile verification error:", error);
+
+        await supabaseClient.auth.signOut();
+
+        showFormMessage(
+            "loginMessage",
+            "Unable to verify your client account. Please contact support."
+        );
+
+        return false;
+    }
+
+    if (!profile) {
+
+        await supabaseClient.auth.signOut();
+
+        showFormMessage(
+            "loginMessage",
+            "Your client profile could not be found. Please contact support."
+        );
+
+        return false;
+    }
+
+    if (profile.account_status !== "active") {
+
+        await supabaseClient.auth.signOut();
+
+        showFormMessage(
+            "loginMessage",
+            profile.account_status === "pending"
+                ? "Your account is awaiting administrator approval."
+                : "Your account is currently unavailable. Please contact support."
+        );
+
+        return false;
+    }
+
+    currentProfile = profile;
+
+    await openClientDashboard();
+
+    return true;
+}
+
+
+/* =========================================
+   EXISTING SESSION CHECK
+========================================= */
+
+async function checkClientSession() {
+
+    if (!supabaseClient) return;
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !data.session) return;
+
+    currentClient = data.session.user;
+
+    await checkClientAccess();
+}
+
+
+/* =========================================
    PASSWORD RECOVERY
-====================================== */
+========================================= */
 
-recoveryForm.addEventListener("submit", async function(event) {
+async function resetClientPassword(event) {
 
-  event.preventDefault();
-  clearMessages();
+    event.preventDefault();
 
-  const email = document.getElementById("recoveryEmail").value.trim();
-  const recoveryButton = document.getElementById("recoveryButton");
+    const email = document.getElementById("forgotEmail")
+        .value.trim().toLowerCase();
 
-  if (!email) {
-    showMessage(
-      recoveryMessage,
-      "Enter your registered email address.",
-      "error"
-    );
-    return;
-  }
+    const button = document.getElementById("resetButton");
 
-  setLoading(recoveryButton, true, "SEND RESET LINK");
+    button.disabled = true;
+    button.textContent = "Sending...";
 
-  try {
+    try {
 
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: getClientPortalRedirect()
-      }
-    );
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
 
-    if (error) throw error;
+                redirectTo:
+                    "https://abubakaraliyudanfulani.github.io/vantage-x-website-investor.html/client.html"
 
-    showMessage(
-      recoveryMessage,
-      "If an account exists for that address, a password reset link will be sent. Please check your inbox.",
-      "success"
-    );
+            });
 
-  } catch (error) {
+        if (error) throw error;
 
-    showMessage(
-      recoveryMessage,
-      error.message || "Unable to process your request.",
-      "error"
-    );
+        showFormMessage(
+            "forgotMessage",
+            "If an account exists for that address, password recovery instructions will be sent.",
+            "success"
+        );
 
-  } finally {
+    } catch (error) {
 
-    setLoading(recoveryButton, false, "SEND RESET LINK");
+        showFormMessage(
+            "forgotMessage",
+            error.message || "Unable to send recovery instructions."
+        );
 
-  }
+    } finally {
 
-});
+        button.disabled = false;
+        button.textContent = "Send Recovery Link";
 
-
-/* ======================================
-   UPDATE PASSWORD
-====================================== */
-
-newPasswordForm.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-  clearMessages();
-
-  const password = document.getElementById("newPassword").value;
-  const confirmPassword = document.getElementById("confirmNewPassword").value;
-
-  const updateButton = document.getElementById("updatePasswordButton");
-
-  if (password.length < 8) {
-
-    showMessage(
-      newPasswordMessage,
-      "Your new password must contain at least 8 characters.",
-      "error"
-    );
-
-    return;
-  }
-
-  if (password !== confirmPassword) {
-
-    showMessage(
-      newPasswordMessage,
-      "Your passwords do not match.",
-      "error"
-    );
-
-    return;
-  }
-
-  setLoading(updateButton, true, "UPDATE PASSWORD");
-
-  try {
-
-    const { error } = await supabaseClient.auth.updateUser({
-      password: password
-    });
-
-    if (error) throw error;
-
-    newPasswordForm.reset();
-
-    showMessage(
-      newPasswordMessage,
-      "Your password has been updated successfully.",
-      "success"
-    );
-
-  } catch (error) {
-
-    showMessage(
-      newPasswordMessage,
-      error.message || "Password update failed.",
-      "error"
-    );
-
-  } finally {
-
-    setLoading(updateButton, false, "UPDATE PASSWORD");
-
-  }
-
-});
-
-
-/* ======================================
-   ACCOUNT SESSION PANEL
-====================================== */
-
-async function updateAccountPanel(session) {
-
-  if (!session) {
-
-    accountPanel.classList.add("hidden");
-    authTabs.classList.remove("hidden");
-    return;
-
-  }
-
-  const email = session.user.email || "Client account";
-
-  accountPanel.classList.remove("hidden");
-  authTabs.classList.add("hidden");
-
-  hideAllForms();
-
-  accountPanel.innerHTML = `
-    <div class="account-status">
-      <h2>Welcome to VANTAGE X</h2>
-      <p>Your account is signed in.</p>
-      <p class="account-email">${escapeHTML(email)}</p>
-      <p>Your private client dashboard will be available after account permissions and profile setup are completed.</p>
-      <button type="button" id="signOutButton">
-        SIGN OUT
-      </button>
-    </div>
-  `;
-
-  document.getElementById("signOutButton").addEventListener(
-    "click",
-    signOutClient
-  );
+    }
 
 }
 
 
-/* ======================================
-   SAFE TEXT DISPLAY
-====================================== */
+/* =========================================
+   CLIENT LOGOUT
+========================================= */
 
-function escapeHTML(value) {
+async function logoutClient() {
 
-  return String(value).replace(/[&<>"']/g, function(character) {
+    if (!supabaseClient) return;
 
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
+    const confirmed = window.confirm("Are you sure you want to log out?");
 
-    return entities[character];
-
-  });
-
-}
-
-
-/* ======================================
-   SIGN OUT
-====================================== */
-
-async function signOutClient() {
-
-  try {
+    if (!confirmed) return;
 
     const { error } = await supabaseClient.auth.signOut();
 
-    if (error) throw error;
+    if (error) {
 
-    accountPanel.classList.add("hidden");
+        console.error(error);
 
-    showLogin();
+        alert("Unable to log out. Please try again.");
 
-  } catch (error) {
-
-    console.error("Sign-out error:", error);
-
-  }
-
-}
-
-
-/* ======================================
-   AUTHENTICATION STATE
-====================================== */
-
-supabaseClient.auth.onAuthStateChange(async function(event, session) {
-
-  if (event === "PASSWORD_RECOVERY") {
-
-    showNewPassword();
-    return;
-
-  }
-
-  if (session) {
-
-    await updateAccountPanel(session);
-
-  } else {
-
-    accountPanel.classList.add("hidden");
-    showLogin();
-
-  }
-
-});
-
-
-/* ======================================
-   CHECK EXISTING SESSION
-====================================== */
-
-async function initializeClientPortal() {
-
-  try {
-
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) throw error;
-
-    if (data.session) {
-
-      await updateAccountPanel(data.session);
-
-    } else {
-
-      showLogin();
-
+        return;
     }
 
-  } catch (error) {
+    currentClient = null;
+    currentProfile = null;
 
-    console.error("Portal initialization error:", error);
+    document.getElementById("portalView")?.classList.add("hidden");
 
-    showMessage(
-      loginMessage,
-      "Unable to initialize your account session. Please refresh the page.",
-      "error"
-    );
+    document.getElementById("authView")?.classList.remove("hidden");
 
-  }
+    showAuthForm("login");
+}
+
+
+/* =========================================
+   OPEN DASHBOARD PLACEHOLDER
+========================================= */
+
+async function openClientDashboard() {
+
+    document.getElementById("authView")?.classList.add("hidden");
+
+    document.getElementById("portalView")?.classList.remove("hidden");
+
+    const name = document.getElementById("topClientName");
+
+    if (name) {
+        name.textContent = currentProfile?.full_name || "Client Account";
+    }
 
 }
 
-initializeClientPortal();
 
+/* =========================================
+   AUTHENTICATION INITIALIZATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("loginTab").addEventListener(
+        "click",
+        () => showAuthForm("login")
+    );
+
+    document.getElementById("registerTab").addEventListener(
+        "click",
+        () => showAuthForm("register")
+    );
+
+    document.getElementById("forgotPasswordLink").addEventListener(
+        "click",
+        event => {
+            event.preventDefault();
+            showAuthForm("forgot");
+        }
+    );
+
+    document.getElementById("backToLogin").addEventListener(
+        "click",
+        event => {
+            event.preventDefault();
+            showAuthForm("login");
+        }
+    );
+
+    document.getElementById("loginForm").addEventListener(
+        "submit",
+        loginClient
+    );
+
+    document.getElementById("registerForm").addEventListener(
+        "submit",
+        registerClient
+    );
+
+    document.getElementById("forgotForm").addEventListener(
+        "submit",
+        resetClientPassword
+    );
+
+    document.querySelectorAll("[data-toggle-password]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            togglePassword(
+                button.dataset.togglePassword,
+                button
+            );
+
+        });
+
+    });
+
+    if (!initializeSupabase()) {
+
+        showFormMessage(
+            "loginMessage",
+            "Portal configuration unavailable. Please contact support."
+        );
+
+        return;
+    }
+
+    const { data } = supabaseClient.auth.onAuthStateChange(
+        async (event, session) => {
+
+            if (event === "SIGNED_OUT") {
+
+                currentClient = null;
+                currentProfile = null;
+
+                document.getElementById("portalView")
+                    ?.classList.add("hidden");
+
+                document.getElementById("authView")
+                    ?.classList.remove("hidden");
+            }
+
+            if (event === "PASSWORD_RECOVERY") {
+
+                alert("Password recovery detected. Password update functionality will be activated in the next security stage.");
+
+            }
+        }
+    );
+
+    authListener = data.subscription;
+
+    await checkClientSession();
+
+});
 </script>
+</body>
+</html>
+
 
 </body>
 </html>
-        
+
