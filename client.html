@@ -113,7 +113,7 @@ small{font-size:10px;color:var(--muted)}
    messages, support_tickets, notifications.
    ========================================================== */
 const SUPABASE_URL = "https://hwpxxbscoscumkmoqjgs.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
+const SUPABASE_ANON_KEY = "sb_publishable_AO9n1jSq-xCpG21VhpzWkQ_n4zNpMuv";
 const SUPABASE_CONFIGURED = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = SUPABASE_CONFIGURED && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
