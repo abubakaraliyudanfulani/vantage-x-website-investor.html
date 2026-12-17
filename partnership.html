@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Connect | VANTAGE X GROUP LTD</title>
+<meta name="description" content="VANTAGE X Partner Connect - strategic partnership workspace">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101d35;--navy2:#172b4b;--teal:#16b8a6;--teal2:#0d9488;--cyan:#43c6d9;--bg:#f3f6fa;--white:#fff;--text:#243047;--muted:#8190a5;--line:#e5eaf1;--green:#168653;--amber:#b7791f;--red:#c33d4b;--sidebar:258px;--shadow:0 8px 30px rgba(16,29,53,.06)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--teal2)}h1,h2,h3,h4{font-family:Manrope,sans-serif;color:var(--navy)}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--teal);color:#fff}.primary:hover{background:var(--teal2)}.dark{background:var(--navy);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}.danger{background:#fff0f1;color:var(--red);border:1px solid #f8dadd}.field{margin-bottom:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.control{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);outline:0}.control:focus{border-color:var(--teal);box-shadow:0 0 0 3px #16b8a61a}textarea.control{min-height:100px;resize:vertical}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.pill{display:inline-flex;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800;background:#e5f6f8;color:#087e91}.pill.green{background:#e5f8ef;color:#168653}.pill.amber{background:#fff5e3;color:#b7791f}.pill.red{background:#fdebed;color:#c33d4b}.pill.gray{background:#edf1f5;color:#66758a}
+#authView{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.auth-brand{background:linear-gradient(145deg,#0a1428,#183657 65%,#0d9488);color:#fff;padding:7vw;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;position:relative;overflow:hidden}.auth-brand:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;right:-150px;bottom:-170px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.brand-mark{font:800 24px Manrope;letter-spacing:1px}.brand-mark span{color:#51dfcf}.auth-brand h1{color:#fff;font-size:clamp(32px,4vw,54px);line-height:1.12;max-width:540px;margin:30px 0 18px}.auth-brand p{color:#d5e2ee;max-width:470px;line-height:1.8}.auth-foot{font-size:12px;color:#c4d2df}.auth-panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}.auth-box{width:min(420px,100%)}.auth-box h2{font-size:28px;margin:10px 0}.auth-box>p{color:var(--muted);font-size:14px;margin-bottom:25px}.auth-switch{display:flex;gap:8px;margin-top:18px;font-size:13px;color:var(--muted)}.link{color:var(--teal2);font-weight:800;background:none;border:0}
+#app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#dce7f3;display:flex;flex-direction:column;z-index:30;transition:.25s}.side-brand{padding:25px 22px 22px;border-bottom:1px solid #ffffff15}.side-brand .brand-mark{font-size:19px}.side-brand small{display:block;color:#8fa4bd;margin-top:5px;font-size:10px;letter-spacing:1.4px}.side-label{font-size:10px;color:#8297b1;font-weight:800;letter-spacing:1.4px;padding:22px 22px 9px}.nav{padding:0 12px;overflow:auto}.nav button{width:100%;display:flex;align-items:center;gap:13px;background:transparent;border:0;color:#bdcadd;padding:12px 13px;border-radius:9px;text-align:left;margin:2px 0;font-size:13px;font-weight:600}.nav button i{width:18px;text-align:center;font-size:14px}.nav button:hover,.nav button.active{background:#ffffff12;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--teal)}.nav button.active i{color:#51dfcf}.side-bottom{margin-top:auto;padding:15px;border-top:1px solid #ffffff15}.user-mini{display:flex;align-items:center;gap:10px;padding:8px}.avatar{width:36px;height:36px;border-radius:11px;background:#d9f8f4;color:#087e75;display:grid;place-items:center;font-weight:800}.user-mini strong{display:block;font-size:12px;color:#fff}.user-mini span{font-size:10px;color:#93a7bf}
+.main{margin-left:var(--sidebar);min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}.top-left{display:flex;align-items:center;gap:14px}.menu-btn{display:none;border:0;background:#f1f5f9;width:38px;height:38px;border-radius:9px;color:var(--navy)}.topbar 
+h2{font-size:17px}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#63738a;position:relative}.dot{width:7px;height:7px;background:#ef5967;border-radius:50%;position:absolute;right:8px;top:7px}.top-user{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700}.content{padding:28px 
+30px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(110deg,#10213d,#1d4860 70%,#0d9488);border-radius:16px;padding:27px 30px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff25;border-radius:50%;right:15%;top:-140px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px 
+#ffffff06}.welcome h1{color:#fff;font-size:25px;margin:7px 0}.welcome p{color:#d4e8eb;font-size:13px}.welcome .btn{background:#fff;color:var(--navy);position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.stat{display:flex;align-items:center;gap:14px}.stat-icon{width:45px;height:45px;border-radius:12px;background:#e5f8f5;color:var(--teal2);display:grid;place-items:center;font-size:17px}.stat strong{display:block;font:800 23px 
+Manrope;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.two-col{display:grid;grid-template-columns:1.35fr .9fr;gap:18px;margin-top:18px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.section-title h3{font-size:17px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid 
+#edf0f4;font-size:12px}th{color:#8996a8;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{color:#43516a}td strong{color:var(--navy)}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.empty i{font-size:25px;margin-bottom:10px;color:#b5c2d0}.list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f4}.list-row:last-child{border:0}.list-icon{width:36px;height:36px;border-radius:10px;background:#edf8f7;color:var(--teal2);display
+:grid;place-items:center}.list-row strong{font-size:12px;display:block}.list-row small{font-size:11px;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px;flex-wrap:wrap}.toolbar input{max-width:290px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.form-grid .full{grid-column:1/-1}.opportunity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.opp-card h3{font-size:16px;margin:8px 0}.opp-card 
+p{font-size:12px;color:var(--muted);min-height:40px}.opp-meta{display:flex;gap:15px;flex-wrap:wrap;margin:14px 0;color:#6c7b90;font-size:11px}.opp-meta i{color:var(--teal2);margin-right:5px}.progress{height:7px;background:#edf1f5;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--teal);border-radius:20px}.profile-head{display:flex;align-items:center;gap:15px;margin-bottom:20px}.profile-avatar{width:62px;height:62px;border-radius:17px;backgro
+und:#dff8f4;color:#087e75;display:grid;place-items:center;font-size:22px;font-weight:800}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:100;font-size:13px;max-width:calc(100vw - 44px)}.overlay{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.three-col{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#authView{grid-template-columns:1fr}.auth-brand{min-height:260px;padding:28px}.auth-brand h1{font-size:30px;margin:18px 0 10px}.auth-brand p{font-size:12px}.auth-foot{display:none}.auth-panel{padding:30px 22px}.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:#07132680;z-index:25}.main{margin-left:0}.topbar{height:65px;padding:0 16px}.menu-btn{display:block}.topbar h2{font-size:15px}.top-user span{display:none}.content{padding:18px 15px}.welcome{padding:22px;align-items:flex-start;flex-direction:column}.welcome h1{font-size:21px}.stats{gap:10px}.stat{padding:14px}.stat-icon{width:37px;height:37px}.stat strong{font-size:19px}.three-col,.opportunity-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.top-actions{gap:7px}}
+</style>
+</head>
+<body>
+
+<!-- AUTHENTICATION -->
+<section id="authView">
+  <div class="auth-brand">
+    <div class="brand-mark">VANTAGE <span>X</span></div>
+    <div>
+      <div class="eyebrow" style="color:#69e0d2">PARTNER CONNECT</div>
+      <h1>Build stronger partnerships. Create lasting value.</h1>
+      <p>A dedicated workspace for strategic partners, collaborators and business associates of VANTAGE X GROUP LTD.</p>
+    </div>
+    <div class="auth-foot">© <span id="authYear"></span> VANTAGE X GROUP LTD. All rights reserved.</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-box">
+      <div class="eyebrow">PARTNER ACCESS</div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle">Sign in to access your partnership workspace.</p>
+      <form id="loginForm">
+        <div class="field"><label>Email address</label><input class="control" id="loginEmail" type="email" placeholder="you@company.com" required></div>
+        <div class="field"><label>Password</label><input class="control" id="loginPassword" type="password" placeholder="Enter your password" required></div>
+        <button class="btn primary" style="width:100%" type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in</button>
+      </form>
+      <form id="registerForm" class="hidden">
+        <div class="field"><label>Full name</label><input class="control" id="regName" required placeholder="Your full name"></div>
+        <div class="field"><label>Work email</label><input class="control" id="regEmail" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label>Organisation</label><input class="control" id="regOrg" required placeholder="Company or organisation"></div>
+        <div class="field"><label>Create password</label><input class="control" id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+        <button class="btn primary" style="width:100%" type="submit"><i class="fa-solid fa-user-plus"></i> Create partner account</button>
+      </form>
+      <form id="resetForm" class="hidden">
+        <div class="field"><label>Email address</label><input class="control" id="resetEmail" type="email" required placeholder="you@company.com"></div>
+        <button class="btn primary" style="width:100%" type="submit">Send reset link</button>
+      </form>
+      <div class="auth-switch" id="authSwitch"><span>New to VANTAGE X?</span><button class="link" type="button" onclick="showAuth('register')">Create an account</button></div>
+      <button class="link small" id="forgotLink" type="button" onclick="showAuth('reset')" style="margin-top:14px">Forgot password?</button>
+      <p class="small muted" style="margin-top:22px">Access is subject to partnership verification and approval.</p>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="brand-mark">VANTAGE <span style="color:#51dfcf">X</span></div><small>PARTNER CONNECT</small></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard" onclick="navigate('dashboard')"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+      <button data-page="opportunities" onclick="navigate('opportunities')"><i class="fa-solid fa-lightbulb"></i> Opportunities</button>
+      <button data-page="applications" onclick="navigate('applications')"><i class="fa-solid fa-file-circle-check"></i> Applications</button>
+      <button data-page="partnerships" onclick="navigate('partnerships')"><i class="fa-solid fa-handshake"></i> My Partnerships</button>
+      <button data-page="projects" onclick="navigate('projects')"><i class="fa-solid fa-diagram-project"></i> Collaborations</button>
+      <div class="side-label">MANAGEMENT</div>
+      <button data-page="agreements" onclick="navigate('agreements')"><i class="fa-solid fa-file-signature"></i> Agreements</button>
+      <button data-page="finance" onclick="navigate('finance')"><i class="fa-solid fa-chart-line"></i> Financial Overview</button>
+      <button data-page="messages" onclick="navigate('messages')"><i class="fa-solid fa-comments"></i> Messages</button>
+      <button data-page="notifications" onclick="navigate('notifications')"><i class="fa-solid fa-bell"></i> Notifications</button>
+      <div class="side-label">ACCOUNT</div>
+      <button data-page="profile" onclick="navigate('profile')"><i class="fa-solid fa-building-user"></i> Partner Profile</button>
+      <button data-page="support" onclick="navigate('support')"><i class="fa-solid fa-headset"></i> Support Centre</button>
+      <button data-page="settings" onclick="navigate('settings')"><i class="fa-solid fa-gear"></i> Settings</button>
+    </nav>
+    <div class="side-bottom"><div class="user-mini"><div class="avatar" id="sideAvatar">VX</div><div><strong id="sideName">Partner account</strong><span id="sideOrg">Organisation</span></div></div><button class="nav" style="width:100%;border:0;background:none;color:#bdcadd;text-align:left;padding:10px 12px;font-size:12px" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> &nbsp; Sign out</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div><div class="eyebrow">PARTNER WORKSPACE</div><h2 id="pageTitle">Overview</h2></div></div>
+      <div class="top-actions"><button class="icon-btn" title="Notifications" onclick="navigate('notifications')"><i class="fa-regular fa-bell"></i><span class="dot"></span></button><div class="top-user"><div class="avatar" id="topAvatar">VX</div><span id="topName">Partner</span></div></div>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome"><div><div class="eyebrow" style="color:#7be4d8">YOUR PARTNERSHIP HUB</div><h1>Welcome, <span id="welcomeName">Partner</span></h1><p>Stay connected, track progress and discover new opportunities with VANTAGE X.</p></div><button class="btn" onclick="navigate('opportunities')"><i class="fa-solid fa-compass"></i> Explore opportunities</button></div>
+        <div class="stats">
+          <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-handshake"></i></div><div><strong id="statPartnerships">0</strong><span>Active partnerships</span></div></div>
+          <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-file-circle-check"></i></div><div><strong id="statApplications">0</strong><span>Applications submitted</span></div></div>
+          <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-diagram-project"></i></div><div><strong id="statProjects">0</strong><span>Collaborative projects</span></div></div>
+          <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-envelope"></i></div><div><strong id="statMessages">0</strong><span>Unread messages</span></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card"><div class="card-head"><h3>Recent activity</h3><button class="link" onclick="navigate('notifications')">View all</button></div><div id="recentActivity" class="empty"><i class="fa-regular fa-clock"></i><br>Your recent activity will appear here.</div></div>
+          <div class="card"><div class="card-head"><h3>Partnership snapshot</h3><span class="pill">Live overview</span></div><div style="padding:10px 0"><div class="list-row"><div class="list-icon"><i class="fa-solid fa-circle-check"></i></div><div><strong>Approved partnerships</strong><small>Confirmed collaborations</small></div><b style="margin-left:auto" id="approvedCount">0</b></div><div class="list-row"><div class="list-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><strong>Under review</strong><small>Applications awaiting review</small></div><b style="margin-left:auto" id="pendingCount">0</b></div><div class="list-row"><div class="list-icon"><i class="fa-solid fa-folder-open"></i></div><div><strong>Shared documents</strong><small>Available agreements and files</small></div><b style="margin-left:auto" id="agreementCount">0</b></div></div></div>
+        </div>
+        <div class="section-title"><h3>Recommended opportunities</h3><button class="link" onclick="navigate('opportunities')">Browse all</button></div>
+        <div class="opportunity-grid" id="dashboardOpportunities"></div>
+      </section>
+
+      <!-- OPPORTUNITIES -->
+      <section class="page" id="page-opportunities">
+        <div class="toolbar"><div><h2>Partnership opportunities</h2><p class="muted small">Discover ways to collaborate with VANTAGE X.</p></div><input class="control" id="oppSearch" placeholder="Search opportunities..." oninput="filterCards()"></div>
+        <div class="opportunity-grid" id="opportunityList"></div>
+      </section>
+
+      <!-- APPLICATIONS -->
+      <section class="page" id="page-applications">
+        <div class="toolbar"><div><h2>My applications</h2><p class="muted small">Track the status of your partnership applications.</p></div><button class="btn primary" onclick="navigate('opportunities')"><i class="fa-solid fa-plus"></i> New application</button></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Opportunity</th><th>Submitted</th><th>Type</th><th>Status</th></tr></thead><tbody id="applicationRows"><tr><td colspan="4" class="empty">No applications submitted yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- PARTNERSHIPS -->
+      <section class="page" id="page-partnerships">
+        <div class="section-title" style="margin-top:0"><div><h2>My partnerships</h2><p class="muted small">Your approved and ongoing business relationships.</p></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Partnership</th><th>Partner type</th><th>Start date</th><th>Status</th></tr></thead><tbody id="partnershipRows"><tr><td colspan="4" class="empty">No active partnerships yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="page" id="page-projects">
+        <div class="section-title" style="margin-top:0"><div><h2>Collaborative projects</h2><p class="muted small">Monitor milestones and shared project progress.</p></div></div>
+        <div class="three-col" id="projectList"><div class="card empty">Your collaborative projects will appear here.</div></div>
+      </section>
+
+      <!-- AGREEMENTS -->
+      <section class="page" id="page-agreements">
+        <div class="section-title" style="margin-top:0"><div><h2>Agreements & documents</h2><p class="muted small">Access partnership agreements shared with your account.</p></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>Document</th><th>Category</th><th>Date</th><th>Access</th></tr></thead><tbody id="agreementRows"><tr><td colspan="4" class="empty">No documents have been shared yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- FINANCE -->
+      <section class="page" id="page-finance">
+        <div class="section-title" style="margin-top:0"><div><h2>Financial overview</h2><p class="muted small">View financial records formally shared with your partnership account.</p></div></div>
+        <div class="stats"><div class="card stat"><div class="stat-icon"><i class="fa-solid fa-coins"></i></div><div><strong id="financeTotal">₦0</strong><span>Total recorded contributions</span></div></div><div class="card stat"><div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div><div><strong id="financeRecords">0</strong><span>Financial records</span></div></div></div>
+        <div class="card"><div class="card-head"><h3>Financial records</h3><span class="pill amber">Informational</span></div><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Description</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead><tbody id="financeRows"><tr><td colspan="5" class="empty">No financial records available.</td></tr></tbody></table></div><p class="small muted" style="margin-top:12px">This area is a record viewer, not a payment or investment execution facility. Any financial arrangement requires separately documented terms and verification.</p></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="page" id="page-messages">
+        <div class="section-title" style="margin-top:0"><div><h2>Communication centre</h2><p class="muted small">Messages and updates from the VANTAGE X team.</p></div></div>
+        <div class="card"><div id="messageList" class="empty">No messages are available yet. Contact the partnership team through the Support Centre.</div></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page" id="page-notifications">
+        <div class="toolbar"><div><h2>Notifications</h2><p class="muted small">Important updates about your partnership activity.</p></div><button class="btn outline" onclick="markNotificationsRead()">Mark all as read</button></div>
+        <div class="card" id="notificationList"><div class="empty">You have no notifications.</div></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="page-profile">
+        <div class="section-title" style="margin-top:0"><div><h2>Partner profile</h2><p class="muted small">Keep your organisation and representative information up to date.</p></div></div>
+        <div class="card"><div class="profile-head"><div class="profile-avatar" id="profileAvatar">VX</div><div><h3 id="profileDisplayName">Partner profile</h3><p class="muted small" id="profileDisplayOrg">Organisation details</p></div></div>
+          <form id="profileForm"><div class="form-grid">
+            <div class="field"><label>Contact person's full name</label><input class="control" id="profileName" required></div>
+            <div class="field"><label>Organisation name</label><input class="control" id="profileOrg"></div>
+            <div class="field"><label>Email address</label><input class="control" id="profileEmail" type="email" disabled></div>
+            <div class="field"><label>Phone number</label><input class="control" id="profilePhone"></div>
+            <div class="field"><label>Website</label><input class="control" id="profileWebsite" placeholder="https://"></div>
+            <div class="field"><label>Partnership interest</label><select class="control" id="profileInterest"><option value="">Select an area</option><option>Strategic partnership</option><option>Business development</option><option>Project collaboration</option><option>Technology</option><option>Supply and distribution</option><option>Other</option></select></div>
+            <div class="field full"><label>Organisation address</label><input class="control" id="profileAddress"></div>
+            <div class="field full"><label>Organisation overview</label><textarea class="control" id="profileBio" placeholder="Briefly describe your organisation and its work."></textarea></div>
+          </div><button class="btn primary" type="submit">Save profile</button></form>
+        </div>
+      </section>
+
+      <!-- SUPPORT -->
+      <section class="page" id="page-support">
+        <div class="section-title" style="margin-top:0"><div><h2>Partner support centre</h2><p class="muted small">Send a question or request assistance from our team.</p></div></div>
+        <div class="two-col"><div class="card"><h3 style="margin-bottom:16px">Submit a support request</h3><form id="supportForm"><div class="field"><label>Subject</label><input class="control" id="supportSubject" required></div><div class="field"><label>Category</label><select class="control" id="supportCategory"><option>General enquiry</option><option>Application status</option><option>Agreement or document</option><option>Project collaboration</option><option>Account access</option></select></div><div class="field"><label>Message</label><textarea class="control" id="supportMessage" required></textarea></div><button class="btn primary" type="submit">Submit request</button></form></div><div class="card"><h3 style="margin-bottom:10px">How support works</h3><p class="muted small">Your request will be recorded for the partnership team. Include relevant details, reference numbers and a clear description so the team can respond efficiently.</p><div class="list-row"><div class="list-icon"><i class="fa-solid fa-shield-halved"></i></div><div><strong>Confidential handling</strong><small>Requests are restricted to authorised access.</small></div></div><div class="list-row"><div class="list-icon"><i class="fa-solid fa-clipboard-check"></i></div><div><strong>Trackable requests</strong><small>Keep your request reference for follow-up.</small></div></div></div></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="section-title" style="margin-top:0"><div><h2>Account settings</h2><p class="muted small">Manage account preferences and security.</p></div></div>
+        <div class="card"><h3>Security</h3><p class="muted small" style="margin:8px 0 16px">For account safety, use a unique password and never share your sign-in details.</p><button class="btn outline" onclick="sendPasswordReset()">Send password reset link</button></div>
+        <div class="card" style="margin-top:16px"><h3>Session</h3><p class="muted small" style="margin:8px 0 16px">Sign out when using a shared or public device.</p><button class="btn danger" onclick="logout()">Sign out of Partner Connect</button></div>
+      </section>
+      <footer class="muted small" style="padding:28px 0 10px;text-align:center">© <span id="year"></span> VANTAGE X GROUP LTD · Partner Connect · Excellence. Innovation. Trust.</footer>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+// ======================================================
+// VANTAGE X PARTNER CONNECT — APPLICATION CONFIGURATION
+// ======================================================
+// Browser-safe publishable key only. Never place a secret
+// or service_role key in this file.
+const SUPABASE_URL = "https://hwpxxbscoscumkmoqjgs.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_AO9n1jSq-xCpG21VhpWzKQ_n4zNpMuv";
+
+let db = null;
+let currentUser = null;
+let partnerProfile = {};
+let opportunities = [];
+let applications = [];
+let partnerships = [];
+let projects = [];
+let agreements = [];
+let financialRecords = [];
+let notifications = [];
+let supportRequests = [];
+
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = value => String(value || "VX").trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase() || "").join("") || "VX";
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function dateText(value){if(!value)return "—";const d=new Date(value);return isNaN(d)?"—":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+function statusPill(status){const s=String(status||"Pending").toLowerCase();let c="gray";if(["approved","active","completed","paid","resolved"].includes(s))c="green";else if(["pending","under review","in progress","open"].includes(s))c="amber";else if(["rejected","declined","cancelled","overdue"].includes(s))c="red";return `<span class="pill ${c}">${escapeHTML(status||"Pending")}</span>`}
+function showAuth(mode){$("loginForm").classList.toggle("hidden",mode!=="login");$("registerForm").classList.toggle("hidden",mode!=="register");$("resetForm").classList.toggle("hidden",mode!=="reset");$("authTitle").textContent=mode==="register"?"Create your partner account":mode==="reset"?"Reset your password":"Welcome back";$("authSubtitle").textContent=mode==="register"?"Register your organisation to request partnership access.":mode==="reset"?"We will email you a secure password reset link.":"Sign in to access your partnership workspace.";$("authSwitch").innerHTML=mode==="login"?'<span>New to VANTAGE X?</span><button class="link" type="button" onclick="showAuth(\\'register\\')">Create an account</button>':'<span>Already registered?</span><button class="link" type="button" onclick="showAuth(\\'login\\')">Sign in</button>';$("forgotLink").classList.toggle("hidden",mode!=="login")}
+function showApp(){ $("authView").classList.add("hidden");$("app").classList.remove("hidden"); updateIdentity(); loadAllData() }
+function showLogin(){ $("app").classList.add("hidden");$("authView").classList.remove("hidden");showAuth("login") }
+function updateIdentity(){const name=partnerProfile.full_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Partner";const org=partnerProfile.organisation_name||currentUser?.user_metadata?.organisation_name||"Partner account";$("welcomeName").textContent=name.split(" ")[0];$("sideName").textContent=name;$("sideOrg").textContent=org;$("topName").textContent=name;$("sideAvatar").textContent=initials(name);$("topAvatar").textContent=initials(name);$("profileAvatar").textContent=initials(name);$("profileDisplayName").textContent=name;$("profileDisplayOrg").textContent=org}
+function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page)?.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const active=document.querySelector(`.nav button[data-page="${page}"]`);$("pageTitle").textContent=active?active.textContent.trim():"Partner workspace";$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
+function toggleSidebar(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show")}
+
+// AUTHENTICATION
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available. Check configuration.");const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)return toast(error.message);currentUser=data.user;await fetchProfile();showApp()});
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available.");const full=$("regName").value.trim(),org=$("regOrg").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:full,organisation_name:org}}});if(error)return toast(error.message);if(data.user){currentUser=data.user;partnerProfile={full_name:full,organisation_name:org,email};if(data.session){await upsertProfile();showApp()}else toast("Registration received. Check your email to confirm your account.");}});
+$("resetForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available.");const {error}=await db.auth.resetPasswordForEmail($("resetEmail").value.trim(),{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")});
+async function sendPasswordReset(){if(!currentUser?.email)return toast("Sign in first.");const {error}=await db.auth.resetPasswordForEmail(currentUser.email,{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")}
+async function logout(){if(db)await db.auth.signOut();currentUser=null;partnerProfile={};showLogin();toast("You have signed out.")}
+async function fetchProfile(){if(!db||!currentUser)return;const {data,error}=await db.from("partner_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error)console.warn("Profile retrieval:",error.message);partnerProfile=data||{full_name:currentUser.user_metadata?.full_name||"",organisation_name:currentUser.user_metadata?.organisation_name||"",email:currentUser.email};fillProfile()}
+async function upsertProfile(){if(!db||!currentUser)return;const payload={user_id:currentUser.id,full_name:partnerProfile.full_name||"",organisation_name:partnerProfile.organisation_name||"",email:currentUser.email};const {error}=await db.from("partner_profiles").upsert(payload,{onConflict:"user_id"});if(error)console.warn("Profile save:",error.message)}
+function fillProfile(){const p=partnerProfile;$("profileName").value=p.full_name||"";$("profileOrg").value=p.organisation_name||"";$("profileEmail").value=currentUser?.email||p.email||"";$("profilePhone").value=p.phone||"";$("profileWebsite").value=p.website||"";$("profileInterest").value=p.partnership_interest||"";$("profileAddress").value=p.address||"";$("profileBio").value=p.overview||"";updateIdentity()}
+
+  // DATA LOADING — all records are filtered by authenticated user.
+async function loadTable(table,order="created_at"){if(!db||!currentUser)return[];const {data,error}=await db.from(table).select("*").order(order,{ascending:false});if(error){console.warn(table,error.message);return[]}return data||[]}
+async function loadAllData(){if(!db||!currentUser)return;await fetchProfile();[opportunities,applications,partnerships,projects,agreements,financialRecords,notifications,supportRequests]=await Promise.all([loadTable("partner_opportunities"),loadTable("partner_applications"),loadTable("partner_partnerships"),loadTable("partner_projects"),loadTable("partner_documents"),loadTable("partner_financial_records"),loadTable("partner_notifications"),loadTable("partner_support_requests")]);renderAll()}
+function renderAll(){renderOpportunities();renderApplications();renderPartnerships();renderProjects();renderAgreements();renderFinance();renderNotifications();renderSupport();renderMessages();renderDashboard();fillProfile()}
+function renderDashboard(){$("statPartnerships").textContent=partnerships.filter(x=>["active","approved"].includes(String(x.status).toLowerCase())).length;$("statApplications").textContent=applications.length;$("statProjects").textContent=projects.length;$("statMessages").textContent=notifications.filter(x=>!x.is_read).length;$("approvedCount").textContent=partnerships.filter(x=>["active","approved"].includes(String(x.status).toLowerCase())).length;$("pendingCount").textContent=applications.filter(x=>["pending","under review"].includes(String(x.status).toLowerCase())).length;$("agreementCount").textContent=agreements.length;const recent=notifications.slice(0,4);$("recentActivity").innerHTML=recent.length?recent.map(n=>`<div class="list-row"><div class="list-icon"><i class="fa-regular fa-bell"></i></div><div><strong>${escapeHTML(n.title||"Update")}</strong><small>${escapeHTML(n.message||"")} · ${dateText(n.created_at)}</small></div></div>`).join():'<div class="empty">No recent activity yet.</div>';$("dashboardOpportunities").innerHTML=opportunities.slice(0,2).map(opportunityCard).join()||'<div class="card empty">New opportunities will appear here when published.</div>'}
+function opportunityCard(o){return `<article class="card opp-card" data-search="${escapeHTML((o.title||"")+" "+(o.category||"")+" "+(o.description||""))}"><span class="pill">${escapeHTML(o.category||"Opportunity")}</span><h3>${escapeHTML(o.title||"Partnership opportunity")}</h3><p>${escapeHTML(o.description||"Contact the partnership team for further details.")}</p><div class="opp-meta"><span><i class="fa-regular fa-calendar"></i>${dateText(o.closing_date)||"Open"}</span><span><i class="fa-solid fa-location-dot"></i>${escapeHTML(o.location||"Flexible")}</span></div><button class="btn primary" onclick="applyOpportunity('${escapeHTML(o.id)}')">Express interest <i class="fa-solid fa-arrow-right"></i></button></article>`}
+function renderOpportunities(){$("opportunityList").innerHTML=opportunities.map(opportunityCard).join()||'<div class="card empty">There are no published opportunities at the moment.</div>'}
+function filterCards(){const q=$("oppSearch").value.toLowerCase();document.querySelectorAll("#opportunityList .opp-card").forEach(c=>c.classList.toggle("hidden",!c.dataset.search.toLowerCase().includes(q)))}
+async function applyOpportunity(id){const op=opportunities.find(x=>String(x.id)===String(id));if(!op)return;const note=prompt("Briefly introduce your organisation and explain your interest:");if(note===null)return;if(!note.trim())return toast("Please enter a short introduction.");const {error}=await db.from("partner_applications").insert({opportunity_id:id,partner_user_id:currentUser.id,organisation_name:partnerProfile.organisation_name||"",proposal:note.trim(),status:"Pending"});if(error)return toast("Application could not be submitted: "+error.message);toast("Application submitted successfully.");applications=await loadTable("partner_applications");renderApplications();renderDashboard()}
+function renderApplications(){$("applicationRows").innerHTML=applications.map(a=>`<tr><td><strong>${escapeHTML(a.opportunity_title||a.title||"Partnership application")}</strong></td><td>${dateText(a.created_at)}</td><td>${escapeHTML(a.application_type||"General")}</td><td>${statusPill(a.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No applications submitted yet.</td></tr>'}
+function renderPartnerships(){$("partnershipRows").innerHTML=partnerships.map(p=>`<tr><td><strong>${escapeHTML(p.title||p.partnership_name||"Partnership")}</strong></td><td>${escapeHTML(p.partner_type||"Strategic")}</td><td>${dateText(p.start_date)}</td><td>${statusPill(p.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No active partnerships yet.</td></tr>'}
+function renderProjects(){$("projectList").innerHTML=projects.map(p=>`<div class="card"><span class="pill">${escapeHTML(p.status||"In progress")}</span><h3 style="margin:12px 0 5px">${escapeHTML(p.title||"Collaborative project")}</h3><p class="muted small">${escapeHTML(p.description||"Project details will be provided by the project team.")}</p><div class="progress"><span style="width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%"></span></div><div class="small muted">${Math.max(0,Math.min(100,Number(p.progress)||0))}% complete</div></div>`).join("")||'<div class="card empty">Your collaborative projects will appear here.</div>'}
+function renderAgreements(){$("agreementRows").innerHTML=agreements.map(a=>`<tr><td><strong>${escapeHTML(a.file_name||a.title||"Shared document")}</strong></td><td>${escapeHTML(a.category||"Agreement")}</td><td>${dateText(a.created_at)}</td><td>${a.file_url?`<a class="link" href="${escapeHTML(a.file_url)}" target="_blank" rel="noopener">Open document</a>`:"Contact administrator"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No documents have been shared yet.</td></tr>'}
+function renderFinance(){$("financeRecords").textContent=financialRecords.length;const total=financialRecords.reduce((s,r)=>s+(Number(r.amount)||0),0);$("financeTotal").textContent=new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(total);$("financeRows").innerHTML=financialRecords.map(r=>`<tr><td>${escapeHTML(r.reference||"—")}</td><td>${escapeHTML(r.description||"—")}</td><td>${new Intl.NumberFormat("en-NG",{style:"currency",currency:r.currency||"NGN"}).format(Number(r.amount)||0)}</td><td>${dateText(r.created_at)}</td><td>${statusPill(r.status)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No financial records available.</td></tr>'}
+function renderNotifications(){$("notificationList").innerHTML=notifications.map(n=>`<div class="list-row"><div class="list-icon"><i class="fa-regular fa-bell"></i></div><div style="flex:1"><strong>${escapeHTML(n.title||"Notification")}</strong><small>${escapeHTML(n.message||"")} · ${dateText(n.created_at)}</small></div>${n.is_read?'<span class="pill gray">Read</span>':'<span class="pill amber">New</span>'}</div>`).join("")||'<div class="empty">You have no notifications.</div>'}
+async function markNotificationsRead(){const {error}=await db.from("partner_notifications").update({is_read:true}).eq("partner_user_id",currentUser.id);if(error)return toast(error.message);notifications=await loadTable("partner_notifications");renderNotifications();renderDashboard();toast("Notifications marked as read.")}
+function renderSupport(){$("supportRows").innerHTML=supportRequests.map(s=>`<tr><td>${escapeHTML(s.id||"—").slice(0,8)}</td><td><strong>${escapeHTML(s.subject||"Support request")}</strong></td><td>${dateText(s.created_at)}</td><td>${statusPill(s.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No support requests yet.</td></tr>'}
+function renderMessages(){$("messageList").innerHTML='<div class="empty">Messages will appear here when the messaging module is enabled by the VANTAGE X team. For now, submit a request through Support Centre.</div>'}
+
+// PROFILE + SUPPORT FORMS
+$("profileForm").addEventListener("submit",async e=>{e.preventDefault();const payload={user_id:currentUser.id,full_name:$("profileName").value.trim(),organisation_name:$("profileOrg").value.trim(),email:currentUser.email,phone:$("profilePhone").value.trim(),website:$("profileWebsite").value.trim(),partnership_interest:$("profileInterest").value,address:$("profileAddress").value.trim(),overview:$("profileBio").value.trim(),updated_at:new Date().toISOString()};const {error}=await db.from("partner_profiles").upsert(payload,{onConflict:"user_id"});if(error)return toast("Could not save profile: "+error.message);partnerProfile=payload;updateIdentity();toast("Profile saved successfully.")});
+$("supportForm").addEventListener("submit",async e=>{e.preventDefault();const payload={partner_user_id:currentUser.id,subject:$("supportSubject").value.trim(),category:$("supportCategory").value,message:$("supportMessage").value.trim(),status:"Open"};const {error}=await db.from("partner_support_requests").insert(payload);if(error)return toast("Request could not be submitted: "+error.message);$("supportForm").reset();supportRequests=await loadTable("partner_support_requests");renderSupport();toast("Support request submitted.")});
+
+// INITIALIZE
+async function initialize(){ $("year").textContent=new Date().getFullYear();$("authYear").textContent=new Date().getFullYear();if(!window.supabase){toast("Supabase library failed to load.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session){currentUser=session.user;await fetchProfile();showApp()}db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;showLogin()}else if(event==="SIGNED_IN"&&session){currentUser=session.user;await fetchProfile();showApp()}})}
+document.addEventListener("DOMContentLoaded",initialize);
+</script>
+</body>
+</html>
