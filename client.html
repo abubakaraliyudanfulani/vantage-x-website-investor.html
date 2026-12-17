@@ -64,8 +64,28 @@ small{font-size:10px;color:var(--muted)}
         </form>
         <form id="registerForm" class="hidden">
           <h1 class="auth-title">Create your account</h1>
-          <p class="auth-sub">Register to access your projects and client services.</p>
-          <div class="field"><label for="registerName">FULL NAME</label><div class="input-wrap"><i class="fa-regular fa-user"></i><input id="registerName" type="text" autocomplete="name" placeholder="Your full name" required></div></div>
+          <p class="auth-sub">Register to access your projects and client services.</p> 
+         <div class="field"><label for="registerName">FULL NAME</label><div class="input-wrap"><i class="fa-regular fa-user"></i><input id="registerName" type="text" autocomplete="name" placeholder="Your full name" required></div></div>
+         
+<div class="field">
+  <label for="registerUsername">USERNAME</label>
+  <div class="input-wrap">
+    <i class="fa-solid fa-at"></i>
+    <input
+      id="registerUsername"
+      type="text"
+      autocomplete="username"
+      placeholder="Choose a unique username"
+      minlength="3"
+      maxlength="24"
+      pattern="[A-Za-z0-9_]{3,24}"
+      title="Use 3–24 letters, numbers or underscores."
+      autocapitalize="off"
+      required
+    >
+  </div>
+</div>
+          
           <div class="field"><label for="registerEmail">EMAIL ADDRESS</label><div class="input-wrap"><i class="fa-regular fa-envelope"></i><input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div></div>
           <div class="field"><label for="registerPhone">PHONE NUMBER</label><div class="input-wrap"><i class="fa-solid fa-phone"></i><input id="registerPhone" type="tel" autocomplete="tel" placeholder="+234..."></div></div>
           <div class="field"><label for="registerPassword">CREATE PASSWORD</label><div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button class="toggle-pass" type="button" onclick="togglePassword('registerPassword',this)"><i class="fa-regular fa-eye"></i></button></div></div>
