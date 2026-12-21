@@ -324,7 +324,42 @@ function renderSupport(){$("supportRows").innerHTML=supportRequests.map(s=>`<tr>
 function renderMessages(){$("messageList").innerHTML='<div class="empty">Messages will appear here when the messaging module is enabled by the VANTAGE X team. For now, submit a request through Support Centre.</div>'}
 
 // PROFILE + SUPPORT FORMS
-$("profileForm").addEventListener("submit",async e=>{e.preventDefault();const payload={user_id:currentUser.id,full_name:$("profileName").value.trim(),organisation_name:$("profileOrg").value.trim(),email:currentUser.email,phone:$("profilePhone").value.trim(),website:$("profileWebsite").value.trim(),partnership_interest:$("profileInterest").value,address:$("profileAddress").value.trim(),overview:$("profileBio").value.trim(),updated_at:new Date().toISOString()};const {error}=await db.from("partner_profiles").upsert(payload,{onConflict:"user_id"});if(error)return toast("Could not save profile: "+error.message);partnerProfile=payload;updateIdentity();toast("Profile saved successfully.")});
+$("profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!db || !currentUser) {
+    return toast("Please sign in first.");
+  }
+
+  const payload = {
+    full_name: $("profileName").value.trim(),
+    organisation_name: $("profileOrg").value.trim(),
+    phone: $("profilePhone").value.trim(),
+    website: $("profileWebsite").value.trim(),
+    partnership_interest: $("profileInterest").value,
+    address: $("profileAddress").value.trim(),
+    overview: $("profileBio").value.trim()
+  };
+
+  const { data, error } = await db.auth.updateUser({
+    data: payload
+  });
+
+  if (error) {
+    return toast("Could not save profile: " + error.message);
+  }
+
+  currentUser = data.user;
+
+  partnerProfile = {
+    ...partnerProfile,
+    ...payload,
+    email: currentUser.email
+  };
+
+  fillProfile();
+  toast("Profile saved successfully.");
+});
 $("supportForm").addEventListener("submit",async e=>{e.preventDefault();const payload={partner_user_id:currentUser.id,subject:$("supportSubject").value.trim(),category:$("supportCategory").value,message:$("supportMessage").value.trim(),status:"Open"};const {error}=await db.from("partner_support_requests").insert(payload);if(error)return toast("Request could not be submitted: "+error.message);$("supportForm").reset();supportRequests=await loadTable("partner_support_requests");renderSupport();toast("Support request submitted.")});
 
 // INITIALIZE
