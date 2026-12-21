@@ -269,9 +269,19 @@ async function logout(){if(db)await db.auth.signOut();currentUser=null;partnerPr
 async function fetchProfile() {
   if (!db || !currentUser) return;
 
+  const { data, error } = await db
+    .from("partner_profiles")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.warn("Profile retrieval:", error.message);
+  }
+
   const metadata = currentUser.user_metadata || {};
 
-  partnerProfile = {
+  partnerProfile = data || {
     full_name: metadata.full_name || metadata.name || "",
     organisation_name: metadata.organisation_name || "",
     email: currentUser.email || "",
@@ -284,24 +294,7 @@ async function fetchProfile() {
 
   fillProfile();
 }
-async function upsertProfile() {
-  if (!db || !currentUser) return;
-
-  const { error } = await db.auth.updateUser({
-    data: {
-      full_name: partnerProfile.full_name || "",
-      organisation_name: partnerProfile.organisation_name || ""
-    }
-  });
-
-  if (error) {
-    toast("Profile update failed: " + error.message);
-    return;
-  }
-
-  currentUser = (await db.auth.getUser()).data.user;
-  toast("Profile information updated successfully.");
-}
+  
   function fillProfile(){const p=partnerProfile;$("profileName").value=p.full_name||"";$("profileOrg").value=p.organisation_name||"";$("profileEmail").value=currentUser?.email||p.email||"";$("profilePhone").value=p.phone||"";$("profileWebsite").value=p.website||"";$("profileInterest").value=p.partnership_interest||"";$("profileAddress").value=p.address||"";$("profileBio").value=p.overview||"";updateIdentity()}
 
   // DATA LOADING — all records are filtered by authenticated user.
