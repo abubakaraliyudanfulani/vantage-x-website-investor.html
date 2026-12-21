@@ -235,7 +235,19 @@ function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classLis
 function toggleSidebar(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show")}
 
 // AUTHENTICATION
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available. Check configuration.");const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)return toast(error.message);currentUser=data.user;await fetchProfile();showApp()});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available. Check configuration.");const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)return toast(error.message);currentUser=data.user;
+
+const { error: accessError } = await db.rpc(
+  "vx_request_partnership_access"
+);
+
+if(accessError) {
+  toast(accessError.message);
+  return;
+}
+
+await fetchProfile();
+showApp();});
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available.");const full=$("regName").value.trim(),org=$("regOrg").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:full,organisation_name:org}}});if(error)return toast(error.message);if(data.user){currentUser=data.user;partnerProfile={full_name:full,organisation_name:org,email};if(data.session){await upsertProfile();showApp()}else toast("Registration received. Check your email to confirm your account.");}});
 $("resetForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available.");const {error}=await db.auth.resetPasswordForEmail($("resetEmail").value.trim(),{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")});
 async function sendPasswordReset(){if(!currentUser?.email)return toast("Sign in first.");const {error}=await db.auth.resetPasswordForEmail(currentUser.email,{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")}
