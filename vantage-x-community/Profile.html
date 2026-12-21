@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<title>VANTAGE X Community</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101b2b;--navy2:#17283d;--teal:#12b8a6;--gold:#d8b66a;--ink:#172235;--muted:#758196;--line:#e8edf2;--bg:#f4f7fa;--white:#fff;--danger:#d94b59;--shadow:0 12px 35px rgba(18,34,55,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #08111d35}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.7px}.brandmark{width:38px;height:38px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900}.brand small{display:block;color:#aab8c9;font-size:10px;letter-spacing:2px;font-weight:600}.top-actions{display:flex;align-items:center;gap:10px}.search{width:min(32vw,360px);background:#22344b;border:1px solid #34475d;color:white;border-radius:30px;padding:10px 16px;outline:none}.search::placeholder{color:#b3c0ce}.btn{padding:10px 16px;border-radius:10px;font-weight:700;background:var(--teal);color:#062c2a}.btn.ghost{background:transparent;color:white;border:1px solid #526277}.btn.light{background:#e8f8f6;color:#087c72}.btn.dark{background:var(--navy);color:#fff}.btn.danger{background:#fff0f1;color:var(--danger)}.avatar{width:36px;height:36px;border-radius:50%;background:#dce7ed;object-fit:cover;display:grid;place-items:center;color:#37516a;font-weight:800;flex:none}
+.layout{max-width:1440px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:22px}.sidebar,.rightbar{position:sticky;top:88px;align-self:start}.side-card,.panel,.post,.composer,.hero{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side-card{padding:14px}.navitem{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:transparent;color:#536174;text-align:left;font-weight:650;margin:2px 0}.navitem:hover,.navitem.active{background:#e8f8f6;color:#07877d}.navicon{width:23px;text-align:center;font-size:17px}.side-note{padding:15px;color:var(--muted);font-size:12px}.main{min-width:0}.hero{padding:24px;background:linear-gradient(120deg,#12243a,#1a5260);color:white;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"VX";position:absolute;right:24px;top:-30px;font-size:150px;font-weight:900;color:#ffffff0b}.hero h1{margin:0 0 5px;font-size:25px}.hero p{margin:0;color:#d0e1e6;max-width:560px}.hero-row{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 14px}.tab{padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:30px;color:#667386;white-space:nowrap;font-weight:700}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}.composer{padding:16px;margin-bottom:16px}.compose-top{display:flex;gap:11px;align-items:center}.compose-trigger{flex:1;text-align:left;padding:12px 15px;border:1px solid var(--line);border-radius:30px;background:#f7f9fb;color:#7b8796}.compose-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0 48px}.mini-action{background:#f4f7fa;color:#526174;border-radius:8px;padding:8px 11px;font-weight:650}.feed{display:grid;gap:14px}.post{padding:17px}.post-head{display:flex;align-items:center;gap:10px}.post-author{font-weight:800}.muted{color:var(--muted);font-size:12px}.post-menu{margin-left:auto;background:transparent;color:#8290a0;font-size:20px}.post-text{white-space:pre-wrap;margin:13px 0;overflow-wrap:anywhere}.post-media{width:100%;max-height:560px;object-fit:contain;background:#0e1722;border-radius:12px;margin:3px 0 10px}.post-audio{width:100%;margin:6px 0}.post-stats{display:flex;justify-content:space-between;color:#7b8796;font-size:12px;padding:7px 0;border-bottom:1px solid var(--line)}.post-actions{display:flex;gap:5px;padding-top:9px}.post-actions button{flex:1;background:transparent;color:#647286;padding:9px 4px;border-radius:8px;font-weight:700}.post-actions button:hover,.post-actions button.liked{background:#e9f8f6;color:#07877d}.comments{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.comment{font-size:13px;margin:8px 0}.comment strong{margin-right:5px}.comment-form{display:flex;gap:7px;margin-top:10px}.comment-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:9px 13px;outline:none}.comment-form button{background:var(--navy);color:white;border-radius:20px;padding:8px 13px}.rightbar .panel{padding:15px;margin-bottom:14px}.panel h3{margin:0 0 12px;font-size:15px}.trend{padding:9px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend b{display:block}.trend span{font-size:12px;color:var(--muted)}.creator{display:flex;align-items:center;gap:9px;margin:12px 0}.creator-info{flex:1;min-width:0}.creator-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.creator-info span{font-size:11px;color:var(--muted)}.follow-mini{background:#e8f8f6;color:#087c72;padding:7px 9px;border-radius:8px;font-size:11px;font-weight:800}.footer-note{font-size:11px;color:#8591a0;line-height:1.6}
+.modal-wrap{position:fixed;inset:0;background:#07111dcc;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal-wrap.show{display:flex}.modal{width:min(560px,100%);max-height:92vh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 20px 80px #0005}.modal h2{margin:0 0 5px}.modal p{color:var(--muted);font-size:13px}.modal label{display:block;font-weight:700;font-size:12px;margin:12px 0 5px}.field{width:100%;padding:11px 12px;border:1px solid #dfe6ed;border-radius:9px;outline:none;background:white}.field:focus{border-color:var(--teal);box-shadow:0 0 0 3px #12b8a61a}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.close{float:right;background:#f1f4f7;border-radius:50%;width:30px;height:30px}.notice{padding:11px 13px;border-radius:9px;background:#eef8f7;color:#176d67;font-size:12px;margin:10px 0}.notice.error{background:#fff0f1;color:#a52d3a}.empty{padding:35px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d5dee7;border-radius:14px}.profile-head{padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:14px}.profile-cover{height:100px;border-radius:12px;background:linear-gradient(120deg,#10243b,#16a99b);margin-bottom:-34px}.profile-line{display:flex;align-items:end;gap:13px}.profile-line .avatar{width:76px;height:76px;border:4px solid white}.profile-stats{display:flex;gap:22px;margin-top:15px;color:#667386;font-size:13px}.profile-stats b{color:var(--ink)}.hidden{display:none!important}.mobile-nav{display:none}.loading{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:700px){.topbar{padding:0 13px;height:60px}.search{width:38vw;padding:9px}.top-actions .ghost{display:none}.layout{display:block;margin:13px auto;padding:0 12px}.sidebar{display:none}.hero{padding:19px}.hero h1{font-size:21px}.rightbar{display:none}.post{padding:13px}.composer{padding:13px}.compose-actions{margin-left:0}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{background:transparent;color:#657386;font-size:10px;display:grid;gap:2px;justify-items:center}.mobile-nav button.active{color:#07877d}.mobile-nav span{font-size:19px}.layout{padding-bottom:70px}.brand small{display:none}.top-actions .btn{padding:8px 10px;font-size:12px}}
+
+/* ===== VANTAGE X COMMUNITY — PROFILE EXPERIENCE UPGRADE ===== */
+.profile-head{padding:0!important;overflow:hidden;border:1px solid #e3eaf0!important;border-radius:22px!important;box-shadow:0 16px 45px rgba(16,27,43,.07)!important;background:#fff}
+.profile-cover{height:210px!important;margin:0!important;border-radius:0!important;position:relative;overflow:hidden;background:
+ radial-gradient(circle at 78% 18%,rgba(24,190,171,.34),transparent 28%),
+ radial-gradient(circle at 18% 100%,rgba(216,182,106,.24),transparent 32%),
+ linear-gradient(115deg,#0c1b2c 0%,#143b50 54%,#087f7b 100%)!important}
+.profile-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 0 46%,rgba(255,255,255,.055) 46.2% 46.8%,transparent 47%),repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.035) 35px 36px);opacity:.8}
+.profile-cover:after{content:"VANTAGE X";position:absolute;right:28px;bottom:18px;color:rgba(255,255,255,.18);font-size:clamp(22px,4vw,42px);font-weight:900;letter-spacing:5px}
+.profile-line{position:relative;display:flex!important;align-items:flex-end!important;gap:18px!important;padding:0 28px!important;margin-top:-58px!important;flex-wrap:wrap}
+.profile-line .avatar{width:126px!important;height:126px!important;border:6px solid #fff!important;box-shadow:0 8px 25px #071a2a25;font-size:32px!important;background:linear-gradient(145deg,#d9f3ef,#e6edf4)!important;color:#12364b!important}
+.profile-line>div{padding-bottom:8px;min-width:150px}
+.profile-line h2{font-size:clamp(22px,3vw,30px)!important;letter-spacing:-.8px;margin:0!important;color:#102238!important}
+.profile-line .muted{font-size:14px;margin-top:3px}
+.profile-line .btn{margin-left:auto!important;margin-bottom:8px;border-radius:12px;padding:11px 18px;box-shadow:0 5px 14px rgba(18,184,166,.18)}
+.profile-head>p{padding:14px 28px 4px!important;margin:0!important;max-width:760px;color:#526174!important;font-size:14px!important;line-height:1.8!important}
+.profile-stats{display:flex!important;gap:0!important;margin:18px 28px 0!important;padding:17px 0!important;border-top:1px solid #edf1f5;border-bottom:1px solid #edf1f5;color:#718095!important;flex-wrap:wrap}
+.profile-stats span{min-width:115px;padding:0 22px;border-right:1px solid #e9eef3;font-size:12px!important;text-transform:uppercase;letter-spacing:.7px}
+.profile-stats span:first-child{padding-left:0}
+.profile-stats span:last-child{border:0}
+.profile-stats b{display:block;color:#12263c!important;font-size:21px!important;letter-spacing:-.5px}
+.profile-extra{padding:17px 28px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#718095;font-size:12px}
+.profile-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #e7edf2;border-radius:999px;padding:7px 11px;background:#fbfcfd;color:#526174;font-weight:650}
+.profile-pill i{width:7px;height:7px;border-radius:50%;background:#12b8a6;display:inline-block}
+.profile-tabs{display:flex;gap:7px;padding:12px;margin:14px 0;background:#fff;border:1px solid #e8edf2;border-radius:15px;overflow:auto}
+.profile-tab{white-space:nowrap;padding:10px 15px;border-radius:10px;background:transparent;color:#718095;font-weight:700}
+.profile-tab.active{background:#e7f8f5;color:#087f75}
+.profile-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px}
+.profile-section-title h3{font-size:17px;margin:0;color:#14283e}
+.profile-empty{padding:32px 18px;background:#fff;border:1px dashed #d8e1e9;border-radius:16px;text-align:center;color:#78879a}
+.profile-empty .symbol{width:48px;height:48px;margin:0 auto 10px;border-radius:15px;background:#eaf8f6;color:#078b80;display:grid;place-items:center;font-size:22px}
+.profile-empty strong{display:block;color:#26384d;margin-bottom:5px}
+@media(max-width:650px){
+  .profile-cover{height:150px!important}
+ .profile-line{padding:0 17px!important;gap:12px!important;margin-top:-48px!important}
+ .profile-line .avatar{width:100px!important;height:100px!important}
+ .profile-line .btn{margin-left:0!important}
+ .profile-head>p{padding:12px 18px 2px!important}
+ .profile-stats{margin:14px 18px 0!important}
+ .profile-stats span{min-width:33.33%;padding:0 10px;margin:5px 0}
+ .profile-extra{padding:14px 18px 18px}
+}
+
+
+/* Profile studio — local preview controls, no backend upload */
+.profile-cover{position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
+.profile-cover-tools{position:absolute;right:18px;top:16px;display:flex;gap:8px;z-index:4}
+.profile-cover-tools button,.profile-photo-edit{background:#0b1729d9;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:750;backdrop-filter:blur(8px)}
+.profile-photo-wrap{position:relative;display:inline-block}
+.profile-photo-edit{position:absolute;right:1px;bottom:5px;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;border:3px solid #fff}
+.profile-verified{display:inline-flex;align-items:center;gap:5px;background:#e8f8f5;color:#087f75;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;vertical-align:middle}
+.profile-identity{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.profile-profile-note{margin:0 28px 18px;padding:10px 13px;border-radius:11px;background:#f6f9fb;color:#748194;font-size:12px}
+.profile-preview-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#b9d6d8;font-weight:800}
+@media(max-width:650px){.profile-cover-tools{right:10px;top:10px}.profile-cover-tools button{padding:8px 9px;font-size:11px}.profile-profile-note{margin:0 18px 15px}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+ <a class="brand" href="#"><span class="brandmark">VX</span><span>VANTAGE X<small>COMMUNITY</small></span></a>
+ <div class="top-actions"><input id="searchInput" class="search" placeholder="Search people, posts, #hashtags..." aria-label="Search community"><button id="authTop" class="btn">Sign in</button><button id="profileTop" class="btn ghost hidden">My profile</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-card">
+   <button class="navitem active" data-view="home"><span class="navicon">⌂</span> Home feed</button>
+   <button class="navitem" data-view="explore"><span class="navicon">⌕</span> Explore</button>
+   <button class="navitem" data-view="videos"><span class="navicon">▶</span> Videos</button>
+   <button class="navitem" data-view="audio"><span class="navicon">♫</span> Music & audio</button>
+   <button class="navitem" data-view="discussions"><span class="navicon">▤</span> Discussions</button>
+   <button class="navitem" data-view="following"><span class="navicon">♧</span> Following</button>
+   <button class="navitem" data-view="saved"><span class="navicon">▣</span> Saved posts</button>
+   <button class="navitem" data-view="notifications"><span class="navicon">♢</span> Notifications</button>
+   <button class="navitem" data-view="profile"><span class="navicon">◉</span> My profile</button>
+  </div>
+  <div class="side-note">A place to connect, share ideas and build meaningful relationships.</div>
+ </aside>
+ <main class="main">
+  <section class="hero"><div class="hero-row"><div><h1>Ideas move us forward.</h1><p>Discover people, conversations and creative work across the VANTAGE X network.</p></div><button class="btn" id="heroJoin">Join the community</button></div></section>
+  <div class="tabs" id="feedTabs"><button class="tab active" data-tab="latest">For you</button><button class="tab" data-tab="latest">Latest</button><button class="tab" data-tab="popular">Popular</button></div>
+  <section class="composer" id="composer">
+   <div class="compose-top"><div class="avatar" id="composerAvatar">G</div><button class="compose-trigger" id="openComposer">Share something with the community...</button></div>
+   <div class="compose-actions"><button class="mini-action" data-compose="image">▧ Photo</button><button class="mini-action" data-compose="video">▶ Video</button><button class="mini-action" data-compose="audio">♫ Audio</button><button class="mini-action" data-compose="text">✎ Write a post</button></div>
+  </section>
+  <div id="viewTitle" class="hidden"></div>
+  <section id="feed" class="feed"><div class="loading">Loading community posts…</div></section>
+ </main>
+ <aside class="rightbar">
+  <div class="panel"><h3>Trending discussions</h3><div class="trend"><b>#BusinessGrowth</b><span>Ideas, lessons and opportunities</span></div><div class="trend"><b>#Technology</b><span>Building what comes next</span></div><div class="trend"><b>#LearningTogether</b><span>Knowledge worth sharing</span></div><div class="trend"><b>#VantageX</b><span>Community updates</span></div></div>
+  <div class="panel"><h3>Community guidelines</h3><p class="footer-note">Be respectful. Share responsibly. Post only content you own or have permission to use. Harassment, impersonation, spam and harmful content are not welcome.</p><button class="mini-action" id="guidelinesBtn">Read guidelines</button></div>
+  <div class="panel"><h3>About VANTAGE X</h3><p class="footer-note">A community for knowledge, creativity, collaboration and professional growth.</p><p class="footer-note">© <span id="year"></span> VANTAGE X GROUP LTD.</p></div>
+ </aside>
+</div>
+<nav class="mobile-nav"><button data-view="home" class="active"><span>⌂</span>Home</button><button data-view="explore"><span>⌕</span>Explore</button><button id="mobileCreate"><span>＋</span>Create</button><button data-view="notifications"><span>♢</span>Alerts</button><button data-view="profile"><span>◉</span>Profile</button></nav>
+
+<div class="modal-wrap" id="authModal"><div class="modal"><button class="close" data-close="authModal">×</button><h2 id="authHeading">Welcome back</h2><p id="authSub">Sign in to interact with the VANTAGE X community.</p><div id="authNotice"></div><div id="registerNameWrap" class="hidden"><label>Professional display name</label><input id="registerName" class="field" maxlength="60" placeholder="Your name"></div><label>Email address</label><input id="authEmail" class="field" type="email" autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="At least 8 characters"><div class="modal-actions"><button class="mini-action" id="switchAuth">Create account</button><button class="btn" id="authSubmit">Sign in</button></div><button class="mini-action" id="forgotPassword" style="margin-top:10px">Forgot password?</button></div></div>
+
+<div class="modal-wrap" id="postModal"><div class="modal"><button class="close" data-close="postModal">×</button><h2>Create a post</h2><p>Share an update, question, image, video or audio you have the right to publish.</p><div id="postNotice"></div><label>Post text</label><textarea id="postBody" class="field" rows="4" maxlength="5000" placeholder="What would you like to share?"></textarea><label>Attach media (optional)</label><input id="postFile" class="field" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/wav,audio/ogg"><div class="muted" style="margin-top:5px">Images up to 8 MB; video/audio up to 35 MB. Audio must be yours or properly licensed.</div><label>Visibility</label><select id="postVisibility" class="field"><option value="public">Public — visible to everyone</option><option value="followers">Followers only</option></select><label><input type="checkbox" id="rightsConfirm"> I own this content or have permission to share it.</label><div class="modal-actions"><button class="mini-action" data-close="postModal">Cancel</button><button class="btn" id="publishPost">Submit post</button></div></div></div>
+
+<div class="modal-wrap" id="profileModal"><div class="modal"><button class="close" data-close="profileModal">×</button><h2>Edit your profile</h2><p>Present yourself professionally to the VANTAGE X community.</p><div id="profileNotice"></div><label>Display name</label><input id="editName" class="field" maxlength="60"><label>Username</label><input id="editUsername" class="field" maxlength="24" placeholder="letters, numbers and underscores"><label>About you / professional bio</label><textarea id="editBio" class="field" rows="3" maxlength="240"></textarea><label>Website (optional)</label><input id="editWebsite" class="field" type="url" placeholder="https://example.com"><div class="modal-actions"><button class="mini-action" data-close="profileModal">Cancel</button><button class="btn" id="saveProfile">Save profile</button></div></div></div>
+
+<div class="modal-wrap" id="guidelinesModal"><div class="modal"><button class="close" data-close="guidelinesModal">×</button><h2>Community guidelines</h2><p><b>Respect people.</b> No bullying, hate, threats, harassment or targeted abuse.</p><p><b>Be authentic.</b> Do not impersonate others, misrepresent identity or manipulate engagement.</p><p><b>Share responsibly.</b> Upload only content you created or have permission to distribute. Do not upload copyrighted music, films or other protected material without authorization.</p><p><b>Protect privacy.</b> Do not publish another person's private information, images or contact details without consent.</p><p><b>No spam or harmful content.</b> Fraud, scams, malware, illegal content and deceptive promotions may be removed.</p><p>Reports are reviewed by authorized moderators. Content may be hidden or removed in accordance with platform rules.</p></div></div>
+
+<script>
+const SUPABASE_URL = "https://hwpxxbscoscumkmoqjgs.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_AO9n1jSq-xCpG21VhpWzKQ_n4zNpMuv";
+const supabaseReady = !!(window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY);
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let currentUser = null, currentProfile = null, currentView = "home", currentTab = "latest", authMode = "signin", postsCache = [], profileViewId = null;
+$("year").textContent = new Date().getFullYear();
+
+function showModal(id){$(id).classList.add("show")}
+function hideModal(id){$(id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
+document.querySelectorAll(".modal-wrap").forEach(w=>w.addEventListener("click",e=>{if(e.target===w)w.classList.remove("show")}));
+function notice(id,msg,error=false){$(id).innerHTML=msg?`<div class="notice ${error?"error":""}">${escapeHtml(msg)}</div>`:""}
+function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function initials(name="Guest"){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"G"}
+function displayName(p){return p?.display_name||p?.username||"Community member"}
+function avatarHtml(p){return p?.avatar_url?`<img class="avatar" src="${escapeHtml(p.avatar_url)}" alt="">`:`<div class="avatar">${escapeHtml(initials(displayName(p)))}</div>`}
+function openAuth(){authMode="signin";renderAuthMode();showModal("authModal")}
+function renderAuthMode(){ $("authHeading").textContent=authMode==="signin"?"Welcome back":"Create your community account";$("authSub").textContent=authMode==="signin"?"Sign in to interact with the VANTAGE X community.":"Join the conversation and create your profile."; $("registerNameWrap").classList.toggle("hidden",authMode!=="signup");$("authSubmit").textContent=authMode==="signin"?"Sign in":"Create account";$("switchAuth").textContent=authMode==="signin"?"Create account":"I already have an account";$("forgotPassword").classList.toggle("hidden",authMode!=="signin");notice("authNotice","")}
+$("authTop").onclick=openAuth;$("heroJoin").onclick=()=>currentUser?openComposer():openAuth();
+$("switchAuth").onclick=()=>{authMode=authMode==="signin"?"signup":"signin";renderAuthMode()};
+$("authSubmit").onclick=async()=>{if(!db)return notice("authNotice","Supabase is not configured.",true);const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return notice("authNotice","Enter your email and password.",true);$("authSubmit").disabled=true;try{if(authMode==="signin"){const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error}else{const name=$("registerName").value.trim();if(!name)return notice("authNotice","Please enter your display name.",true);const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;if(data.session){await ensureProfile(data.user,name)}else{notice("authNotice","Account created. Check your email to confirm your address, then sign in.");return}}hideModal("authModal");}catch(e){notice("authNotice",e.message||"Authentication failed.",true)}finally{$("authSubmit").disabled=false}};
+$("forgotPassword").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return notice("authNotice","Enter your email first.",true);const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});notice("authNotice",error?error.message:"Password reset email requested. Check your inbox.",!!error)};
+async function ensureProfile(user,name){const username=(name||"member").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,18)+"_"+user.id.slice(0,5);await db.from("community_profiles").upsert({user_id:user.id,display_name:name||"Community member",username},{onConflict:"user_id"});}
+async function loadProfile(){if(!currentUser){currentProfile=null;return}const {data,error}=await db.from("community_profiles").select("user_id,display_name,username,bio,avatar_url,website,created_at").eq("user_id",currentUser.id).maybeSingle();if(error)console.warn(error);currentProfile=data;if(!data){await ensureProfile(currentUser,currentUser.user_metadata?.display_name);const again=await db.from("community_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();currentProfile=again.data}}
+function updateAuthUI(){const signed=!!currentUser;$("authTop").classList.toggle("hidden",signed);$("profileTop").classList.toggle("hidden",!signed);$("profileTop").textContent=currentProfile?displayName(currentProfile):"My profile";$("composerAvatar").textContent=initials(displayName(currentProfile));}
+async function init(){if(!db){$("feed").innerHTML='<div class="empty">Supabase client could not be initialized. Check the project URL and publishable key in this file.</div>';return}const {data}=await db.auth.getSession();currentUser=data.session?.user||null;if(currentUser)await loadProfile();updateAuthUI();await loadFeed();db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;setTimeout(async()=>{if(currentUser)await loadProfile();else currentProfile=null;updateAuthUI();await loadFeed()},0)})}
+function openComposer(type){if(!currentUser)return openAuth();$("postBody").value="";$("postFile").value="";$("rightsConfirm").checked=false;notice("postNotice","");if(type){const accept={image:"image/*",video:"video/*",audio:"audio/*"}[type];if(accept)$("postFile").setAttribute("accept",accept)}else $("postFile").setAttribute("accept","image/jpeg,image/png,image/webp,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/wav,audio/ogg");showModal("postModal")}
+$("openComposer").onclick=()=>openComposer();document.querySelectorAll("[data-compose]").forEach(b=>b.onclick=()=>openComposer(b.dataset.compose));$("mobileCreate").onclick=()=>openComposer();
+function mediaType(file){if(!file)return null;if(file.type.startsWith("image/"))return"image";if(file.type.startsWith("video/"))return"video";if(file.type.startsWith("audio/"))return"audio";return null}
+$("publishPost").onclick=async()=>{if(!currentUser)return openAuth();const body=$("postBody").value.trim(),file=$("postFile").files[0],type=mediaType(file);if(!body&&!file)return notice("postNotice","Write something or attach a media file.",true);if(file){const max=type==="image"?8*1024*1024:35*1024*1024;if(!type||file.size>max)return notice("postNotice","Unsupported file type or file is too large.",true)}if(!$("rightsConfirm").checked&&file)return notice("postNotice","Please confirm that you own the media or have permission to share it.",true);
+$("publishPost").disabled=true;notice("postNotice","Submitting your post…");try{let media_path=null;if(file){const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:upErr}=await db.storage.from("community-media").upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;media_path=path}
+const {error}=await db.from("community_posts").insert({user_id:currentUser.id,body,media_path,media_type:type,visibility:$("postVisibility").value,status:"pending"});if(error)throw error;hideModal("postModal");alert("Your post has been submitted for review. It will appear publicly after approval.");await loadFeed()}catch(e){notice("postNotice",e.message||"Could not submit post. Confirm that the database and storage setup has been completed.",true)}finally{$("publishPost").disabled=false}};
+async function getMediaUrl(path){if(!path)return null;const {data,error}=await db.storage.from("community-media").createSignedUrl(path,3600);return error?null:data?.signedUrl}
+async function loadFeed(){if(!db)return;const feed=$("feed");feed.innerHTML='<div class="loading">Loading community posts…</div>';try{let query=db.from("community_posts").select("id,user_id,body,media_path,media_type,visibility,status,created_at").eq("status","published").eq("visibility","public").order("created_at",{ascending:false}).limit(30);if(currentView==="videos")query=query.eq("media_type","video");if(currentView==="audio")query=query.eq("media_type","audio");if(currentView==="discussions")query=query.is("media_path",null);if(currentView==="following"){if(!currentUser){feed.innerHTML='<div class="empty">Sign in to see posts from people you follow.</div>';return}const {data:follows}=await db.from("community_follows").select("following_id").eq("follower_id",currentUser.id);const ids=(follows||[]).map(x=>x.following_id);if(!ids.length){feed.innerHTML='<div class="empty">Follow creators to build your personal feed.</div>';return}query=query.in("user_id",ids)}
+const {data,error}=await query;if(error)throw error;postsCache=data||[];await renderPosts(postsCache)}catch(e){feed.innerHTML=`<div class="empty">Could not load posts. ${escapeHtml(e.message||"Check that the community database setup has been completed.")}</div>`}}
+async function renderPosts(posts){const feed=$("feed");if(!posts.length){feed.innerHTML='<div class="empty"><h3>No posts to show yet</h3><p>Be among the first to share something with the community.</p></div>';return}const ids=[...new Set(posts.map(p=>p.user_id))];const {data:profiles}=await db.from("community_profiles").select("user_id,display_name,username,avatar_url").in("user_id",ids);const pmap=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p]));const cards=await Promise.all(posts.map(async p=>{const prof=pmap[p.user_id]||{};const url=await getMediaUrl(p.media_path);let media="";if(url&&p.media_type==="image")media=`<img class="post-media" src="${escapeHtml(url)}" loading="lazy" alt="Community post media">`;if(url&&p.media_type==="video")media=`<video class="post-media" controls playsinline preload="metadata" src="${escapeHtml(url)}"></video>`;if(url&&p.media_type==="audio")media=`<audio class="post-audio" controls src="${escapeHtml(url)}"></audio>`;const {count:likes}=await db.from("community_likes").select("*",{count:"exact",head:true}).eq("post_id",p.id);const {count:comments}=await db.from("community_comments").select("*",{count:"exact",head:true}).eq("post_id",p.id).eq("is_hidden",false);let liked=false;if(currentUser){const {data:l}=await db.from("community_likes").select("post_id").eq("post_id",p.id).eq("user_id",currentUser.id).maybeSingle();liked=!!l}return `<article class="post" data-post="${p.id}"><div class="post-head">${avatarHtml(prof)}<div><div class="post-author">${escapeHtml(displayName(prof))}</div><div class="muted">@${escapeHtml(prof.username||"member")} · ${new Date(p.created_at).toLocaleString()}</div></div><button class="post-menu" data-report="${p.id}" title="Report post">•••</button></div>${p.body?`<div class="post-text">${escapeHtml(p.body)}</div>`:""}${media}<div class="post-stats"><span>${likes||0} likes</span><span>${comments||0} comments</span></div><div class="post-actions"><button class="${liked?"liked":""}" data-like="${p.id}">${liked?"♥ Liked":"♡ Like"}</button><button data-comment="${p.id}">▢ Comment</button><button data-share="${p.id}">↗ Share</button><button data-save="${p.id}">▣ Save</button></div><div class="comments" id="comments-${p.id}"></div></article>`}));feed.innerHTML=cards.join("");feed.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));feed.querySelectorAll("[data-comment]").forEach(b=>b.onclick=()=>loadComments(b.dataset.comment,true));feed.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>reportPost(b.dataset.report));feed.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>sharePost(b.dataset.share));feed.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>savePost(b.dataset.save))}
+async function toggleLike(id){if(!currentUser)return openAuth();const {data:existing}=await db.from("community_likes").select("post_id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();let result;if(existing)result=await db.from("community_likes").delete().eq("post_id",id).eq("user_id",currentUser.id);else result=await db.from("community_likes").insert({post_id:id,user_id:currentUser.id});if(result.error)return alert(result.error.message);await loadFeed()}
+async function loadComments(id,focus=false){const box=$(`comments-${id}`);if(!box)return;const {data,error}=await db.from("community_comments").select("id,user_id,body,created_at").eq("post_id",id).eq("is_hidden",false).is("parent_id",null).order("created_at").limit(20);if(error){box.innerHTML=`<p class="muted">${escapeHtml(error.message)}</p>`;return}const userIds=[...new Set((data||[]).map(c=>c.user_id))];let names={};if(userIds.length){const {data:ps}=await db.from("community_profiles").select("user_id,display_name,username").in("user_id",userIds);names=Object.fromEntries((ps||[]).map(p=>[p.user_id,p]))}box.innerHTML=(data||[]).map(c=>`<div class="comment"><strong>${escapeHtml(displayName(names[c.user_id]))}</strong>${escapeHtml(c.body)}</div>`).join("")+`<div class="comment-form"><input id="comment-input-${id}" maxlength="1000" placeholder="${currentUser?"Write a comment…":"Sign in to comment"}"><button data-send-comment="${id}">Send</button></div>`;box.querySelector("[data-send-comment]").onclick=()=>sendComment(id);if(focus)$(`comment-input-${id}`).focus()}
+async function sendComment(id){if(!currentUser)return openAuth();const input=$(`comment-input-${id}`),body=input.value.trim();if(!body)return;const {error}=await db.from("community_comments").insert({post_id:id,user_id:currentUser.id,body});if(error)return alert(error.message);await loadComments(id)}
+async function reportPost(id){if(!currentUser)return openAuth();const reason=prompt("Why are you reporting this post? (spam, harassment, copyright, privacy, other)");if(!reason)return;const details=prompt("Add details (optional):")||"";const {error}=await db.from("community_reports").insert({reporter_id:currentUser.id,post_id:id,reason:reason.slice(0,80),details:details.slice(0,1000)});alert(error?error.message:"Thank you. Your report has been submitted for moderator review.")}
+async function savePost(id){if(!currentUser)return openAuth();const {data:ex}=await db.from("community_saves").select("post_id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();const r=ex?await db.from("community_saves").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("community_saves").insert({post_id:id,user_id:currentUser.id});if(r.error)alert(r.error.message);else alert(ex?"Removed from saved posts.":"Post saved.")}
+async function sharePost(id){const url=location.origin+location.pathname+"?post="+encodeURIComponent(id);try{if(navigator.share)await navigator.share({title:"VANTAGE X Community",url});else{await navigator.clipboard.writeText(url);alert("Post link copied.")}}catch(e){}}
+async function setView(view){currentView=view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("composer").classList.toggle("hidden",["saved","notifications"].includes(view));$("viewTitle").textContent=view; if(view==="profile"){if(!currentUser){openAuth();return}await showMyProfile();return}if(view==="saved"){if(!currentUser){openAuth();return}const {data:saves,error}=await db.from("community_saves").select("post_id").eq("user_id",currentUser.id);if(error){$("feed").innerHTML=`<div class="empty">${escapeHtml(error.message)}</div>`;return}const ids=(saves||[]).map(s=>s.post_id);if(!ids.length){$("feed").innerHTML='<div class="empty">You have not saved any posts yet.</div>';return}const {data}=await db.from("community_posts").select("id,user_id,body,media_path,media_type,visibility,status,created_at").in("id",ids).eq("status","published");postsCache=data||[];await renderPosts(postsCache);return}if(view==="notifications"){if(!currentUser){openAuth();return}$("feed").innerHTML='<div class="empty">Notifications will appear here when notification triggers are enabled in the Supabase setup.</div>';return}await loadFeed()}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentTab=b.dataset.tab;loadFeed()});
+async function showMyProfile(){
+ const p=currentProfile||{};
+  const [{count:posts},{count:followers},{count:following}] = await Promise.all([
+  db.from("community_posts").select("*",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("status","published"),
+  db.from("community_follows").select("*",{count:"exact",head:true}).eq("following_id",currentUser.id),
+  db.from("community_follows").select("*",{count:"exact",head:true}).eq("follower_id",currentUser.id)
+ ]);
+ const joined=p.created_at?new Date(p.created_at).toLocaleDateString(undefined,{month:"long",year:"numeric"}):"VANTAGE X member";
+ const website=p.website?`<a class="profile-pill" href="${escapeHtml(p.website)}" target="_blank" rel="noopener">↗ Website</a>`:"";
+ $("feed").innerHTML=`
+ <section class="profile-head">
+  <div class="profile-cover" id="profileCover" aria-label="VANTAGE X profile cover">
+   <div class="profile-cover-tools"><span class="profile-preview-label">Profile cover</span><button type="button" id="changeCoverBtn">＋ Change cover</button></div>
+  </div>
+  <input type="file" id="coverFileInput" accept="image/*" hidden>
+  <input type="file" id="avatarFileInput" accept="image/*" hidden>
+  <div class="profile-line">
+   <div class="profile-photo-wrap">${avatarHtml(p)}<button type="button" class="profile-photo-edit" id="changeAvatarBtn" aria-label="Change profile photo">✎</button></div>
+   <div><div class="profile-identity"><h2>${escapeHtml(displayName(p))}</h2><span class="profile-verified">✓ Member</span></div><div class="muted">@${escapeHtml(p.username||"member")} · VANTAGE X Community</div></div>
+   <button class="btn" id="editProfileBtn">✎ Edit profile</button>
+  </div>
+  <p>${escapeHtml(p.bio||"This member hasn't added a biography yet. Tell the community a little about yourself.")}</p>
+  <div class="profile-stats">
+   <span><b>${posts||0}</b> Posts</span>
+   <span><b>${followers||0}</b> Followers</span>
+   <span><b>${following||0}</b> Following</span>
+  </div>
+  <div class="profile-extra">
+   <span class="profile-pill"><i></i> Community member</span>
+   <span class="profile-pill">▦ Joined ${escapeHtml(joined)}</span>
+   ${website}
+  </div>
+ </section>
+ <nav class="profile-tabs" aria-label="Profile sections">
+  <button class="profile-tab active" data-profile-tab="posts">▤ Posts</button>
+  <button class="profile-tab" data-profile-tab="about">◎ About</button>
+  <button class="profile-tab" data-profile-tab="media">▣ Media</button>
+  <button class="profile-tab" data-profile-tab="saved">▧ Saved</button>
+ </nav>
+  <div id="profilePanel"><div class="profile-section-title"><h3>Your posts</h3><span class="muted small">Your public contributions</span></div><div class="feed" id="myPosts"></div></div>`;
+ $("editProfileBtn").onclick=openProfileEditor;
+ const coverInput=$("coverFileInput"),avatarInput=$("avatarFileInput");
+ $("changeCoverBtn").onclick=()=>coverInput.click();
+ $("changeAvatarBtn").onclick=()=>avatarInput.click();
+ function previewProfileImage(file,target,kind){
+  if(!file)return;
+  if(!file.type.startsWith("image/")){toast("Please choose an image file.");return;}
+  if(file.size>5*1024*1024){toast("Please choose an image smaller than 5 MB.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{if(kind==="cover"){target.style.backgroundImage=`linear-gradient(90deg,rgba(8,20,34,.16),rgba(8,20,34,.04)),url("${reader.result}")`;}else{target.outerHTML=`<img class="avatar" src="${reader.result}" alt="Profile photo preview">`;const replacement=document.querySelector(".profile-photo-wrap .avatar");if(replacement)replacement.style.objectFit="cover";}toast("Image preview updated. It has not been uploaded or saved.");};
+  reader.readAsDataURL(file);
+ }
+ coverInput.onchange=()=>previewProfileImage(coverInput.files[0],$("profileCover"),"cover");
+ avatarInput.onchange=()=>previewProfileImage(avatarInput.files[0],document.querySelector(".profile-photo-wrap .avatar"),"avatar");
+ const panel=$("profilePanel");
+ async function showProfileTab(tab){
+  document.querySelectorAll("[data-profile-tab]").forEach(b=>b.classList.toggle("active",b.dataset.profileTab===tab));
+  if(tab==="posts"){
+   panel.innerHTML='<div class="profile-section-title"><h3>Your posts</h3><span class="muted small">Your public contributions</span></div><div class="feed" id="myPosts"></div>';
+   const {data,error}=await db.from("community_posts").select("id,user_id,body,media_path,media_type,visibility,status,created_at").eq("user_id",currentUser.id).eq("status","published").order("created_at",{ascending:false});
+   if(error){$("myPosts").innerHTML=`<div class="empty">${escapeHtml(error.message)}</div>`;return}
+   await renderPostsInto($("myPosts"),data||[]);
+  }else if(tab==="about"){
+   panel.innerHTML=`<div class="profile-section-title"><h3>About ${escapeHtml(displayName(p))}</h3></div>
+    <article class="post" style="padding:22px"><div style="font-weight:800;margin-bottom:8px">Introduction</div><p class="muted">${escapeHtml(p.bio||"No biography has been added yet.")}</p>
+    <div style="height:1px;background:#edf1f5;margin:18px 0"></div><div style="font-weight:800;margin-bottom:8px">Community identity</div><p class="muted">@${escapeHtml(p.username||"member")}</p>
+    <div style="height:1px;background:#edf1f5;margin:18px 0"></div><div style="font-weight:800;margin-bottom:8px">Website</div><p class="muted">${p.website?`<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener">${escapeHtml(p.website)}</a>`:"No website added."}</p></article>`;
+  }else if(tab==="media"){
+   panel.innerHTML='<div class="profile-section-title"><h3>Your media</h3></div><div class="profile-empty"><div class="symbol">▣</div><strong>Your photos and videos will appear here</strong>Media gallery view will populate as your published media posts become available.</div>';
+  }else{
+   panel.innerHTML='<div class="profile-section-title"><h3>Saved posts</h3></div><div class="profile-empty"><div class="symbol">▧</div><strong>Your saved collection</strong>Open Saved posts from the main navigation to view and manage your saved content.</div>';
+  }
+ }
+  document.querySelectorAll("[data-profile-tab]").forEach(b=>b.onclick=()=>showProfileTab(b.dataset.profileTab));
+ await showProfileTab("posts");
+}
+async function renderPostsInto(target,posts){if(!posts.length){target.innerHTML='<div class="empty">No published posts yet.</div>';return}const ids=[...new Set(posts.map(p=>p.user_id))];const {data:profiles}=await db.from("community_profiles").select("user_id,display_name,username,avatar_url").in("user_id",ids);const map=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p]));target.innerHTML="";for(const p of posts){const media=await getMediaUrl(p.media_path);let m=media?(p.media_type==="image"?`<img class="post-media" src="${escapeHtml(media)}">`:p.media_type==="video"?`<video class="post-media" controls src="${escapeHtml(media)}"></video>`:`<audio class="post-audio" controls src="${escapeHtml(media)}"></audio>`):"";target.insertAdjacentHTML("beforeend",`<article class="post">${avatarHtml(map[p.user_id])}<div class="post-author">${escapeHtml(displayName(map[p.user_id]))}</div><div class="post-text">${escapeHtml(p.body||"")}</div>${m}</article>`) }}
+function openProfileEditor(){const p=currentProfile||{};$("editName").value=p.display_name||"";$("editUsername").value=p.username||"";$("editBio").value=p.bio||"";$("editWebsite").value=p.website||"";notice("profileNotice","");showModal("profileModal")}
+$("profileTop").onclick=()=>setView("profile");$("saveProfile").onclick=async()=>{const username=$("editUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,24}$/.test(username))return notice("profileNotice","Username must be 3–24 characters using letters, numbers or underscores.",true);const values={user_id:currentUser.id,display_name:$("editName").value.trim(),username,bio:$("editBio").value.trim(),website:$("editWebsite").value.trim()||null};const {error}=await db.from("community_profiles").upsert(values,{onConflict:"user_id"});if(error)return notice("profileNotice",error.message,true);await loadProfile();updateAuthUI();hideModal("profileModal");await showMyProfile()};
+$("guidelinesBtn").onclick=()=>showModal("guidelinesModal");
+$("searchInput").addEventListener("keydown",async e=>{if(e.key!=="Enter")return;const term=e.target.value.trim();if(!term)return;const {data,error}=await db.from("community_posts").select("id,user_id,body,media_path,media_type,visibility,status,created_at").eq("status","published").eq("visibility","public").ilike("body",`%${term.replace(/[%_]/g,"\\$&")}%`).order("created_at",{ascending:false}).limit(30);if(error){$("feed").innerHTML=`<div class="empty">${escapeHtml(error.message)}</div>`;return}await renderPosts(data||[])});
+init();
+</script>
+</body>
+</html>
