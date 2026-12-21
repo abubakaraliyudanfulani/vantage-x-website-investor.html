@@ -380,7 +380,38 @@ async function resetPassword(e){e.preventDefault();if(!db){toast("Connect Supaba
 async function logout(){if(db)await db.auth.signOut();currentUser=null;currentProfile=null;demoData={projects:[],invoices:[],documents:[],messages:[],tickets:[]};showLogin();toast("You have signed out.")}
 async function sendMessage(e){e.preventDefault();if(!db){toast("Messaging will work after Supabase is configured.",true);return}const row={client_id:currentUser.id,subject:document.getElementById("messageSubject").value.trim(),category:document.getElementById("messageCategory").value,body:document.getElementById("messageBody").value.trim(),status:"Unread"};const {error}=await db.from("messages").insert(row);if(error){toast(error.message,true);return}e.target.reset();toast("Your message has been sent.");await loadClientData()}
 async function submitTicket(e){e.preventDefault();if(!db){toast("Support ticket submission requires Supabase configuration.",true);return}const row={client_id:currentUser.id,category:document.getElementById("ticketType").value,priority:document.getElementById("ticketPriority").value,subject:document.getElementById("ticketSubject").value.trim(),description:document.getElementById("ticketDescription").value.trim(),status:"Submitted"};const {error}=await db.from("support_tickets").insert(row);if(error){toast(error.message,true);return}e.target.reset();toast("Your support request has been submitted.");await loadClientData()}
-async function saveProfile(e){e.preventDefault();if(!db){toast("Profile saving requires Supabase configuration.",true);return}const update={id:currentUser.id,full_name:document.getElementById("profileName").value.trim(),email:currentUser.email,phone:document.getElementById("profilePhone").value.trim(),company:document.getElementById("profileCompany").value.trim(),address:document.getElementById("profileAddress").value.trim(),updated_at:new Date().toISOString()};const {error}=await db.from("profiles").upsert(update,{onConflict:"id"});if(error){toast(error.message,true);return}currentProfile={...currentProfile,...update};setIdentity(currentProfile);toast("Your profile has been updated.");renderPage()}
+
+async function saveProfile(e) {
+  e.preventDefault();
+
+  if (!db || !currentUser) {
+    toast("Please sign in first.", true);
+    return;
+  }
+
+  const update = {
+    full_name: document.getElementById("profileName").value.trim(),
+    phone: document.getElementById("profilePhone").value.trim()
+  };
+
+  const { data, error } = await db
+    .from("client_profiles")
+    .update(update)
+    .eq("id", currentUser.id)
+    .select()
+    .single();
+
+  if (error) {
+    toast(error.message, true);
+    return;
+  }
+
+  currentProfile = data;
+  setIdentity(currentProfile);
+  toast("Your profile has been updated.");
+  renderPage();
+}
+  
 async function changePassword(){if(!db){toast("Connect Supabase first to manage your password.",true);return}const password=prompt("Enter a new password (at least 8 characters):");if(!password)return;if(password.length<8){toast("Password must contain at least 8 characters.",true);return}const {error}=await db.auth.updateUser({password});toast(error?error.message:"Password updated successfully.",!!error)}
 
 async function initialize() {
