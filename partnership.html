@@ -266,7 +266,24 @@ $("registerForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)
 $("resetForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available.");const {error}=await db.auth.resetPasswordForEmail($("resetEmail").value.trim(),{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")});
 async function sendPasswordReset(){if(!currentUser?.email)return toast("Sign in first.");const {error}=await db.auth.resetPasswordForEmail(currentUser.email,{redirectTo:location.href});toast(error?error.message:"Password reset email requested.")}
 async function logout(){if(db)await db.auth.signOut();currentUser=null;partnerProfile={};showLogin();toast("You have signed out.")}
-async function fetchProfile(){if(!db||!currentUser)return;const {data,error}=await db.from("partner_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error)console.warn("Profile retrieval:",error.message);partnerProfile=data||{full_name:currentUser.user_metadata?.full_name||"",organisation_name:currentUser.user_metadata?.organisation_name||"",email:currentUser.email};fillProfile()}
+async function fetchProfile() {
+  if (!db || !currentUser) return;
+
+  const metadata = currentUser.user_metadata || {};
+
+  partnerProfile = {
+    full_name: metadata.full_name || metadata.name || "",
+    organisation_name: metadata.organisation_name || "",
+    email: currentUser.email || "",
+    phone: metadata.phone || "",
+    website: metadata.website || "",
+    partnership_interest: metadata.partnership_interest || "",
+    address: metadata.address || "",
+    overview: metadata.overview || ""
+  };
+
+  fillProfile();
+}
 async function upsertProfile(){if(!db||!currentUser)return;const payload={user_id:currentUser.id,full_name:partnerProfile.full_name||"",organisation_name:partnerProfile.organisation_name||"",email:currentUser.email};const {error}=await db.from("partner_profiles").upsert(payload,{onConflict:"user_id"});if(error)console.warn("Profile save:",error.message)}
 function fillProfile(){const p=partnerProfile;$("profileName").value=p.full_name||"";$("profileOrg").value=p.organisation_name||"";$("profileEmail").value=currentUser?.email||p.email||"";$("profilePhone").value=p.phone||"";$("profileWebsite").value=p.website||"";$("profileInterest").value=p.partnership_interest||"";$("profileAddress").value=p.address||"";$("profileBio").value=p.overview||"";updateIdentity()}
 
