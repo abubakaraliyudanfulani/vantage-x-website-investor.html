@@ -271,7 +271,61 @@ document.getElementById("loginForm").addEventListener("submit", async e => {
   showPortal();
   await loadClientData();
 });
-  
+ 
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!db) {
+    toast("Connect Supabase first.", true);
+    return;
+  }
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    toast(error.message, true);
+    return;
+  }
+
+  currentUser = data.user;
+
+  const { data: profile, error: profileError } = await db
+    .from("client_profiles")
+    .select("*")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (profileError || !profile) {
+    await db.auth.signOut();
+    currentUser = null;
+    toast("No Client Portal account was found.", true);
+    return;
+  }
+
+  if (profile.account_status !== "active") {
+    await db.auth.signOut();
+    currentUser = null;
+
+    toast(
+      profile.account_status === "pending"
+        ? "Your account is awaiting approval."
+        : "Your account is not active.",
+      true
+    );
+    return;
+  }
+
+  currentProfile = profile;
+  setIdentity(currentProfile);
+  showPortal();
+  await loadClientData();
+});
 
 document.getElementById("registerForm").addEventListener("submit", async e => {
   e.preventDefault();
