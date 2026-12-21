@@ -325,35 +325,30 @@ $("profileForm").addEventListener("submit", async e => {
   }
 
   const payload = {
+    user_id: currentUser.id,
     full_name: $("profileName").value.trim(),
     organisation_name: $("profileOrg").value.trim(),
+    email: currentUser.email,
     phone: $("profilePhone").value.trim(),
     website: $("profileWebsite").value.trim(),
     partnership_interest: $("profileInterest").value,
     address: $("profileAddress").value.trim(),
-    overview: $("profileBio").value.trim()
+    overview: $("profileBio").value.trim(),
+    updated_at: new Date().toISOString()
   };
 
-  const { data, error } = await db.auth.updateUser({
-    data: payload
-  });
+  const { error } = await db
+    .from("partner_profiles")
+    .upsert(payload, { onConflict: "user_id" });
 
   if (error) {
     return toast("Could not save profile: " + error.message);
   }
 
-  currentUser = data.user;
-
-  partnerProfile = {
-    ...partnerProfile,
-    ...payload,
-    email: currentUser.email
-  };
-
+  partnerProfile = payload;
   fillProfile();
   toast("Profile saved successfully.");
 });
-$("supportForm").addEventListener("submit",async e=>{e.preventDefault();const payload={partner_user_id:currentUser.id,subject:$("supportSubject").value.trim(),category:$("supportCategory").value,message:$("supportMessage").value.trim(),status:"Open"};const {error}=await db.from("partner_support_requests").insert(payload);if(error)return toast("Request could not be submitted: "+error.message);$("supportForm").reset();supportRequests=await loadTable("partner_support_requests");renderSupport();toast("Support request submitted.")});
 
 // INITIALIZE
 async function initialize(){ $("year").textContent=new Date().getFullYear();$("authYear").textContent=new Date().getFullYear();if(!window.supabase){toast("Supabase library failed to load.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session){currentUser=session.user;await fetchProfile();showApp()}db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;showLogin()}else if(event==="SIGNED_IN"&&session){currentUser=session.user;await fetchProfile();showApp()}})}
