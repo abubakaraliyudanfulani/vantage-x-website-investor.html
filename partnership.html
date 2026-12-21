@@ -284,8 +284,25 @@ async function fetchProfile() {
 
   fillProfile();
 }
-async function upsertProfile(){if(!db||!currentUser)return;const payload={user_id:currentUser.id,full_name:partnerProfile.full_name||"",organisation_name:partnerProfile.organisation_name||"",email:currentUser.email};const {error}=await db.from("partner_profiles").upsert(payload,{onConflict:"user_id"});if(error)console.warn("Profile save:",error.message)}
-function fillProfile(){const p=partnerProfile;$("profileName").value=p.full_name||"";$("profileOrg").value=p.organisation_name||"";$("profileEmail").value=currentUser?.email||p.email||"";$("profilePhone").value=p.phone||"";$("profileWebsite").value=p.website||"";$("profileInterest").value=p.partnership_interest||"";$("profileAddress").value=p.address||"";$("profileBio").value=p.overview||"";updateIdentity()}
+async function upsertProfile() {
+  if (!db || !currentUser) return;
+
+  const { error } = await db.auth.updateUser({
+    data: {
+      full_name: partnerProfile.full_name || "",
+      organisation_name: partnerProfile.organisation_name || ""
+    }
+  });
+
+  if (error) {
+    toast("Profile update failed: " + error.message);
+    return;
+  }
+
+  currentUser = (await db.auth.getUser()).data.user;
+  toast("Profile information updated successfully.");
+}
+  function fillProfile(){const p=partnerProfile;$("profileName").value=p.full_name||"";$("profileOrg").value=p.organisation_name||"";$("profileEmail").value=currentUser?.email||p.email||"";$("profilePhone").value=p.phone||"";$("profileWebsite").value=p.website||"";$("profileInterest").value=p.partnership_interest||"";$("profileAddress").value=p.address||"";$("profileBio").value=p.overview||"";updateIdentity()}
 
   // DATA LOADING — all records are filtered by authenticated user.
 async function loadTable(table,order="created_at"){if(!db||!currentUser)return[];const {data,error}=await db.from(table).select("*").order(order,{ascending:false});if(error){console.warn(table,error.message);return[]}return data||[]}
