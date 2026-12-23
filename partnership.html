@@ -337,8 +337,29 @@ function renderAgreements(){$("agreementRows").innerHTML=agreements.map(a=>`<tr>
 function renderFinance(){$("financeRecords").textContent=financialRecords.length;const total=financialRecords.reduce((s,r)=>s+(Number(r.amount)||0),0);$("financeTotal").textContent=new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(total);$("financeRows").innerHTML=financialRecords.map(r=>`<tr><td>${escapeHTML(r.reference||"—")}</td><td>${escapeHTML(r.description||"—")}</td><td>${new Intl.NumberFormat("en-NG",{style:"currency",currency:r.currency||"NGN"}).format(Number(r.amount)||0)}</td><td>${dateText(r.created_at)}</td><td>${statusPill(r.status)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No financial records available.</td></tr>'}
 function renderNotifications(){$("notificationList").innerHTML=notifications.map(n=>`<div class="list-row"><div class="list-icon"><i class="fa-regular fa-bell"></i></div><div style="flex:1"><strong>${escapeHTML(n.title||"Notification")}</strong><small>${escapeHTML(n.message||"")} · ${dateText(n.created_at)}</small></div>${n.is_read?'<span class="pill gray">Read</span>':'<span class="pill amber">New</span>'}</div>`).join("")||'<div class="empty">You have no notifications.</div>'}
 async function markNotificationsRead(){const {error}=await db.from("partner_notifications").update({is_read:true}).eq("partner_user_id",currentUser.id);if(error)return toast(error.message);notifications=await loadTable("partner_notifications");renderNotifications();renderDashboard();toast("Notifications marked as read.")}
-function renderSupport(){$("supportRows").innerHTML=supportRequests.map(s=>`<tr><td>${escapeHTML(s.id||"—").slice(0,8)}</td><td><strong>${escapeHTML(s.subject||"Support request")}</strong></td><td>${dateText(s.created_at)}</td><td>${statusPill(s.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No support requests yet.</td></tr>'}
-function renderMessages(){$("messageList").innerHTML='<div class="empty">Messages will appear here when the messaging module is enabled by the VANTAGE X team. For now, submit a request through Support Centre.</div>'}
+function renderSupport() {
+  $("supportRows").innerHTML = supportRequests.map(s => `
+    <tr>
+      <td>${escapeHTML(s.id || "—").slice(0, 8)}</td>
+      <td>
+        <strong>${escapeHTML(s.subject || "Support request")}</strong>
+        <div class="small muted">${escapeHTML(s.message || "")}</div>
+      </td>
+      <td>${dateText(s.created_at)}</td>
+      <td>${statusPill(s.status)}</td>
+      <td>
+        ${s.response
+          ? escapeHTML(s.response)
+          : '<span class="muted small">Awaiting response</span>'}
+      </td>
+    </tr>
+  `).join("") || `
+    <tr>
+      <td colspan="5" class="empty">No support requests yet.</td>
+    </tr>
+  `;
+}
+  function renderMessages(){$("messageList").innerHTML='<div class="empty">Messages will appear here when the messaging module is enabled by the VANTAGE X team. For now, submit a request through Support Centre.</div>'}
 
 // PROFILE + SUPPORT FORMS
 $("profileForm").addEventListener("submit", async e => {
