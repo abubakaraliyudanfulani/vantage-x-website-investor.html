@@ -513,7 +513,30 @@ function openApplicationForm(id) {
   navigate("new-application");
 }
 async function applyOpportunity(id){const op=opportunities.find(x=>String(x.id)===String(id));if(!op)return;const note=prompt("Briefly introduce your organisation and explain your interest:");if(note===null)return;if(!note.trim())return toast("Please enter a short introduction.");const {error}=await db.from("partner_applications").insert({opportunity_id:id,partner_user_id:currentUser.id,organisation_name:partnerProfile.organisation_name||"",proposal:note.trim(),status:"Pending"});if(error)return toast("Application could not be submitted: "+error.message);toast("Application submitted successfully.");applications=await loadTable("partner_applications");renderApplications();renderDashboard()}
-function renderApplications(){$("applicationRows").innerHTML=applications.map(a=>`<tr><td><strong>${escapeHTML(a.opportunity_title||a.title||"Partnership application")}</strong></td><td>${dateText(a.created_at)}</td><td>${escapeHTML(a.application_type||"General")}</td><td>${statusPill(a.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No applications submitted yet.</td></tr>'}
+function renderApplications() {
+  $("applicationRows").innerHTML = applications.map(a => {
+    const opportunity = opportunities.find(
+      o => String(o.id) === String(a.opportunity_id)
+    );
+
+    const title = opportunity?.title || "Partnership application";
+
+    return `
+      <tr>
+        <td><strong>${escapeHTML(title)}</strong></td>
+        <td>${dateText(a.created_at)}</td>
+        <td>${escapeHTML(a.application_type || "General")}</td>
+        <td>${statusPill(a.status)}</td>
+      </tr>
+    `;
+  }).join("") || `
+    <tr>
+      <td colspan="4" class="empty">
+        No applications submitted yet.
+      </td>
+    </tr>
+  `;
+}
 function renderPartnerships(){$("partnershipRows").innerHTML=partnerships.map(p=>`<tr><td><strong>${escapeHTML(p.title||p.partnership_name||"Partnership")}</strong></td><td>${escapeHTML(p.partner_type||"Strategic")}</td><td>${dateText(p.start_date)}</td><td>${statusPill(p.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No active partnerships yet.</td></tr>'}
 function renderProjects(){$("projectList").innerHTML=projects.map(p=>`<div class="card"><span class="pill">${escapeHTML(p.status||"In progress")}</span><h3 style="margin:12px 0 5px">${escapeHTML(p.title||"Collaborative project")}</h3><p class="muted small">${escapeHTML(p.description||"Project details will be provided by the project team.")}</p><div class="progress"><span style="width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%"></span></div><div class="small muted">${Math.max(0,Math.min(100,Number(p.progress)||0))}% complete</div></div>`).join("")||'<div class="card empty">Your collaborative projects will appear here.</div>'}
 function renderAgreements(){$("agreementRows").innerHTML=agreements.map(a=>`<tr><td><strong>${escapeHTML(a.file_name||a.title||"Shared document")}</strong></td><td>${escapeHTML(a.category||"Agreement")}</td><td>${dateText(a.created_at)}</td><td>${a.file_url?`<a class="link" href="${escapeHTML(a.file_url)}" target="_blank" rel="noopener">Open document</a>`:"Contact administrator"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No documents have been shared yet.</td></tr>'}
