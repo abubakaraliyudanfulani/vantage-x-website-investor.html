@@ -632,6 +632,52 @@ $("profileForm").addEventListener("submit", async e => {
   fillProfile();
   toast("Profile saved successfully.");
 });
+  $("applicationForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!db || !currentUser) {
+    return toast("Please sign in again.");
+  }
+
+  if (!selectedOpportunityId) {
+    return toast("Please select a published opportunity first.");
+  }
+
+  const organisation =
+    $("applicationOrganisation").value.trim();
+
+  const proposal =
+    $("applicationProposal").value.trim();
+
+  if (!organisation || !proposal) {
+    return toast("Please complete all required fields.");
+  }
+
+  const { error } = await db
+    .from("partner_applications")
+    .insert({
+      opportunity_id: selectedOpportunityId,
+      partner_user_id: currentUser.id,
+      organisation_name: organisation,
+      proposal: proposal,
+      status: "Pending"
+    });
+
+  if (error) {
+    return toast("Application could not be submitted: " + error.message);
+  }
+
+  toast("Application submitted successfully.");
+
+  $("applicationForm").reset();
+  selectedOpportunityId = null;
+
+  applications = await loadTable("partner_applications");
+
+  renderApplications();
+  renderDashboard();
+  navigate("applications");
+});
 
 // INITIALIZE
 async function initialize() {
