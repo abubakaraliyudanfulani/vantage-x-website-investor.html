@@ -260,21 +260,34 @@ function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classLis
 function toggleSidebar(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show")}
 
 // AUTHENTICATION
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return toast("Supabase is not available. Check configuration.");const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)return toast(error.message);currentUser=data.user;
-await checkSupportPermission();
-                                                   
-const { error: accessError } = await db.rpc(
-  "vx_request_partnership_access"
-);
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
 
-if(accessError) {
-  toast(accessError.message);
-  return;
-}
+  if (!db) {
+    return toast("Supabase is not available. Check configuration.");
+  }
 
-await fetchProfile();
-showApp();});
-  
+  const { data, error } = await db.auth.signInWithPassword({
+    email: $("loginEmail").value.trim(),
+    password: $("loginPassword").value
+  });
+
+  if (error) return toast(error.message);
+
+  currentUser = data.user;
+
+  const { error: accessError } = await db.rpc(
+    "vx_request_partnership_access"
+  );
+
+  if (accessError) {
+    return toast(accessError.message);
+  }
+
+  await checkSupportPermission();
+  await fetchProfile();
+  showApp();
+});
 $("registerForm").addEventListener("submit", async e => {
   e.preventDefault();
 
