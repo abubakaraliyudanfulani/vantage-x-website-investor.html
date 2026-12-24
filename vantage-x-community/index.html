@@ -117,7 +117,7 @@
  <!-- Reuses the existing website-level Supabase configuration. Do not put secret/service-role keys in this page. -->
 <script src="../supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+<script src="./assets/js/community.js"></script>
 (()=>{"use strict";
 const gate=document.getElementById("authGate"),message=document.getElementById("gateMessage");
 function showGate(text){message.textContent=text||"Create an account or sign in to participate in VANTAGE X Community.";gate.classList.add("open");}
