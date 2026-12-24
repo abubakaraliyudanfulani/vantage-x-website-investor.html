@@ -284,6 +284,15 @@ $("registerForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)
     return toast(accessError.message);
   }
 
+    if (accessError) {
+  return toast(accessError.message);
+}
+
+await checkSupportPermission();
+
+await fetchProfile();
+showApp();  
+                                                                                                                                                                                                                                                                                                                                                                                                                                   
   await fetchProfile();
   showApp();
 } else {
