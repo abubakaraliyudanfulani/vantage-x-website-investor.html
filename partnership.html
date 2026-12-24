@@ -390,6 +390,35 @@ function renderSupport() {
         ${s.response
           ? escapeHTML(s.response)
           : '<span class="muted small">Awaiting response</span>'}
+
+        ${canManageSupport ? `
+          <div style="margin-top:10px;min-width:180px">
+            <textarea
+              class="control"
+              id="supportReply_${s.id}"
+              placeholder="Write a response..."
+            >${escapeHTML(s.response || "")}</textarea>
+
+            <select
+              class="control"
+              id="supportStatus_${s.id}"
+              style="margin-top:6px"
+            >
+              ${["Open","In Progress","Resolved","Closed"].map(status => `
+                <option value="${status}"
+                  ${s.status === status ? "selected" : ""}>
+                  ${status}
+                </option>
+              `).join("")}
+            </select>
+
+            <button
+              class="btn primary"
+              style="margin-top:8px"
+              onclick="saveSupportReply('${s.id}')"
+            >Save response</button>
+          </div>
+        ` : ""}
       </td>
     </tr>
   `).join("") || `
