@@ -252,7 +252,35 @@ const initials = value => String(value || "VX").trim().split(/\s+/).slice(0,2).m
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function dateText(value){if(!value)return "—";const d=new Date(value);return isNaN(d)?"—":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
 function statusPill(status){const s=String(status||"Pending").toLowerCase();let c="gray";if(["approved","active","completed","paid","resolved"].includes(s))c="green";else if(["pending","under review","in progress","open"].includes(s))c="amber";else if(["rejected","declined","cancelled","overdue"].includes(s))c="red";return `<span class="pill ${c}">${escapeHTML(status||"Pending")}</span>`}
-function showAuth(mode){$("loginForm").classList.toggle("hidden",mode!=="login");$("registerForm").classList.toggle("hidden",mode!=="register");$("resetForm").classList.toggle("hidden",mode!=="reset");$("authTitle").textContent=mode==="register"?"Create your partner account":mode==="reset"?"Reset your password":"Welcome back";$("authSubtitle").textContent=mode==="register"?"Register your organisation to request partnership access.":mode==="reset"?"We will email you a secure password reset link.":"Sign in to access your partnership workspace.";$("authSwitch").innerHTML=mode==="login"?'<span>New to VANTAGE X?</span><button class="link" type="button" onclick="showAuth(\\'register\\')">Create an account</button>':'<span>Already registered?</span><button class="link" type="button" onclick="showAuth(\\'login\\')">Sign in</button>';$("forgotLink").classList.toggle("hidden",mode!=="login")}
+function showAuth(mode) {
+  $("loginForm").classList.toggle("hidden", mode !== "login");
+  $("registerForm").classList.toggle("hidden", mode !== "register");
+  $("resetForm").classList.toggle("hidden", mode !== "reset");
+
+  $("authTitle").textContent =
+    mode === "register"
+      ? "Create your partner account"
+      : mode === "reset"
+      ? "Reset your password"
+      : "Welcome back";
+
+  $("authSubtitle").textContent =
+    mode === "register"
+      ? "Register your organisation to request partnership access."
+      : mode === "reset"
+      ? "We will email you a secure password reset link."
+      : "Sign in to access your partnership workspace.";
+
+  if (mode === "login") {
+    $("authSwitch").innerHTML =
+      '<span>New to VANTAGE X?</span><button class="link" type="button" onclick="showAuth(\'register\')">Create an account</button>';
+  } else {
+    $("authSwitch").innerHTML =
+      '<span>Already registered?</span><button class="link" type="button" onclick="showAuth(\'login\')">Sign in</button>';
+  }
+
+  $("forgotLink").classList.toggle("hidden", mode !== "login");
+}
 function showApp(){ $("authView").classList.add("hidden");$("app").classList.remove("hidden"); updateIdentity(); loadAllData() }
 function showLogin(){ $("app").classList.add("hidden");$("authView").classList.remove("hidden");showAuth("login") }
 function updateIdentity(){const name=partnerProfile.full_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Partner";const org=partnerProfile.organisation_name||currentUser?.user_metadata?.organisation_name||"Partner account";$("welcomeName").textContent=name.split(" ")[0];$("sideName").textContent=name;$("sideOrg").textContent=org;$("topName").textContent=name;$("sideAvatar").textContent=initials(name);$("topAvatar").textContent=initials(name);$("profileAvatar").textContent=initials(name);$("profileDisplayName").textContent=name;$("profileDisplayOrg").textContent=org}
