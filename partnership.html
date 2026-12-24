@@ -487,6 +487,27 @@ function renderDashboard(){$("statPartnerships").textContent=partnerships.filter
 function opportunityCard(o){return `<article class="card opp-card" data-search="${escapeHTML((o.title||"")+" "+(o.category||"")+" "+(o.description||""))}"><span class="pill">${escapeHTML(o.category||"Opportunity")}</span><h3>${escapeHTML(o.title||"Partnership opportunity")}</h3><p>${escapeHTML(o.description||"Contact the partnership team for further details.")}</p><div class="opp-meta"><span><i class="fa-regular fa-calendar"></i>${dateText(o.closing_date)||"Open"}</span><span><i class="fa-solid fa-location-dot"></i>${escapeHTML(o.location||"Flexible")}</span></div><button class="btn primary" onclick="applyOpportunity('${escapeHTML(o.id)}')">Express interest <i class="fa-solid fa-arrow-right"></i></button></article>`}
 function renderOpportunities(){$("opportunityList").innerHTML=opportunities.map(opportunityCard).join()||'<div class="card empty">There are no published opportunities at the moment.</div>'}
 function filterCards(){const q=$("oppSearch").value.toLowerCase();document.querySelectorAll("#opportunityList .opp-card").forEach(c=>c.classList.toggle("hidden",!c.dataset.search.toLowerCase().includes(q)))}
+function openApplicationForm(id) {
+  const op = opportunities.find(
+    x => String(x.id) === String(id)
+  );
+
+  if (!op) {
+    return toast("This opportunity is no longer available.");
+  }
+
+  selectedOpportunityId = op.id;
+
+  $("applicationOpportunity").value =
+    op.title || "Partnership opportunity";
+
+  $("applicationOrganisation").value =
+    partnerProfile.organisation_name || "";
+
+  $("applicationProposal").value = "";
+
+  navigate("new-application");
+}
 async function applyOpportunity(id){const op=opportunities.find(x=>String(x.id)===String(id));if(!op)return;const note=prompt("Briefly introduce your organisation and explain your interest:");if(note===null)return;if(!note.trim())return toast("Please enter a short introduction.");const {error}=await db.from("partner_applications").insert({opportunity_id:id,partner_user_id:currentUser.id,organisation_name:partnerProfile.organisation_name||"",proposal:note.trim(),status:"Pending"});if(error)return toast("Application could not be submitted: "+error.message);toast("Application submitted successfully.");applications=await loadTable("partner_applications");renderApplications();renderDashboard()}
 function renderApplications(){$("applicationRows").innerHTML=applications.map(a=>`<tr><td><strong>${escapeHTML(a.opportunity_title||a.title||"Partnership application")}</strong></td><td>${dateText(a.created_at)}</td><td>${escapeHTML(a.application_type||"General")}</td><td>${statusPill(a.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No applications submitted yet.</td></tr>'}
 function renderPartnerships(){$("partnershipRows").innerHTML=partnerships.map(p=>`<tr><td><strong>${escapeHTML(p.title||p.partnership_name||"Partnership")}</strong></td><td>${escapeHTML(p.partner_type||"Strategic")}</td><td>${dateText(p.start_date)}</td><td>${statusPill(p.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No active partnerships yet.</td></tr>'}
