@@ -534,8 +534,49 @@ $("profileForm").addEventListener("submit", async e => {
 });
 
 // INITIALIZE
-async function initialize(){ $("year").textContent=new Date().getFullYear();$("authYear").textContent=new Date().getFullYear();if(!window.supabase){toast("Supabase library failed to load.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session){currentUser=session.user;await fetchProfile();showApp()}db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;showLogin()}else if(event==="SIGNED_IN"&&session){currentUser=session.user;await fetchProfile();showApp()}})}
-document.addEventListener("DOMContentLoaded",initialize);
+async function initialize() {
+  $("year").textContent = new Date().getFullYear();
+  $("authYear").textContent = new Date().getFullYear();
+
+  if (!window.supabase) {
+    toast("Supabase library failed to load.");
+    return;
+  }
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    currentUser = session.user;
+
+    const { error } = await db.rpc(
+      "vx_request_partnership_access"
+    );
+
+    if (error) {
+      toast(error.message);
+      return;
+    }
+
+    await checkSupportPermission();
+    await fetchProfile();
+    showApp();
+  }
+
+  db.auth.onAuthStateChange(async (event, session) => {
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+      canManageSupport = false;
+      showLogin();
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initialize);
 </script>
 </body>
 </html>
