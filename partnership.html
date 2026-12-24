@@ -335,7 +335,11 @@ function showAuth(mode) {
 function showApp(){ $("authView").classList.add("hidden");$("app").classList.remove("hidden"); updateIdentity(); loadAllData() }
 function showLogin(){ $("app").classList.add("hidden");$("authView").classList.remove("hidden");showAuth("login") }
 function updateIdentity(){const name=partnerProfile.full_name||currentUser?.user_metadata?.full_name||currentUser?.email?.split("@")[0]||"Partner";const org=partnerProfile.organisation_name||currentUser?.user_metadata?.organisation_name||"Partner account";$("welcomeName").textContent=name.split(" ")[0];$("sideName").textContent=name;$("sideOrg").textContent=org;$("topName").textContent=name;$("sideAvatar").textContent=initials(name);$("topAvatar").textContent=initials(name);$("profileAvatar").textContent=initials(name);$("profileDisplayName").textContent=name;$("profileDisplayOrg").textContent=org}
-function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page)?.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const active=document.querySelector(`.nav button[data-page="${page}"]`);$("pageTitle").textContent=active?active.textContent.trim():"Partner workspace";$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
+function navigate(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+page)?.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const active=document.querySelector(`.nav button[data-page="${page}"]`);$("pageTitle").textContent = active
+  ? active.textContent.trim()
+  : page === "new-application"
+    ? "New Partnership Application"
+    : "Partner workspace";;$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
 function toggleSidebar(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show")}
 
 // AUTHENTICATION
