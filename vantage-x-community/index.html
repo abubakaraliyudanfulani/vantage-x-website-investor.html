@@ -98,26 +98,7 @@
 <script src="../supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./assets/js/community.js"></script>
-(()=>{"use strict";
-const gate=document.getElementById("authGate"),message=document.getElementById("gateMessage");
-function showGate(text){message.textContent=text||"Create an account or sign in to participate in VANTAGE X Community.";gate.classList.add("open");}
-function closeGate(){gate.classList.remove("open");}
-document.querySelectorAll("[data-gate]").forEach(el=>el.addEventListener("click",()=>showGate(el.getAttribute("data-gate"))));
-document.getElementById("closeGate").addEventListener("click",closeGate);
-gate.addEventListener("click",e=>{if(e.target===gate)closeGate()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGate()});
-// These controls intentionally remain gated until real account routes are wired and tested.
-document.getElementById("registerAction").addEventListener("click",()=>showGate("Registration is not connected yet. The next integration step will connect this button to the verified VANTAGE X sign-up flow."));
-document.getElementById("loginAction").addEventListener("click",()=>showGate("Sign-in is not connected yet. The next integration step will connect this button to the verified VANTAGE X authentication flow."));
-const search=document.getElementById("postSearch"),posts=[...document.querySelectorAll(".post")],empty=document.getElementById("emptySearch");
-search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;posts.forEach(post=>{const match=(post.innerText+" "+post.dataset.search).toLowerCase().includes(q);post.style.display=match?"":"none";if(match)visible++});empty.style.display=visible?"none":"block"});
-document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.remove("active"));document.querySelectorAll('[data-tab="'+btn.dataset.tab+'"]').forEach(x=>x.classList.add("active"));if(btn.dataset.tab==="Following")showGate("Sign in or create an account to see posts from members you follow.");else if(btn.dataset.tab==="Discover")showGate("Member discovery and profile browsing will be connected in the next page.");}));
-document.querySelector("[data-scroll-top]").addEventListener("click",()=>document.getElementById("feedWrap").scrollTo({top:0,behavior:"smooth"}));
-// Initialise the shared public Supabase client when the existing configuration is present.
-// This homepage still uses clearly labelled sample posts until real public-feed queries are implemented.
-const config=window.VANTAGE_X_CONFIG,sdk=window.supabase;
-if(config&&config.supabase&&config.supabase.url&&config.supabase.publishableKey&&sdk&&typeof sdk.createClient==="function"){try{window.VANTAGE_X_COMMUNITY=window.VANTAGE_X_COMMUNITY||{};window.VANTAGE_X_COMMUNITY.supabase=sdk.createClient(config.supabase.url,config.supabase.publishableKey);window.VANTAGE_X_COMMUNITY.mode="client-initialised";console.info("VANTAGE X Community: shared Supabase client initialised.")}catch(err){console.error("Community Supabase initialisation error",err)}}else{console.warn("Community: shared Supabase configuration or SDK not available.")}
-})();
+
 </script>
 </body>
 </html> 
