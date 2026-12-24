@@ -427,6 +427,36 @@ function renderSupport() {
     </tr>
   `;
 }
+  async function saveSupportReply(id) {
+  if (!db || !currentUser || !canManageSupport) {
+    return toast("You are not authorised to manage support requests.");
+  }
+
+  const response = $(`supportReply_${id}`).value.trim();
+  const status = $(`supportStatus_${id}`).value;
+
+  if (!response) {
+    return toast("Please enter a response.");
+  }
+
+  const { error } = await db
+    .from("partner_support_requests")
+    .update({
+      response,
+      status,
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", id);
+
+  if (error) {
+    return toast("Could not save response: " + error.message);
+  }
+
+  supportRequests = await loadTable("partner_support_requests");
+  renderSupport();
+
+  toast("Support response saved successfully.");
+  }
   function renderMessages(){$("messageList").innerHTML='<div class="empty">Messages will appear here when the messaging module is enabled by the VANTAGE X team. For now, submit a request through Support Centre.</div>'}
 
 // PROFILE + SUPPORT FORMS
