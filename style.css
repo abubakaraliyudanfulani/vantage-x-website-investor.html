@@ -865,3 +865,6 @@ img {
     padding: 8px;
   }
 }
+body {
+  background: red !important;
+}
