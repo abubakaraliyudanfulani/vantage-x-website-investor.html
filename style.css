@@ -922,12 +922,14 @@ img {
 }
 
 .vx-hero {
-  background: #07090D !important;
-  background-image: none !important;
-  color: #FFFFFF !important;
-}
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 11, 0.35),
+      rgba(5, 7, 11, 0.20)
+    ),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
+    center/cover no-repeat !important;
 
-.vx-hero::before,
-.vx-hero::after {
-  background: none !important;
+  color: #FFFFFF;
 }
