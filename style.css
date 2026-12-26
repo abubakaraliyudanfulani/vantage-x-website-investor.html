@@ -933,3 +933,9 @@ img {
 
   color: #FFFFFF;
 }
+
+@media (max-width: 680px) {
+  .vx-platform-card::before {
+    height: 165px !important;
+  }
+}
