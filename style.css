@@ -148,16 +148,13 @@ img {
   overflow: hidden;
 
   background:
-    linear-gradient(
-      90deg,
-      rgba(5, 7, 11, .97),
-      rgba(5, 7, 11, .76)
-    ),
-    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
-    center/cover no-repeat;
-
-  color: #FFFFFF;
-}
+  linear-gradient(
+    90deg,
+    rgba(5, 7, 11, .25),
+    rgba(5, 7, 11, .10)
+  ),
+  url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
+  center/cover no-repeat;
 
 .vx-hero-content {
   width: min(760px, 100%);
