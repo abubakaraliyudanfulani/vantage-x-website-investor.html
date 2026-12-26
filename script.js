@@ -286,3 +286,23 @@
   });
 })();
 
+/* VANTAGE X MOBILE NAVIGATION */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const menuButton = document.querySelector(".vx-menu-toggle");
+  const navigation = document.querySelector(".vx-navigation");
+
+  if (!menuButton || !navigation) return;
+
+  menuButton.addEventListener("click", function () {
+
+    navigation.classList.toggle("active");
+
+    const isOpen = navigation.classList.contains("active");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+
+  });
+
+});
