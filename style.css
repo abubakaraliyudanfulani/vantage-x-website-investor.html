@@ -811,3 +811,7 @@ img {
     letter-spacing: .4px;
   }
 }
+
+#contact h2 {
+  color: #C9AA70 !important;
+}
