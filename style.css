@@ -944,3 +944,30 @@ img {
   letter-spacing: 2.5px !important;
   line-height: 1.9 !important;
  }  
+
+   .vx-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.vx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 9, 13, .45),
+      rgba(7, 9, 13, .20)
+    ),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
+    center/cover no-repeat;
+  filter: blur(2px);
+  transform: scale(1.03);
+  z-index: -1;
+}
+
+.vx-hero > * {
+  position: relative;
+  z-index: 1;
+}
