@@ -1,4 +1,501 @@
 /* =========================================
+   VANTAGE X — MAIN WEBSITE DESIGN SYSTEM
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+  --vx-dark: #07090D;
+  --vx-navy: #101D2B;
+  --vx-gold: #C9AA70;
+  --vx-ivory: #F4F3EF;
+  --vx-white: #FFFFFF;
+  --vx-grey: #737B83;
+  --vx-border: #E7E5DF;
+
+  --vx-heading: 'Playfair Display', Georgia, serif;
+  --vx-body: 'DM Sans', Arial, sans-serif;
+}
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--vx-body);
+  background: var(--vx-white);
+  color: var(--vx-navy);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* MAIN CONTAINER */
+
+.vx-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+========================================= */
+
+.vx-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  min-height: 88px;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #07090D;
+  border-bottom: 1px solid rgba(201,170,112,.2);
+}
+
+.vx-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.vx-brand-name {
+  font-family: var(--vx-heading);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.vx-brand-subtitle {
+  color: var(--vx-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.vx-navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.vx-navigation a {
+  color: #E8E8E8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  transition: color .25s ease;
+}
+
+.vx-navigation a:hover {
+  color: var(--vx-gold);
+}
+
+.vx-menu-toggle {
+  display: none;
+  width: 43px;
+  height: 43px;
+  padding: 10px;
+  border: 1px solid rgba(201,170,112,.5);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vx-menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--vx-gold);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.vx-hero {
+  min-height: 650px;
+  padding: 110px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(7,9,13,.97), rgba(7,9,13,.78)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
+    center/cover no-repeat;
+  color: #FFFFFF;
+}
+
+.vx-hero-content {
+  width: min(760px, 100%);
+}
+
+.vx-eyebrow {
+  margin-bottom: 18px;
+  color: var(--vx-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+.vx-hero h1 {
+  margin-bottom: 25px;
+  color: #FFFFFF;
+  font-family: var(--vx-heading);
+  font-size: clamp(43px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.8px;
+}
+
+.vx-hero-description {
+  max-width: 650px;
+  margin-bottom: 35px;
+  color: #D0D3D6;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.vx-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.vx-button {
+  min-height: 54px;
+  padding: 15px 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--vx-gold);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .25s ease;
+}
+
+.vx-button-primary {
+  background: var(--vx-gold);
+  color: #101820;
+}
+
+.vx-button-primary:hover {
+  background: #E0C18A;
+  border-color: #E0C18A;
+}
+
+.vx-button-outline {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.vx-button-outline:hover {
+  background: #FFFFFF;
+  color: var(--vx-navy);
+}
+
+.vx-hero-caption {
+  display: none;
+}
+
+/* =========================================
+   GENERAL CONTENT SECTIONS
+========================================= */
+
+.vx-section {
+  padding: 95px 0;
+  background: #FFFFFF;
+  color: var(--vx-navy);
+}
+
+.vx-section h2 {
+  margin-bottom: 22px;
+  color: var(--vx-navy);
+  font-family: var(--vx-heading);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.vx-section > .vx-container > p:not(.vx-eyebrow) {
+  max-width: 850px;
+  color: var(--vx-grey);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.vx-text-link {
+  display: inline-flex;
+  margin-top: 25px;
+  color: #927747;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--vx-gold);
+  padding-bottom: 5px;
+}
+
+.vx-text-link:hover {
+  color: var(--vx-navy);
+}
+
+/* =========================================
+   DARK SECTIONS
+========================================= */
+
+.vx-section-dark {
+  background: #0B1420;
+  color: #FFFFFF;
+}
+
+.vx-section-dark h2 {
+  color: #FFFFFF;
+}
+
+.vx-section-dark > .vx-container > p:not(.vx-eyebrow) {
+  color: #B9C0C7;
+}
+
+.vx-section-dark a {
+  color: var(--vx-gold);
+}
+
+/* =========================================
+   BUSINESS DIVISIONS
+========================================= */
+
+.vx-division-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.vx-card {
+  min-width: 0;
+  padding: 30px 26px;
+  background: #111F2D;
+  border: 1px solid rgba(201,170,112,.22);
+  border-radius: 7px;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.vx-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vx-gold);
+}
+
+.vx-card h3 {
+  margin-bottom: 12px;
+  color: #FFFFFF;
+  font-family: var(--vx-heading);
+  font-size: 21px;
+}
+
+.vx-card p {
+  color: #B9C0C7;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+#contact {
+  background: #F4F3EF;
+}
+
+#contact a {
+  color: #927747;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#contact a:hover {
+  color: var(--vx-navy);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.vx-footer {
+  padding: 35px 20px;
+  background: #07090D;
+  color: #AEB5BC;
+  text-align: center;
+  border-top: 1px solid rgba(201,170,112,.2);
+}
+
+.vx-footer p {
+  margin: 6px 0;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.vx-footer p:first-child {
+  color: var(--vx-gold);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+  .vx-header {
+    padding: 15px 4%;
+  }
+
+  .vx-navigation {
+    gap: 18px;
+  }
+
+  .vx-division-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vx-hero {
+    min-height: 570px;
+    padding: 90px 6%;
+  }
+}
+
+@media (max-width: 680px) {
+
+  .vx-container {
+    width: calc(100% - 32px);
+  }
+
+  .vx-header {
+    min-height: 75px;
+    padding: 12px 17px;
+    flex-wrap: wrap;
+  }
+
+  .vx-brand-name {
+    font-size: 21px;
+  }
+
+  .vx-brand-subtitle {
+    font-size: 8px;
+  }
+
+  .vx-menu-toggle {
+    display: block;
+  }
+
+  .vx-navigation {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(201,170,112,.2);
+  }
+
+  .vx-navigation.active {
+    display: flex;
+  }
+
+  .vx-navigation a {
+    width: 100%;
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  .vx-hero {
+    min-height: 570px;
+    padding: 75px 22px;
+    background-position: center;
+  }
+
+  .vx-hero h1 {
+    font-size: clamp(39px, 10vw, 55px);
+  }
+
+  .vx-hero-description {
+    font-size: 14px;
+  }
+
+  .vx-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vx-button {
+    width: 100%;
+  }
+
+  .vx-section {
+    padding: 68px 0;
+  }
+
+  .vx-section h2 {
+    font-size: 32px;
+  }
+
+  .vx-division-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 28px;
+  }
+
+  .vx-card {
+    padding: 25px 22px;
+  }
+
+  .vx-footer {
+    padding: 30px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================
    VANTAGE X — PREMIUM PHOTO PLATFORM CARDS
 ========================================= */
 
