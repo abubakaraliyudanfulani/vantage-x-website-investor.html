@@ -936,3 +936,8 @@ img {
     height: 165px !important;
   }
 }
+
+   .vx-hero .vx-eyebrow {
+  color: #8A6B35 !important;
+  font-weight: 800;
+   }
