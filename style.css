@@ -920,3 +920,14 @@ img {
 
   color: #FFFFFF;
 }
+
+.vx-hero {
+  background: #07090D !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+
+.vx-hero::before,
+.vx-hero::after {
+  background: none !important;
+}
