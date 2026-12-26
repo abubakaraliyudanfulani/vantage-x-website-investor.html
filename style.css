@@ -937,7 +937,10 @@ img {
   }
 }
 
-   .vx-hero .vx-eyebrow {
-  color: #8A6B35 !important;
-  font-weight: 800;
-   }
+ .vx-hero .vx-eyebrow {
+  color: #101D2B !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2.5px !important;
+  line-height: 1.9 !important;
+ }  
