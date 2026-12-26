@@ -146,15 +146,29 @@ img {
   align-items: center;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  background: none !important;
+  color: #FFFFFF;
+}
+
+.vx-hero::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
 
   background:
-  linear-gradient(
-    90deg,
-    rgba(5, 7, 11, .25),
-    rgba(5, 7, 11, .10)
-  ),
-  url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
-  center/cover no-repeat;
+    linear-gradient(
+      90deg,
+      rgba(7, 9, 13, .38),
+      rgba(7, 9, 13, .18)
+    ),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&auto=format&fit=crop&q=85")
+    center/cover no-repeat;
+
+  filter: blur(2px);
+  transform: scale(1.02);
+}
 
 .vx-hero-content {
   width: min(760px, 100%);
@@ -167,6 +181,13 @@ img {
   font-weight: 700;
   letter-spacing: 3px;
   line-height: 1.8;
+}
+
+.vx-hero .vx-eyebrow {
+  color: #A88B5E !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
 }
 
 .vx-hero h1 {
@@ -233,7 +254,7 @@ img {
 .vx-hero-caption {
   display: none;
 }
-
+  
 /* =========================================
    GENERAL CONTENT SECTIONS
 ========================================= */
