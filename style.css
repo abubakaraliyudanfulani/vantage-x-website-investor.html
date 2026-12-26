@@ -797,80 +797,42 @@ img {
 /* =========================================
    VANTAGE X — SMARTPHONE CARD OPTIMIZATION
 ========================================= */
-
 @media (max-width: 680px) {
-
-  .vx-platform-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
   .vx-platform-card::before {
     height: 145px;
   }
 
   .vx-platform-content {
-    padding: 17px 13px 8px;
+    padding: 17px 13px 9px;
   }
 
   .vx-platform-label {
     font-size: 8px;
-    letter-spacing: 1px;
+    letter-spacing: .8px;
   }
 
   .vx-platform-card h3 {
-    font-size: 20px;
+    font-size: 19px;
+    line-height: 1.3;
   }
 
   .vx-platform-card p {
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.7;
   }
 
   .vx-platform-status {
     font-size: 8px;
-    letter-spacing: 1px;
+    line-height: 1.5;
   }
 
   .vx-platform-action {
-    width: calc(100% - 26px);
-    min-height: 52px;
-    margin: 16px 13px 17px;
-    padding: 10px;
-    font-size: 9px;
-    letter-spacing: .4px;
-  }
-}
-
-@media (max-width: 380px) {
-
-  .vx-platform-grid {
-    gap: 10px;
-  }
-
-  .vx-platform-card::before {
-    height: 120px;
-  }
-
-  .vx-platform-content {
-    padding: 14px 10px 7px;
-  }
-
-  .vx-platform-card h3 {
-    font-size: 17px;
-  }
-
-  .vx-platform-card p {
-    font-size: 11px;
-  }
-
-  .vx-platform-action {
-    width: calc(100% - 20px);
-    margin: 14px 10px 13px;
+    min-height: 48px;
+    padding: 9px;
     font-size: 8px;
-    padding: 8px;
   }
 }
+
 /* =========================================
    VANTAGE X — COMPACT PLATFORM CARDS
 ========================================= */
