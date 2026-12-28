@@ -1249,3 +1249,107 @@ body {
     font-size: 22px;
   }
 }
+
+/* =====================================
+   LEGACY ROOM — PRIVATE ARCHIVE
+===================================== */
+
+.legacy-archive {
+  position: relative;
+  max-width: 1050px;
+  margin: 60px auto 100px;
+  padding: 85px 7%;
+  text-align: center;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(36, 56, 77, 0.96),
+      rgba(48, 64, 79, 0.94)
+    );
+  border: 1px solid rgba(185, 154, 99, 0.55);
+  box-shadow: 0 25px 65px rgba(36, 56, 77, 0.16);
+}
+
+.legacy-archive::before,
+.legacy-archive::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-color: #C7AA76;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.legacy-archive::before {
+  top: 18px;
+  left: 18px;
+  border-width: 1px 0 0 1px;
+}
+
+.legacy-archive::after {
+  right: 18px;
+  bottom: 18px;
+  border-width: 0 1px 1px 0;
+}
+
+.legacy-archive .legacy-eyebrow {
+  color: #D8C49B;
+  letter-spacing: 3px;
+}
+
+.legacy-archive h2 {
+  margin: 22px 0 18px;
+  color: #FFFFFF;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -1.5px;
+}
+
+.legacy-archive p {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  color: rgba(255,255,255,0.76);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.legacy-archive button {
+  display: inline-block;
+  padding: 16px 32px;
+  background: #C7AA76;
+  color: #24384D;
+  border: 1px solid #D8C49B;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.legacy-archive button:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.legacy-archive small {
+  display: block;
+  margin-top: 22px;
+  color: rgba(255,255,255,0.62);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .legacy-archive {
+    margin: 35px 5% 65px;
+    padding: 70px 7%;
+  }
+
+  .legacy-archive button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
