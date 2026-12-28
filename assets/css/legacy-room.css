@@ -725,3 +725,26 @@ img {
     height: 330px;
   }
 }
+
+
+/* LEGACY VISIT DATE */
+
+.legacy-date-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 25px;
+}
+
+.legacy-date-display span {
+  color: var(--legacy-gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.legacy-date-display strong {
+  color: var(--legacy-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
