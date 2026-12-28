@@ -528,3 +528,200 @@ img {
   color: var(--legacy-muted);
   font-size: 10px;
 }
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .legacy-header {
+    padding: 15px 4%;
+    gap: 15px;
+  }
+
+  .legacy-nav {
+    gap: 14px;
+  }
+
+  .legacy-nav a {
+    font-size: 11px;
+  }
+
+  .legacy-hero {
+    padding: 75px 6%;
+    gap: 40px;
+  }
+
+  .legacy-founder {
+    padding: 75px 7%;
+    gap: 45px;
+  }
+
+  .legacy-principle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+
+  .legacy-header {
+    min-height: auto;
+    padding: 16px 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .legacy-brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .legacy-brand span {
+    font-size: 10px;
+  }
+
+  .legacy-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--legacy-border);
+  }
+
+  .legacy-nav a {
+    font-size: 10px;
+  }
+
+  .legacy-private-link {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .legacy-hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    gap: 40px;
+  }
+
+  .legacy-hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1px;
+  }
+
+  .legacy-hero-content > p {
+    font-size: 13px;
+  }
+
+  .legacy-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .legacy-hero-image {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .legacy-hero-image > img {
+    height: 380px;
+  }
+
+  .legacy-introduction {
+    padding: 75px 7%;
+  }
+
+  .legacy-introduction h2,
+  .legacy-section-heading h2,
+  .legacy-milestones h2,
+  .legacy-archive h2 {
+    font-size: 30px;
+  }
+
+  .legacy-founder {
+    grid-template-columns: 1fr;
+    padding: 70px 7%;
+    gap: 35px;
+  }
+
+  .legacy-founder-image {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .legacy-founder-image img {
+    height: 390px;
+  }
+
+  .legacy-principles {
+    padding: 75px 6%;
+  }
+
+  .legacy-principle-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .legacy-principle-card {
+    padding: 25px;
+  }
+
+  .legacy-milestones {
+    padding: 75px 7%;
+  }
+
+  .legacy-archive {
+    padding: 75px 7%;
+  }
+
+  .legacy-footer {
+    padding: 40px 15px;
+  }
+}
+
+/* =========================================
+   SMALL SMARTPHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .legacy-brand span {
+    font-size: 9px;
+  }
+
+  .legacy-private-link {
+    padding: 8px;
+    font-size: 9px;
+  }
+
+  .legacy-nav {
+    gap: 10px 13px;
+  }
+
+  .legacy-nav a {
+    font-size: 9px;
+  }
+
+  .legacy-hero h1 {
+    font-size: 34px;
+  }
+
+  .legacy-hero-image > img {
+    height: 310px;
+  }
+
+  .legacy-founder-image img {
+    height: 330px;
+  }
+}
