@@ -810,3 +810,119 @@ body {
 .legacy-founder-image {
   background: #FFFFFF;
 }
+
+/* =====================================
+   LEGACY ROOM — HERO REFINEMENT
+===================================== */
+
+.legacy-hero {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 90px 7% 100px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+  min-height: 650px;
+}
+
+.legacy-hero-content {
+  max-width: 650px;
+}
+
+.legacy-eyebrow {
+  color: #A48753;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.legacy-hero h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  color: #24384D;
+  margin: 28px 0;
+}
+
+.legacy-hero h1 span {
+  color: #B99A63;
+}
+
+.legacy-hero-content > p {
+  max-width: 540px;
+  color: #68717A;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.legacy-date-display {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legacy-date-display span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8A8172;
+}
+
+.legacy-date-display strong {
+  color: #24384D;
+  font-size: 14px;
+}
+
+.legacy-hero-image {
+  position: relative;
+  padding: 12px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid #E4D9C4;
+  box-shadow: 0 25px 65px rgba(36,56,77,0.12);
+}
+
+.legacy-hero-image img {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.legacy-image-caption {
+  padding: 20px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.legacy-image-caption span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #A48753;
+}
+
+.legacy-image-caption strong {
+  font-size: 17px;
+  color: #24384D;
+}
+
+@media (max-width: 768px) {
+  .legacy-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 65px 6% 70px;
+    min-height: auto;
+  }
+
+  .legacy-hero h1 {
+    font-size: clamp(40px, 11vw, 56px);
+    letter-spacing: -1.5px;
+  }
+
+  .legacy-hero-image img {
+    height: 380px;
+  }
+}
