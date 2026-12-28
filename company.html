@@ -4,32 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#091725">
+  <meta name="theme-color" content="#07090D">
 
-  <title>Corporate Company Profile | VANTAGE X GROUP LTD</title>
+  <title>VANTAGE X GROUP LTD | Corporate Profile</title>
 
-  <meta name="description" content="Discover VANTAGE X GROUP LTD — Estates & Co., its corporate vision, business divisions, leadership, strategic direction and commitment to building value and creating opportunities.">
+  <meta name="description" content="Discover VANTAGE X GROUP LTD — Estates & Co. Building value and creating opportunities through real estate, investment, business development and strategic partnerships.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --navy: #091725;
-      --navy-light: #12283b;
-      --navy-soft: #1b3448;
-      --gold: #c5a36a;
-      --gold-light: #e1c99b;
-      --ivory: #f7f5ef;
-      --white: #ffffff;
+      --dark: #07090D;
+      --navy: #101D2B;
+      --navy-light: #172B3D;
+      --gold: #C9AA70;
+      --gold-light: #E3C995;
+      --white: #FFFFFF;
+      --ivory: #F5F4F0;
       --text: #263442;
-      --muted: #74808a;
-      --line: #e7e4dc;
-      --shadow: 0 20px 55px rgba(9,23,37,.09);
-      --radius: 22px;
-      --container: 1160px;
+      --muted: #78818A;
+      --border: #E5E2DA;
+      --heading: 'Playfair Display', Georgia, serif;
+      --body: 'DM Sans', Arial, sans-serif;
+      --shadow: 0 20px 55px rgba(0,0,0,.10);
     }
 
     * {
@@ -40,19 +40,15 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
-      font-family: "DM Sans", sans-serif;
+      font-family: var(--body);
       background: var(--ivory);
       color: var(--text);
       line-height: 1.75;
       overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
     }
 
     a {
@@ -60,27 +56,28 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     button {
       font: inherit;
     }
 
     .container {
-      width: min(92%, var(--container));
+      width: min(1160px, calc(100% - 48px));
       margin: auto;
-    }
-
-    .serif {
-      font-family: "Playfair Display", serif;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: #9a7945;
-      font-size: 11px;
+      gap: 11px;
+      color: #A18350;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
@@ -92,26 +89,26 @@
     }
 
     .section {
-      padding: 105px 0;
+      padding: 100px 0;
     }
 
     .section-heading {
       max-width: 760px;
-      margin-bottom: 48px;
+      margin-bottom: 45px;
     }
 
     .section-heading h2 {
-      font-family: "Playfair Display", serif;
+      margin: 17px 0;
+      color: var(--navy);
+      font-family: var(--heading);
       font-size: clamp(32px, 5vw, 49px);
       line-height: 1.2;
-      color: var(--navy);
-      margin: 17px 0;
     }
 
     .section-heading p {
+      max-width: 680px;
       color: var(--muted);
-      font-size: 15px;
-      max-width: 650px;
+      font-size: 14px;
     }
 
     .gold-text {
@@ -119,7 +116,7 @@
     }
 
     .dark-section {
-      background: var(--navy);
+      background: var(--dark);
       color: var(--white);
     }
 
@@ -129,27 +126,28 @@
     }
 
     .dark-section p {
-      color: rgba(255,255,255,.72);
+      color: #B8C0C8;
     }
 
     .btn {
+      min-height: 50px;
+      padding: 14px 22px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 23px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .7px;
-      transition: .25s ease;
-      cursor: pointer;
+      gap: 12px;
       border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s ease;
     }
 
     .btn-gold {
       background: var(--gold);
-      color: var(--navy);
+      color: var(--dark);
     }
 
     .btn-gold:hover {
@@ -158,39 +156,50 @@
     }
 
     .btn-outline {
-      border-color: rgba(255,255,255,.45);
+      border-color: rgba(255,255,255,.5);
       color: var(--white);
     }
 
     .btn-outline:hover {
       background: rgba(255,255,255,.1);
+      border-color: var(--gold);
     }
 
+    /* TOP INFORMATION BAR */
+
     .topbar {
-      background: #06111d;
-      color: rgba(255,255,255,.75);
       padding: 10px 0;
-      font-size: 11px;
+      background: #04070B;
+      color: #B9C0C7;
+      border-bottom: 1px solid rgba(201,170,112,.12);
+      font-size: 10px;
     }
 
     .topbar-inner {
       display: flex;
       justify-content: space-between;
-      gap: 20px;
+      gap: 15px;
       flex-wrap: wrap;
     }
 
+    .topbar strong {
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    /* HEADER */
+
     .site-header {
-      background: var(--navy);
-      color: var(--white);
       position: sticky;
       top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,.09);
+      z-index: 1000;
+      background: rgba(7,9,13,.97);
+      border-bottom: 1px solid rgba(201,170,112,.2);
+      backdrop-filter: blur(14px);
     }
 
     .navbar {
-      min-height: 83px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -201,106 +210,127 @@
       display: flex;
       align-items: center;
       gap: 13px;
+      min-width: 0;
     }
 
     .brand img {
-      width: 155px;
-      max-height: 55px;
+      width: 65px;
+      height: 55px;
       object-fit: contain;
     }
 
     .brand-name {
       display: flex;
       flex-direction: column;
-      line-height: 1.3;
+      line-height: 1.4;
     }
 
     .brand-name strong {
+      color: var(--white);
       font-size: 12px;
-      letter-spacing: 1px;
+      letter-spacing: 1.3px;
     }
 
     .brand-name span {
+      color: var(--gold);
       font-size: 9px;
-      color: var(--gold-light);
-      letter-spacing: 1.4px;
+      font-weight: 700;
+      letter-spacing: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 23px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 11px;
+      color: #D4D8DC;
+      font-size: 10px;
       font-weight: 700;
-      color: rgba(255,255,255,.78);
-      transition: .2s;
+      transition: color .2s ease;
     }
 
     .nav-links a:hover {
       color: var(--gold-light);
     }
 
+    /* HERO */
+
     .hero {
       min-height: 690px;
+      position: relative;
       display: flex;
       align-items: center;
-      position: relative;
       overflow: hidden;
+      isolation: isolate;
+      background: #07090D;
       color: var(--white);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background:
-        linear-gradient(90deg, rgba(5,17,29,.96), rgba(5,17,29,.72), rgba(5,17,29,.30)),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85") center/cover;
+        linear-gradient(
+          90deg,
+          rgba(5,9,14,.97) 0%,
+          rgba(5,9,14,.84) 48%,
+          rgba(5,9,14,.48) 100%
+        ),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+      transform: scale(1.02);
     }
 
     .hero-content {
-      max-width: 790px;
-      padding: 110px 0;
+      max-width: 850px;
+      padding: 115px 0 145px;
       position: relative;
-      z-index: 2;
     }
 
     .hero-label {
       color: var(--gold-light);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 3px;
-      text-transform: uppercase;
     }
 
     .hero h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(43px, 7vw, 82px);
-      line-height: 1.08;
-      margin: 25px 0;
       max-width: 850px;
+      margin: 25px 0;
+      color: var(--white);
+      font-family: var(--heading);
+      font-size: clamp(45px, 7vw, 82px);
+      line-height: 1.12;
+      font-weight: 700;
     }
 
-    .hero p {
-      max-width: 630px;
-      color: rgba(255,255,255,.78);
-      font-size: 16px;
-      margin-bottom: 32px;
+    .hero-description {
+      max-width: 650px;
+      margin-bottom: 35px;
+      color: #D0D5DA;
+      font-size: 15px;
+      line-height: 1.9;
     }
 
     .hero-actions {
       display: flex;
-      gap: 13px;
       flex-wrap: wrap;
+      gap: 14px;
     }
 
     .hero-bottom {
       position: absolute;
-      bottom: 35px;
+      bottom: 0;
       left: 0;
-      right: 0;
-      color: rgba(255,255,255,.65);
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      width: 100%;
+      padding: 20px 0;
+      background: rgba(0,0,0,.25);
+      border-top: 1px solid rgba(255,255,255,.12);
     }
 
     .hero-bottom-inner {
@@ -308,331 +338,28 @@
       justify-content: space-between;
       gap: 15px;
       flex-wrap: wrap;
-    }
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .intro-visual {
-      min-height: 460px;
-      border-radius: var(--radius);
-      background:
-        linear-gradient(rgba(9,23,37,.05), rgba(9,23,37,.25)),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85") center/cover;
-      box-shadow: var(--shadow);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .info-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 30px;
-      border-radius: 13px;
-      transition: .25s ease;
-    }
-
-    .info-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-      border-color: var(--gold);
-    }
-
-    .info-card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin: 15px 0 10px;
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #f1eadc;
-      color: #94703c;
-      font-size: 20px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .stat-card {
-      padding: 27px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 12px;
-      background: rgba(255,255,255,.045);
-    }
-
-    .stat-card strong {
-      display: block;
-      color: var(--gold-light);
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      margin-bottom: 8px;
-    }
-
-    .stat-card span {
-      font-size: 11px;
-      color: rgba(255,255,255,.7);
-    }
-
-    .ceo-profile {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .ceo-photo-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .ceo-photo {
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center;
-      border: 7px solid var(--white);
-      outline: 3px solid var(--gold);
-      box-shadow: var(--shadow);
-    }
-
-    .download-panel {
-      padding: 55px;
-      border-radius: 20px;
-      background:
-        linear-gradient(110deg, rgba(9,23,37,.97), rgba(18,40,59,.94)),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80") center/cover;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 35px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-
-    .download-panel h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(27px, 4vw, 40px);
-      margin: 12px 0;
-    }
-
-    .download-panel p {
-      color: rgba(255,255,255,.72);
-      max-width: 590px;
-      font-size: 13px;
-    }
-
-    .download-action {
-      flex-shrink: 0;
-    }
-
-    .site-footer {
-      background: #06111d;
-      color: var(--white);
-      padding: 65px 0 25px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 45px;
-      margin-bottom: 45px;
-    }
-
-    .site-footer h3 {
-      color: var(--gold-light);
-      font-size: 13px;
-      margin-bottom: 17px;
-    }
-
-    .site-footer p,
-    .site-footer a {
-      color: rgba(255,255,255,.65);
-      font-size: 12px;
-    }
-
-    .footer-bottom {
-      padding-top: 22px;
-      border-top: 1px solid rgba(255,255,255,.12);
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      font-size: 10px;
-      color: rgba(255,255,255,.5);
-    }
-
-    @media(max-width: 850px) {
-      .nav-links {
-        gap: 12px;
-      }
-
-      .intro-grid,
-      .ceo-profile {
-        grid-template-columns: 1fr;
-      }
-
-      .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .intro-visual {
-        min-height: 350px;
-      }
-    }
-
-    @media(max-width: 600px) {
-      .topbar-inner {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .navbar {
-        min-height: 70px;
-      }
-
-      .brand img {
-        width: 105px;
-      }
-
-      .brand-name strong {
-        font-size: 10px;
-      }
-
-      .brand-name span {
-        font-size: 8px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        min-height: 620px;
-      }
-
-      .hero-content {
-        padding: 85px 0;
-      }
-
-      .hero h1 {
-        font-size: 45px;
-      }
-
-      .hero p {
-        font-size: 14px;
-      }
-
-      .section {
-        padding: 75px 0;
-      }
-
-      .card-grid,
-      .stats-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ceo-photo {
-        width: 235px;
-        height: 235px;
-      }
-
-      .download-panel {
-        padding: 30px 23px;
-      }
-
-      .download-action,
-      .download-action .btn {
-        width: 100%;
-      }
-
-      .hero-bottom {
-        bottom: 18px;
-      }
-    }
-
-    @media print {
-      @page {
-        size: A4;
-        margin: 16mm;
-      }
-
-      body {
-        background: white;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-
-      .site-header,
-      .topbar,
-      .hero-actions,
-      .hero-bottom,
-      .download-action {
-        display: none !important;
-      }
-
-      .hero {
-        min-height: 250mm;
-        break-after: page;
-      }
-
-      .section {
-        padding: 18mm 0;
-      }
-
-      .info-card,
-      .stat-card,
-      .download-panel {
-        break-inside: avoid;
-      }
-
-      a {
-        text-decoration: none;
-      }
+      color: #C3C8CD;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
   </style>
 </head>
+
 <body>
 
   <div class="topbar">
     <div class="container topbar-inner">
       <span>
-  <span data-company="name">VANTAGE X GROUP LTD</span>
-  —
-  <span data-company="division">Estates &amp; Co.</span>
+        <strong>VANTAGE X GROUP LTD</strong>
+        — Estates &amp; Co.
       </span>
+
       <span>
-  <span data-company="location">Kano State, Nigeria</span>
-  |
-  <span data-company="tagline">Building Value. Creating Opportunities.</span>
+        Kano State, Nigeria
+        &nbsp; | &nbsp;
+        Building Value. Creating Opportunities.
       </span>
     </div>
   </div>
@@ -642,23 +369,24 @@
 
       <a href="index.html" class="brand">
         <img src="vantage-x-logo.png" alt="VANTAGE X GROUP LTD logo">
+
         <div class="brand-name">
           <strong>VANTAGE X GROUP LTD</strong>
-          <span>ESTATES & CO.</span>
+          <span>ESTATES &amp; CO.</span>
         </div>
       </a>
 
       <nav>
         <ul class="nav-links">
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#identity">Our Identity</a></li>
-          <li><a href="#business">Our Business</a></li>
+          <li><a href="#identity">Identity</a></li>
+          <li><a href="#business">Business</a></li>
           <li><a href="#leadership">Leadership</a></li>
         </ul>
       </nav>
 
       <a href="index.html" class="btn btn-gold">
-        ← Back to Website
+        ← Main Website
       </a>
 
     </div>
@@ -666,11 +394,9 @@
 
   <main>
 
-    <!-- CORPORATE COVER -->
-
     <section class="hero">
-      <div class="container">
 
+      <div class="container">
         <div class="hero-content">
 
           <span class="hero-label">
@@ -679,1179 +405,1620 @@
 
           <h1>
             Building Value.
-            <span class="gold-text">Creating Opportunities.</span>
+            <span class="gold-text">
+              Creating Opportunities.
+            </span>
           </h1>
 
-          <p data-company="overview">
-  Discover VANTAGE X GROUP LTD — Estates & Co.,
-  a developing Nigerian enterprise focused on real estate,
-  investment, business development, corporate services
-  and strategic partnerships.
+          <p class="hero-description">
+            VANTAGE X GROUP LTD — Estates &amp; Co. is a developing
+            Nigerian enterprise with a vision centred on real estate,
+            investment, business development, corporate services
+            and strategic partnerships.
           </p>
 
           <div class="hero-actions">
             <a href="#overview" class="btn btn-gold">
-              Explore Our Company →
+              Discover Our Company →
             </a>
 
-            <a href="#download" class="btn btn-outline">
-              Company Profile PDF
+            <a href="#business" class="btn btn-outline">
+              Explore Our Business
             </a>
           </div>
 
         </div>
-
       </div>
 
       <div class="hero-bottom">
         <div class="container hero-bottom-inner">
-          <span>Corporate Identity & Vision</span>
+          <span>Corporate Identity &amp; Vision</span>
           <span>Kano State · Nigeria</span>
         </div>
       </div>
-    </section>
 
-
-    <!-- COMPANY OVERVIEW -->
-
-    <section class="section" id="overview">
-      <div class="container intro-grid">
-
-        <div>
-          <span class="eyebrow">Who We Are</span>
-
-          <div class="section-heading">
-            <h2>
-              A Vision for
-              <span class="gold-text">Lasting Value.</span>
-            </h2>
-
-            <p>
-              VANTAGE X GROUP LTD — Estates & Co. is a developing
-              Nigerian business enterprise established around a
-              long-term vision of creating value, identifying
-              opportunities and contributing to economic and
-              business development.
-            </p>
-          </div>
-
-          <p>
-            The company is being developed with a broad corporate
-            outlook that brings together property-related activities,
-            investment opportunities, business development,
-            professional services and strategic collaborations.
-          </p>
-
-          <br>
-
-          <p>
-            Our approach is founded on the belief that meaningful
-            progress comes from sound planning, responsible
-            decision-making, innovation, integrity and the ability
-            to recognise opportunities that can create sustainable
-            value.
-          </p>
-
-          <br>
-
-          <p>
-            Beginning with a strong focus on Kano State, Nigeria,
-            VANTAGE X GROUP LTD aims to develop a structured
-            enterprise with the capacity for wider national
-            engagement and future expansion.
-          </p>
-        </div>
-
-        <div class="intro-visual"></div>
-
-      </div>
-    </section>
-
-
-    <!-- CORPORATE POSITIONING -->
-
-    <section class="section dark-section">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Corporate Position</span>
-
-          <h2>
-            One Corporate Vision.
-            <span class="gold-text">Multiple Opportunities.</span>
-          </h2>
-
-          <p>
-            Our intended business structure brings complementary
-            areas of enterprise together under one corporate identity.
-          </p>
-        </div>
-
-        <div class="stats-grid">
-
-          <div class="stat-card">
-            <strong>Real Estate</strong>
-            <span>Property and development opportunities</span>
-          </div>
-
-          <div class="stat-card">
-            <strong>Investment</strong>
-            <span>Value-focused investment initiatives</span>
-          </div>
-
-          <div class="stat-card">
-            <strong>Development</strong>
-            <span>Business growth and enterprise development</span>
-          </div>
-
-          <div class="stat-card">
-            <strong>Partnerships</strong>
-            <span>Strategic relationships and collaboration</span>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- COMPANY IDENTITY -->
-
-    <section class="section" id="identity">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Corporate Identity</span>
-
-          <h2>
-            The Principles Behind
-            <span class="gold-text">Our Vision.</span>
-          </h2>
-
-          <p>
-            Our identity is shaped by our purpose, direction
-            and commitment to responsible enterprise.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">◎</div>
-            <h3>Our Vision</h3>
-            <p>
-              To build a respected and forward-looking enterprise
-              recognised for creating value, developing opportunities
-              and contributing positively to communities and the
-              wider economy.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◇</div>
-            <h3>Our Mission</h3>
-            <p>
-              To pursue meaningful opportunities through
-              responsible business practices, strategic thinking,
-              innovation and productive partnerships.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">✦</div>
-            <h3>Our Purpose</h3>
-            <p>
-              To connect ideas, people, resources and opportunities
-              in ways that support sustainable enterprise and
-              long-term value creation.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
     </section>
 
     
-    <!-- CORE CORPORATE VALUES -->
-
-    <section class="section dark-section" id="values">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">What Guides Us</span>
-
-          <h2>
-            Our Values Define
-            <span class="gold-text">Our Standard.</span>
-          </h2>
-
-          <p>
-            The principles we intend to uphold in our relationships,
-            decisions, business activities and long-term development.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">◆</div>
-            <h3>Integrity</h3>
-            <p>
-              Acting with honesty, accountability, transparency
-              and respect in our business relationships.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">✦</div>
-            <h3>Excellence</h3>
-            <p>
-              Pursuing high standards, careful execution and
-              continuous improvement in everything we undertake.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◎</div>
-            <h3>Innovation</h3>
-            <p>
-              Encouraging new ideas, modern technology and
-              forward-thinking approaches to business challenges.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◇</div>
-            <h3>Long-Term Value</h3>
-            <p>
-              Focusing on responsible decisions and opportunities
-              that can create lasting economic and social value.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">↗</div>
-            <h3>Growth</h3>
-            <p>
-              Supporting learning, enterprise development,
-              opportunity creation and sustainable progress.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">♧</div>
-            <h3>Partnership</h3>
-            <p>
-              Building constructive relationships based on
-              shared objectives, mutual respect and collaboration.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- BUSINESS DIVISIONS -->
-
-    <section class="section" id="business">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Business Scope</span>
-
-          <h2>
-            A Diverse Structure.
-            <span class="gold-text">A Unified Direction.</span>
-          </h2>
-
-          <p>
-            VANTAGE X GROUP LTD is being developed around
-            complementary business areas designed to create
-            opportunities across different sectors.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">⌂</div>
-            <h3>Real Estate & Property Development</h3>
-            <p>
-              An intended focus on property-related opportunities,
-              real estate services, property development concepts,
-              property transactions and the exploration of
-              development opportunities.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◈</div>
-            <h3>Investment & Asset Opportunities</h3>
-            <p>
-              Exploring structured investment initiatives,
-              asset-related opportunities, business interests
-              and strategic approaches to value creation,
-              subject to applicable laws and requirements.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">↗</div>
-            <h3>Business Development</h3>
-            <p>
-              Supporting enterprise ideas, business growth
-              initiatives, commercial development, strategic
-              planning and opportunities for collaboration.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">▤</div>
-            <h3>Corporate & Professional Services</h3>
-            <p>
-              Developing a corporate services framework focused
-              on business support, organisational development,
-              professional coordination and enterprise solutions.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">♧</div>
-            <h3>Strategic Partnerships</h3>
-            <p>
-              Seeking productive relationships with businesses,
-              investors, professionals, developers, institutions
-              and other organisations with aligned objectives.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">✧</div>
-            <h3>Innovation & Digital Opportunities</h3>
-            <p>
-              Embracing digital platforms, modern technology
-              and innovative approaches that can improve
-              engagement, business visibility and opportunity access.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- INTEGRATED BUSINESS APPROACH -->
-
-    <section class="section dark-section">
-      <div class="container intro-grid">
-
-        <div>
-          <span class="eyebrow">Our Operating Philosophy</span>
-
-          <div class="section-heading">
-            <h2>
-              Connecting Ideas.
-              <span class="gold-text">Creating Possibilities.</span>
-            </h2>
-
-            <p>
-              We believe that business opportunities become
-              more meaningful when people, knowledge, resources
-              and strategic relationships work together.
-            </p>
-          </div>
-
-          <p>
-            Our intended integrated approach allows different
-            business interests to operate under a common
-            corporate vision while maintaining appropriate
-            responsibilities, structures and operational focus.
-          </p>
-
-          <br>
-
-          <p>
-            Through careful planning, responsible partnerships
-            and a commitment to continuous development,
-            VANTAGE X GROUP LTD aims to build a corporate
-            foundation capable of adapting to changing
-            business environments.
-          </p>
-        </div>
-
-        <div class="intro-visual"></div>
-
-      </div>
-    </section>
-
-    
-    <!-- TARGET MARKETS -->
-
-    <section class="section" id="markets">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Stakeholders</span>
-
-          <h2>
-            Building Relationships
-            <span class="gold-text">Across Opportunities.</span>
-          </h2>
-
-          <p>
-            Our business vision is designed to engage a broad
-            network of individuals, enterprises and institutions.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">⌂</div>
-            <h3>Property Buyers & Sellers</h3>
-            <p>
-              Individuals and organisations interested in
-              property-related services, real estate opportunities
-              and development initiatives.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◈</div>
-            <h3>Investors & Business Owners</h3>
-            <p>
-              People and enterprises interested in exploring
-              responsible investment opportunities and
-              commercial relationships.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">♧</div>
-            <h3>Strategic Partners</h3>
-            <p>
-              Companies, professionals, developers and institutions
-              seeking constructive business collaboration.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">▤</div>
-            <h3>Corporate Organisations</h3>
-            <p>
-              Businesses and organisations seeking potential
-              corporate services, business development and
-              strategic engagement.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◎</div>
-            <h3>Communities & Individuals</h3>
-            <p>
-              Individuals and communities who may benefit from
-              knowledge, digital engagement and meaningful
-              opportunities.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">✦</div>
-            <h3>Developers & Institutions</h3>
-            <p>
-              Development professionals and institutions with
-              interests in enterprise, infrastructure and
-              long-term development opportunities.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- GEOGRAPHICAL DIRECTION -->
-
-    <section class="section dark-section" id="expansion">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Geographical Direction</span>
-
-          <h2>
-            Rooted in Kano.
-            <span class="gold-text">Looking Beyond.</span>
-          </h2>
-
-          <p>
-            Our development vision begins in Kano State,
-            with a long-term ambition to explore opportunities
-            across Nigeria and, where appropriate, beyond.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">⌖</div>
-            <h3>Kano State</h3>
-            <p>
-              Our initial geographical focus, providing the
-              foundation for corporate development, business
-              relationships and the exploration of local
-              opportunities.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">✧</div>
-            <h3>Nigeria</h3>
-            <p>
-              A wider national outlook focused on identifying
-              suitable opportunities, developing partnerships
-              and building relationships across different states.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◎</div>
-            <h3>International Outlook</h3>
-            <p>
-              A future ambition to explore suitable international
-              relationships, knowledge exchange and opportunities
-              as the organisation develops its capabilities.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- GROWTH STRATEGY -->
-
-    <section class="section" id="strategy">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Strategic Direction</span>
-
-          <h2>
-            A Foundation for
-            <span class="gold-text">Sustainable Growth.</span>
-          </h2>
-
-          <p>
-            Our long-term direction is guided by a structured
-            approach to organisational development and
-            responsible business expansion.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">01</div>
-            <h3>Corporate Foundation</h3>
-            <p>
-              Strengthening organisational structures,
-              governance practices, business identity
-              and operational planning.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">02</div>
-            <h3>Opportunity Identification</h3>
-            <p>
-              Researching suitable markets, assessing
-              commercial possibilities and evaluating
-              opportunities responsibly.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">03</div>
-            <h3>Strategic Relationships</h3>
-            <p>
-              Developing relationships with potential
-              investors, clients, professionals and
-              institutional partners.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">04</div>
-            <h3>Responsible Execution</h3>
-            <p>
-              Applying careful planning, appropriate
-              resources and professional standards
-              to approved business initiatives.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">05</div>
-            <h3>Continuous Improvement</h3>
-            <p>
-              Reviewing performance, learning from
-              experience and improving organisational
-              capabilities over time.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">06</div>
-            <h3>Long-Term Expansion</h3>
-            <p>
-              Exploring sustainable growth opportunities
-              as resources, capabilities and market
-              conditions permit.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- DIGITAL TRANSFORMATION -->
-
-    <section class="section dark-section" id="digital">
-      <div class="container intro-grid">
-
-        <div>
-          <span class="eyebrow">Technology & Digital Development</span>
-
-          <div class="section-heading">
-            <h2>
-              Embracing a
-              <span class="gold-text">Connected Future.</span>
-            </h2>
-
-            <p>
-              We recognise the growing importance of technology
-              in communication, business administration,
-              information access and opportunity development.
-            </p>
-          </div>
-
-          <p>
-            Our digital direction includes the development
-            of online platforms intended to support engagement,
-            improve accessibility and provide structured
-            digital experiences for different stakeholder groups.
-          </p>
-
-          <br>
-
-          <p>
-            We aim to approach digital development with attention
-            to security, responsible information management,
-            usability and the evolving needs of our users.
-          </p>
-        </div>
-
-        <div class="intro-visual"></div>
-
-      </div>
-    </section>
-
-
-    <!-- DIGITAL PLATFORMS -->
-
-    <section class="section" id="platforms">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Digital Ecosystem</span>
-
-          <h2>
-            One Corporate Identity.
-            <span class="gold-text">Connected Platforms.</span>
-          </h2>
-
-          <p>
-            VANTAGE X is developing a connected digital
-            ecosystem designed to serve different audiences
-            through dedicated platform experiences.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">◎</div>
-            <h3>VANTAGE X COMMUNITY</h3>
-            <p>
-              A digital community concept for connection,
-              creativity, knowledge sharing, discussions
-              and discovery of meaningful opportunities.
-            </p>
-            <br>
-            <a href="https://vantage-x-platform.vercel.app/"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-gold">
-              Visit Community →
-            </a>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">◈</div>
-            <h3>Investor Portal</h3>
-            <p>
-              A dedicated digital access point intended
-              to help investors explore available information,
-              submit applications and follow relevant updates.
-            </p>
-            <br>
-            <a href="investor.html" class="btn btn-gold">
-              Visit Investor Portal →
-            </a>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">⌂</div>
-            <h3>Client Portal</h3>
-            <p>
-              A planned digital environment for client
-              engagement, service enquiries and access
-              to relevant company information.
-            </p>
-            <br>
-            <a href="portals.html" class="btn btn-gold">
-              Explore Portal Access →
-            </a>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">♧</div>
-            <h3>Partnership Portal</h3>
-            <p>
-              A planned access point for partnership
-              enquiries, collaboration proposals and
-              strategic business relationships.
-            </p>
-            <br>
-            <a href="portals.html" class="btn btn-gold">
-              Explore Portal Access →
-            </a>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    
-    <!-- FOUNDER AND CEO -->
-
-    <section class="section" id="leadership">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Leadership & Vision</span>
-
-          <h2>
-            The Vision Behind
-            <span class="gold-text">VANTAGE X.</span>
-          </h2>
-
-          <p>
-            Leadership, purpose and a commitment to building
-            an organisation focused on long-term value.
-          </p>
-        </div>
-
-        <div class="ceo-profile">
-
-          <div class="ceo-photo-wrap">
-            <img
-              src="ceo-founder.png"
-              alt="Abubakar Aliyu, Founder and CEO of VANTAGE X GROUP LTD"
-              class="ceo-photo"
-            >
-            <p class="eyebrow" style="text-align:center; margin-top:20px;">
-              Founder & Chief Executive Officer
-            </p>
-          </div>
-
-          <div class="ceo-content">
-
-            <span class="eyebrow">Founder & CEO</span>
-
-            <h2 class="serif" data-company="founder">
-  Abubakar Aliyu
-            </h2>
-
-            <h3 class="gold-text">
-              Founder, VANTAGE X GROUP LTD
-            </h3>
-
-            <p>
-              VANTAGE X GROUP LTD was founded with an ambition
-              to build a diversified organisation that explores
-              opportunities across real estate, investment,
-              business development, corporate services and
-              strategic partnerships.
-            </p>
-
-            <p>
-              The vision is centred on creating an organisation
-              that values integrity, professional excellence,
-              innovation and meaningful relationships.
-            </p>
-
-            <p>
-              Through a long-term approach to business development,
-              the company aims to identify opportunities,
-              encourage collaboration and contribute to
-              sustainable economic and community development.
-            </p>
-
-            <p>
-              The journey ahead is guided by a belief that
-              meaningful achievements are built through
-              preparation, responsible decisions, consistency
-              and a clear sense of purpose.
-            </p>
-
-            <blockquote>
-              "Building Value. Creating Opportunities."
-            </blockquote>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- LEADERSHIP PHILOSOPHY -->
-
-    <section class="section dark-section">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Our Leadership Philosophy</span>
-
-          <h2>
-            Ambition With
-            <span class="gold-text">Responsibility.</span>
-          </h2>
-
-          <p>
-            We believe that the strength of an organisation
-            depends not only on its ambitions, but also on
-            the principles guiding its decisions.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">01</div>
-            <h3>Purposeful Leadership</h3>
-            <p>
-              Establishing a clear direction and maintaining
-              focus on the organisation's long-term objectives.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">02</div>
-            <h3>Ethical Decisions</h3>
-            <p>
-              Promoting honesty, accountability and responsible
-              conduct in business relationships and activities.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">03</div>
-            <h3>Continuous Learning</h3>
-            <p>
-              Encouraging knowledge, adaptability and
-              improvement as markets and technologies evolve.
-            </p>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- LONG-TERM AMBITION -->
-
-    <section class="section" id="ambition">
-      <div class="container intro-grid">
-
-        <div>
-          <span class="eyebrow">Our Future Ambition</span>
-
-          <div class="section-heading">
-            <h2>
-              Thinking Beyond
-              <span class="gold-text">Today.</span>
-            </h2>
-          </div>
-
-          <p>
-            Our long-term ambition is to grow VANTAGE X into
-            a respected and diversified organisation with
-            the capacity to participate in meaningful
-            development opportunities.
-          </p>
-
-          <p>
-            We aspire to explore ambitious real estate and
-            infrastructure concepts, including landmark
-            architectural developments that could contribute
-            to the future development of Kano State.
-          </p>
-
-          <p>
-            These ambitions represent a future direction,
-            not a claim that such developments have already
-            been completed or commenced.
-          </p>
-        </div>
-
-        <div class="intro-visual"></div>
-
-      </div>
-    </section>
-
-
-    <!-- COMPANY PROFILE DOWNLOAD -->
-
-    <section class="section dark-section" id="download">
-      <div class="container">
-
-        <div class="download-panel">
-
-          <span class="eyebrow">
-            Corporate Information
-          </span>
-
-          <h2 class="serif">
-            Discover the VANTAGE X Story.
-          </h2>
-
-          <p>
-            Explore our corporate identity, business direction,
-            values, leadership vision and long-term ambitions
-            in our comprehensive company profile.
-          </p>
-
-          <a
-            href="company-profile.pdf"
-            class="btn btn-gold download-action"
-            download
-          >
-            <span>↓</span>
-            Download Company Profile
-          </a>
-
-          <p class="download-note">
-            Official corporate publication • VANTAGE X GROUP LTD
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-    
-    <!-- CONTACT AND CORPORATE ENQUIRIES -->
-
-    <section class="section" id="contact">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">Connect With Us</span>
-
-          <h2>
-            Let's Build
-            <span class="gold-text">Something Valuable.</span>
-          </h2>
-
-          <p>
-            We welcome genuine enquiries, professional
-            conversations and potential business relationships.
-          </p>
-        </div>
-
-        <div class="card-grid">
-
-          <article class="info-card">
-            <div class="card-icon">✉</div>
-            <h3>Email Address</h3>
-            <p>
-              For corporate enquiries and official communication.
-            </p>
-            <a href="mailto:vantagexgroupltd@gmail.com"
-   data-company="email"
-   data-company-href="email">
-  vantagexgroupltd@gmail.com
-            </a>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">☏</div>
-            <h3>WhatsApp</h3>
-            <p>
-              Contact us for general enquiries and communication.
-            </p>
-            <a
-  href="https://wa.me/2347084125531"
-  data-company="phone"
-  data-company-href="phone"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  +234 708 412 5531
-            </a>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">⌖</div>
-            <h3>Location</h3>
-            <p>
-              Kano State, Nigeria.
-            </p>
-          </article>
-
-        </div>
-
-        <div style="text-align:center; margin-top:45px;">
-          <a
-            href="mailto:vantagexgroup.office@gmail.com"
-            class="btn btn-gold"
-          >
-            Send a Corporate Enquiry →
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- FINAL CORPORATE MESSAGE -->
-
-    <section class="section dark-section">
-      <div class="container" style="text-align:center;">
-
-        <span class="eyebrow">VANTAGE X GROUP LTD — Estates & Co.</span>
-
-        <h2 class="serif" style="max-width:850px; margin:20px auto;">
-          Building Today.
-          Creating Opportunities for Tomorrow.
+<!-- ADDITIONAL COMPANY PAGE STYLES -->
+<style>
+/* COMPANY OVERVIEW */
+.intro-section {
+  background: var(--ivory);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.intro-copy h2 {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 15px 0 22px;
+}
+
+.intro-copy p {
+  color: #606B75;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.intro-visual {
+  min-height: 390px;
+  border-radius: 5px;
+  background:
+    linear-gradient(145deg, rgba(9,18,29,.2), rgba(9,18,29,.9)),
+    url("assets/images/company-building.jpg") center/cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 35px;
+  box-shadow: var(--shadow);
+}
+
+.intro-visual-content {
+  color: white;
+  max-width: 320px;
+}
+
+.intro-visual-content span {
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.intro-visual-content h3 {
+  font-family: var(--heading);
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+/* CORPORATE POSITIONING */
+.position-section {
+  background: var(--navy);
+  color: white;
+}
+
+.position-section .section-heading h2,
+.position-section .section-heading p {
+  color: white;
+}
+
+.position-section .section-heading p {
+  opacity: .7;
+}
+
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.position-card {
+  border: 1px solid rgba(255,255,255,.13);
+  padding: 30px;
+  background: rgba(255,255,255,.035);
+  min-height: 220px;
+}
+
+.position-card span {
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.position-card h3 {
+  font-family: var(--heading);
+  font-size: 23px;
+  margin: 20px 0 12px;
+}
+
+.position-card p {
+  color: rgba(255,255,255,.68);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* IDENTITY AND VALUES */
+.identity-section {
+  background: white;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.identity-card {
+  padding: 32px;
+  background: var(--ivory);
+  border-left: 3px solid var(--gold);
+}
+
+.identity-card h3 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 24px;
+  margin-bottom: 13px;
+}
+
+.identity-card p {
+  color: #66717A;
+  line-height: 1.8;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.value-card {
+  padding: 25px 20px;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.value-card .value-number {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.value-card h4 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 15px 0 9px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* BUSINESS SCOPE */
+.business-section {
+  background: #F4F3EF;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.business-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #EAE7DF;
+  transition: .3s ease;
+}
+
+.business-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.business-card .business-number {
+  font-family: var(--heading);
+  font-size: 35px;
+  color: var(--gold);
+}
+
+.business-card h3 {
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: 22px;
+  margin: 17px 0 12px;
+}
+
+.business-card p {
+  color: #6D7780;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .position-grid,
+  .business-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .position-grid,
+  .business-grid,
+  .identity-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-visual {
+    min-height: 280px;
+    padding: 22px;
+  }
+
+  .position-card,
+  .business-card,
+  .identity-card {
+    padding: 24px;
+  }
+}
+</style>
+
+<!-- COMPANY OVERVIEW -->
+<section class="section intro-section" id="overview">
+  <div class="container">
+    <div class="intro-grid">
+
+      <div class="intro-copy">
+        <span class="eyebrow">Who We Are</span>
+
+        <h2>
+          A Corporate Vision Built Around
+          <span class="gold-text">Value and Opportunity.</span>
         </h2>
 
-        <p style="max-width:680px; margin:0 auto 30px;">
-          We are committed to developing a business identity
-          founded on purpose, integrity, innovation and
-          the pursuit of long-term value.
-        </p>
-
-        <a href="index.html" class="btn btn-gold">
-          ← Back to Main Website
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- CORPORATE FOOTER -->
-
-  <footer class="site-footer">
-    <div class="container">
-
-      <div class="footer-content">
-
-        <div class="footer-brand">
-          <img
-            src="vantage-x-logo.png"
-            alt="VANTAGE X GROUP LTD Logo"
-          >
-
-          <h3>VANTAGE X GROUP LTD</h3>
-
-          <p>
-            Estates & Co.
-          </p>
-
-          <p>
-            Building Value. Creating Opportunities.
-          </p>
-        </div>
-
-        <div class="footer-links">
-          <h4>Explore</h4>
-          <a href="index.html">Home</a>
-          <a href="#overview">Company Overview</a>
-          <a href="#identity">Our Identity</a>
-          <a href="#business">Business Divisions</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div class="footer-links">
-          <h4>Corporate Access</h4>
-          <a href="investor.html">Investor Portal</a>
-          <a href="portals.html">Portal Access</a>
-          <a href="https://vantage-x-platform.vercel.app/"
-             target="_blank"
-             rel="noopener noreferrer">
-            VANTAGE X Community
-          </a>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
         <p>
-          © <span id="currentYear"></span>
-          VANTAGE X GROUP LTD. All rights reserved.
+          VANTAGE X GROUP LTD — Estates & Co. is a Nigerian
+          business organisation established with a forward-looking
+          vision for enterprise development, investment,
+          real estate and strategic business opportunities.
         </p>
 
         <p>
-          Kano State, Nigeria.
+          We are focused on building a structured business
+          environment where ideas, partnerships, capital and
+          opportunities can come together to create meaningful
+          and sustainable value.
         </p>
+
+        <p>
+          Our approach is guided by professionalism, strategic
+          thinking, responsible growth and a commitment to
+          developing business relationships that can stand
+          the test of time.
+        </p>
+      </div>
+
+      <div class="intro-visual">
+        <div class="intro-visual-content">
+          <span>Our Corporate Direction</span>
+          <h3>Building Today. Creating Tomorrow.</h3>
+        </div>
       </div>
 
     </div>
-  </footer>
+  </div>
+</section>
 
+<!-- CORPORATE POSITIONING -->
+<section class="section position-section">
+  <div class="container">
 
-    <!-- SUPABASE COMPANY INFORMATION -->
+    <div class="section-heading">
+      <span class="eyebrow">Our Positioning</span>
+      <h2>More Than a Business Name.</h2>
+      <p>
+        A developing corporate organisation driven by a clear
+        direction, structured thinking and long-term ambition.
+      </p>
+    </div>
 
-  <script src="supabase-config.js"></script>
-  <script src="company-data.js"></script>
+    <div class="position-grid">
+
+      <article class="position-card">
+        <span>01 / VISION</span>
+        <h3>Forward Thinking</h3>
+        <p>
+          We believe in identifying opportunities, anticipating
+          change and building towards a stronger business future.
+        </p>
+      </article>
+
+      <article class="position-card">
+        <span>02 / STRUCTURE</span>
+        <h3>Strategic Development</h3>
+        <p>
+          We value organised systems, professional processes
+          and deliberate approaches to business development.
+        </p>
+      </article>
+
+      <article class="position-card">
+        <span>03 / IMPACT</span>
+        <h3>Value Creation</h3>
+        <p>
+          Our direction is centred on creating opportunities
+          that can contribute to business growth and economic value.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE IDENTITY -->
+<section class="section identity-section" id="identity">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Corporate Identity</span>
+      <h2>The Foundation of Our Organisation</h2>
+      <p>
+        The principles and direction that shape our corporate identity.
+      </p>
+    </div>
+
+    <div class="identity-grid">
+
+      <article class="identity-card">
+        <h3>Our Vision</h3>
+        <p>
+          To develop into a respected and forward-looking
+          business organisation recognised for strategic
+          development, professionalism and meaningful value creation.
+        </p>
+      </article>
+
+      <article class="identity-card">
+        <h3>Our Mission</h3>
+        <p>
+          To identify opportunities, develop business relationships,
+          encourage innovation and build structured ventures
+          through responsible and strategic business practices.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="section-heading" style="margin-top:65px;">
+      <span class="eyebrow">What Guides Us</span>
+      <h2>Our Core Values</h2>
+    </div>
+
+    <div class="values-grid">
+
+      <article class="value-card">
+        <span class="value-number">01</span>
+        <h4>Integrity</h4>
+        <p>
+          Upholding honesty, transparency and responsible conduct.
+        </p>
+      </article>
+
+      <article class="value-card">
+        <span class="value-number">02</span>
+        <h4>Professionalism</h4>
+        <p>
+          Maintaining standards, discipline and respect in our work.
+        </p>
+      </article>
+
+      <article class="value-card">
+        <span class="value-number">03</span>
+        <h4>Innovation</h4>
+        <p>
+          Embracing ideas and better approaches to business development.
+        </p>
+      </article>
+
+      <article class="value-card">
+        <span class="value-number">04</span>
+        <h4>Growth</h4>
+        <p>
+          Pursuing progress through learning, planning and execution.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS SCOPE -->
+<section class="section business-section" id="business">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Our Business Scope</span>
+      <h2>Areas of Strategic Interest</h2>
+      <p>
+        Our corporate direction encompasses several areas
+        of business and opportunity.
+      </p>
+    </div>
+
+    <div class="business-grid">
+
+      <article class="business-card">
+        <span class="business-number">01</span>
+        <h3>Real Estate & Estates</h3>
+        <p>
+          Property-related opportunities, real estate development,
+          property investment and estate-focused initiatives.
+        </p>
+      </article>
+
+      <article class="business-card">
+        <span class="business-number">02</span>
+        <h3>Investment & Ventures</h3>
+        <p>
+          Exploring investment opportunities, business ventures
+          and strategic initiatives with long-term potential.
+        </p>
+      </article>
+
+      <article class="business-card">
+        <span class="business-number">03</span>
+        <h3>Business Development</h3>
+        <p>
+          Supporting business growth through planning,
+          opportunity identification and strategic relationships.
+        </p>
+      </article>
+
+      <article class="business-card">
+        <span class="business-number">04</span>
+        <h3>Strategic Partnerships</h3>
+        <p>
+          Building professional relationships and exploring
+          mutually beneficial business collaborations.
+        </p>
+      </article>
+
+      <article class="business-card">
+        <span class="business-number">05</span>
+        <h3>Digital Transformation</h3>
+        <p>
+          Using digital platforms and technology to improve
+          communication, access and business operations.
+        </p>
+      </article>
+
+      <article class="business-card">
+        <span class="business-number">06</span>
+        <h3>Emerging Opportunities</h3>
+        <p>
+          Remaining open to new sectors, ideas and opportunities
+          aligned with our long-term corporate direction.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
 
   
-  <!-- PAGE SCRIPT -->
+<!-- STRATEGY AND DIGITAL PLATFORM STYLES -->
+<style>
+.strategy-section {
+  background: white;
+}
 
-  <script src="script.js" defer></script>
+.strategy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: start;
+}
 
-  <script>
-    document.getElementById("currentYear").textContent =
-      new Date().getFullYear();
-  </script>
+.strategy-copy h3 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.strategy-copy p {
+  color: #69747D;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.strategy-list {
+  display: grid;
+  gap: 15px;
+}
+
+.strategy-item {
+  padding: 22px;
+  background: var(--ivory);
+  border-left: 3px solid var(--gold);
+}
+
+.strategy-item h4 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.strategy-item p {
+  color: #6D7780;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.direction-section {
+  background: var(--navy);
+  color: white;
+}
+
+.direction-section .section-heading h2 {
+  color: white;
+}
+
+.direction-section .section-heading p {
+  color: rgba(255,255,255,.7);
+}
+
+.direction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.direction-card {
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.035);
+}
+
+.direction-card span {
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.direction-card h3 {
+  font-family: var(--heading);
+  font-size: 22px;
+  margin: 17px 0 10px;
+}
+
+.direction-card p {
+  color: rgba(255,255,255,.68);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.digital-section {
+  background: var(--ivory);
+}
+
+.digital-intro {
+  max-width: 760px;
+  margin-bottom: 35px;
+}
+
+.digital-intro p {
+  color: #68737C;
+  line-height: 1.9;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.platform-card {
+  background: white;
+  border: 1px solid #E6E2D9;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  transition: .3s ease;
+}
+
+.platform-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.platform-tag {
+  color: #9A7B42;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.platform-card h3 {
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: 25px;
+  margin: 17px 0 10px;
+}
+
+.platform-card p {
+  color: #6D7780;
+  line-height: 1.8;
+  font-size: 14px;
+  flex: 1;
+}
+
+.platform-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.platform-link span {
+  color: #A9874E;
+  font-size: 19px;
+  transition: .2s ease;
+}
+
+.platform-link:hover span {
+  transform: translateX(5px);
+}
+
+.digital-note {
+  margin-top: 28px;
+  padding: 22px 25px;
+  border-left: 3px solid var(--gold);
+  background: white;
+  color: #65717B;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .strategy-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .direction-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .direction-grid,
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-card {
+    min-height: 220px;
+    padding: 25px;
+  }
+}
+</style>
+
+<!-- INTEGRATED BUSINESS APPROACH -->
+<section class="section strategy-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Our Approach</span>
+      <h2>Connecting Ideas, Strategy and Opportunity</h2>
+      <p>
+        We believe sustainable business development requires
+        more than ambition. It requires structure, planning
+        and consistent execution.
+      </p>
+    </div>
+
+    <div class="strategy-grid">
+
+      <div class="strategy-copy">
+        <h3>An Integrated Approach to Business Development</h3>
+
+        <p>
+          VANTAGE X GROUP LTD approaches business development
+          with an understanding that different areas of enterprise
+          can complement one another.
+        </p>
+
+        <p>
+          Through strategic thinking, professional relationships
+          and the responsible use of technology, we aim to create
+          an environment where opportunities can be identified,
+          evaluated and developed.
+        </p>
+
+        <p>
+          Our focus is on building a foundation that supports
+          present initiatives while remaining adaptable to
+          future business opportunities.
+        </p>
+      </div>
+
+      <div class="strategy-list">
+
+        <article class="strategy-item">
+          <h4>Opportunity Identification</h4>
+          <p>
+            Recognising potential areas for business development
+            and strategic participation.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Strategic Planning</h4>
+          <p>
+            Establishing clear objectives and structured
+            approaches to business initiatives.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Relationship Development</h4>
+          <p>
+            Encouraging meaningful connections with clients,
+            partners and other stakeholders.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Responsible Execution</h4>
+          <p>
+            Emphasising accountability, professionalism
+            and continuous improvement.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET MARKETS AND GEOGRAPHIC DIRECTION -->
+<section class="section direction-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Our Direction</span>
+      <h2>Markets, Connections and Future Reach</h2>
+      <p>
+        Our corporate outlook is built around opportunity,
+        relationships and the potential for wider participation.
+      </p>
+    </div>
+
+    <div class="direction-grid">
+
+      <article class="direction-card">
+        <span>01 / FOUNDATION</span>
+        <h3>Nigeria</h3>
+        <p>
+          Building our corporate foundation in Nigeria,
+          with attention to local opportunities, business
+          relationships and market development.
+        </p>
+      </article>
+
+      <article class="direction-card">
+        <span>02 / CONNECTIONS</span>
+        <h3>African Markets</h3>
+        <p>
+          Maintaining an outward-looking perspective towards
+          regional opportunities, collaboration and enterprise.
+        </p>
+      </article>
+
+      <article class="direction-card">
+        <span>03 / LONG-TERM OUTLOOK</span>
+        <h3>International Opportunities</h3>
+        <p>
+          Remaining open to international business relationships,
+          knowledge exchange and strategic opportunities
+          as the organisation develops.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH AND DIGITAL TRANSFORMATION -->
+<section class="section strategy-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Growth Strategy</span>
+      <h2>Building for Sustainable Progress</h2>
+      <p>
+        Our ambition is supported by a long-term outlook
+        and a commitment to continuous development.
+      </p>
+    </div>
+
+    <div class="strategy-grid">
+
+      <div class="strategy-copy">
+        <h3>Growth Through Structure and Innovation</h3>
+
+        <p>
+          We recognise that business growth requires a strong
+          foundation, clear direction and the ability to adapt
+          to changing environments.
+        </p>
+
+        <p>
+          Our growth philosophy centres on strengthening
+          organisational capacity, developing strategic
+          relationships and exploring opportunities that
+          align with our corporate objectives.
+        </p>
+
+        <p>
+          We also recognise the increasing importance of
+          digital systems in improving business communication,
+          accessibility and organisational efficiency.
+        </p>
+      </div>
+
+      <div class="strategy-list">
+
+        <article class="strategy-item">
+          <h4>Organisational Development</h4>
+          <p>
+            Improving internal structure, processes and
+            corporate coordination.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Strategic Expansion</h4>
+          <p>
+            Exploring new opportunities in line with
+            our capacity and long-term direction.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Technology Integration</h4>
+          <p>
+            Developing digital tools that support
+            communication and business accessibility.
+          </p>
+        </article>
+
+        <article class="strategy-item">
+          <h4>Continuous Improvement</h4>
+          <p>
+            Encouraging learning, evaluation and
+            improvements across our activities.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL CORPORATE PLATFORMS -->
+<section class="section digital-section">
+  <div class="container">
+
+    <div class="digital-intro">
+      <span class="eyebrow">Digital Infrastructure</span>
+
+      <div class="section-heading" style="text-align:left; margin-bottom:18px;">
+        <h2>Our Digital Business Environment</h2>
+      </div>
+
+      <p>
+        VANTAGE X is developing a connected digital environment
+        designed to provide structured access to its corporate
+        platforms, support engagement and improve communication
+        with different categories of users.
+      </p>
+    </div>
+
+    <div class="platform-grid">
+
+      <article class="platform-card">
+        <span class="platform-tag">01 / Investment Access</span>
+        <h3>Investor Portal</h3>
+        <p>
+          A dedicated digital access point intended to support
+          investor engagement, investment-related information
+          and structured communication.
+        </p>
+        <a href="investor.html" class="platform-link">
+          Explore Investor Portal <span>→</span>
+        </a>
+      </article>
+
+      <article class="platform-card">
+        <span class="platform-tag">02 / Client Access</span>
+        <h3>Client Portal</h3>
+        <p>
+          A digital environment designed to support client
+          access, communication and engagement with
+          VANTAGE X services.
+        </p>
+        <a href="portals.html" class="platform-link">
+          Explore Client Access <span>→</span>
+        </a>
+      </article>
+
+      <article class="platform-card">
+        <span class="platform-tag">03 / Collaboration</span>
+        <h3>Partnership Portal</h3>
+        <p>
+          A dedicated access point for partnership-related
+          engagement and the development of professional
+          business relationships.
+        </p>
+        <a href="portals.html" class="platform-link">
+          Explore Partnership Access <span>→</span>
+        </a>
+      </article>
+
+      <article class="platform-card">
+        <span class="platform-tag">04 / Community</span>
+        <h3>VANTAGE X Community</h3>
+        <p>
+          A digital community initiative intended to encourage
+          interaction, knowledge sharing and engagement
+          within the wider VANTAGE X environment.
+        </p>
+        <a href="https://vantage-x-platform.vercel.app/" class="platform-link" target="_blank" rel="noopener noreferrer">
+          Visit VANTAGE X Community <span>→</span>
+        </a>
+      </article>
+
+    </div>
+
+    <div class="digital-note">
+      Our digital platforms are part of our ongoing corporate
+      development and are intended to evolve alongside the
+      organisation's operational needs and strategic direction.
+    </div>
+
+  </div>
+</section>
+
   
-<script src="script.js" defer></script>
+<!-- LEADERSHIP AND FOOTER STYLES -->
+<style>
+.leadership-section {
+  background: white;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.leader-photo-wrap {
+  position: relative;
+  padding: 15px;
+  background: var(--ivory);
+}
+
+.leader-photo {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  background: #E5E1D8;
+}
+
+.leader-caption {
+  padding: 20px;
+  background: var(--navy);
+  color: white;
+}
+
+.leader-caption span {
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.leader-caption h3 {
+  font-family: var(--heading);
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.leader-content h2 {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4vw, 43px);
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 13px 0 20px;
+}
+
+.leader-content p {
+  color: #68737C;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.leader-signature {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.leader-signature strong {
+  display: block;
+  color: var(--navy);
+  font-family: var(--heading);
+  font-size: 21px;
+}
+
+.leader-signature span {
+  color: #9A7B42;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.philosophy-section {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.philosophy-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.philosophy-inner .eyebrow {
+  color: var(--gold-light);
+}
+
+.philosophy-inner h2 {
+  font-family: var(--heading);
+  font-size: clamp(30px, 5vw, 47px);
+  line-height: 1.3;
+  margin: 18px 0;
+}
+
+.philosophy-inner p {
+  color: rgba(255,255,255,.72);
+  line-height: 1.9;
+  max-width: 720px;
+  margin: auto;
+}
+
+.ambition-section {
+  background: var(--ivory);
+}
+
+.ambition-panel {
+  background: white;
+  padding: 45px;
+  border-left: 4px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.ambition-panel h2 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 15px 0;
+}
+
+.ambition-panel p {
+  color: #69747D;
+  line-height: 1.9;
+  max-width: 850px;
+}
+
+.profile-download {
+  margin-top: 30px;
+  padding: 35px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  color: white;
+}
+
+.profile-download h3 {
+  font-family: var(--heading);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.profile-download p {
+  color: rgba(255,255,255,.68);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.profile-download .vx-button {
+  flex-shrink: 0;
+}
+
+.contact-section {
+  background: white;
+}
+
+.contact-panel {
+  background: #F4F2ED;
+  padding: 45px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.contact-panel h2 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: clamp(29px, 4vw, 40px);
+  margin: 13px 0;
+}
+
+.contact-panel p {
+  color: #68737C;
+  line-height: 1.8;
+}
+
+.contact-details {
+  display: grid;
+  gap: 17px;
+}
+
+.contact-detail {
+  padding: 17px 20px;
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.contact-detail span {
+  display: block;
+  color: #9A7B42;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.contact-detail a,
+.contact-detail strong {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  background: #070B11;
+  color: white;
+  padding: 65px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 45px;
+}
+
+.footer-brand img {
+  width: 170px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  max-width: 330px;
+  color: rgba(255,255,255,.58);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-column h4 {
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-column a {
+  display: block;
+  color: rgba(255,255,255,.65);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 13px;
+  transition: .2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--gold-light);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: rgba(255,255,255,.45);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .leader-photo {
+    height: 420px;
+  }
+
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .leader-photo {
+    height: 360px;
+  }
+
+  .ambition-panel,
+  .contact-panel {
+    padding: 25px;
+  }
+
+  .profile-download {
+    padding: 27px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+</style>
+
+<!-- FOUNDER AND LEADERSHIP -->
+<section class="section leadership-section" id="leadership">
+  <div class="container">
+
+    <div class="leadership-grid">
+
+      <div class="leader-photo-wrap">
+        <img
+          src="assets/images/ceo-founder.png"
+          alt="Abubakar Aliyu, Founder and CEO of VANTAGE X GROUP LTD"
+          class="leader-photo"
+        >
+
+        <div class="leader-caption">
+          <span>Founder & Chief Executive Officer</span>
+          <h3>Abubakar Aliyu</h3>
+        </div>
+      </div>
+
+      <div class="leader-content">
+        <span class="eyebrow">Leadership</span>
+
+        <h2>
+          Vision, Discipline and
+          <span class="gold-text">Strategic Direction.</span>
+        </h2>
+
+        <p>
+          VANTAGE X GROUP LTD is founded on a vision of building
+          a structured and forward-looking business organisation
+          with an interest in enterprise, real estate, investment
+          and strategic opportunities.
+        </p>
+
+        <p>
+          As Founder and Chief Executive Officer, Abubakar Aliyu
+          provides the vision and strategic direction guiding
+          the organisation's development and corporate ambitions.
+        </p>
+
+        <p>
+          His leadership philosophy places importance on
+          continuous learning, discipline, professionalism,
+          innovation and the pursuit of meaningful opportunities.
+        </p>
+
+        <div class="leader-signature">
+          <strong>Abubakar Aliyu</strong>
+          <span>Founder & CEO — VANTAGE X GROUP LTD</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP PHILOSOPHY -->
+<section class="section philosophy-section">
+  <div class="container">
+    <div class="philosophy-inner">
+
+      <span class="eyebrow">Our Leadership Philosophy</span>
+
+      <h2>
+        “Strong foundations create opportunities
+        for lasting progress.”
+      </h2>
+
+      <p>
+        We believe meaningful progress comes from clear vision,
+        disciplined execution, responsible decisions and the
+        willingness to keep learning. Our ambition is to build
+        an organisation whose direction is guided by purpose
+        and whose development is supported by strong principles.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE AMBITION -->
+<section class="section ambition-section">
+  <div class="container">
+
+    <div class="ambition-panel">
+      <span class="eyebrow">Looking Ahead</span>
+
+      <h2>Our Future Ambition</h2>
+
+      <p>
+        VANTAGE X GROUP LTD aims to continue developing its
+        corporate identity, business relationships, digital
+        infrastructure and strategic opportunities.
+      </p>
+
+      <p>
+        We recognise that building a respected organisation
+        is a continuous process. Our future direction is centred
+        on strengthening our foundation, improving our capacity
+        and pursuing opportunities that align with our vision
+        and long-term objectives.
+      </p>
+
+      <p>
+        With a commitment to professionalism, innovation and
+        responsible growth, we look forward to developing
+        a corporate organisation positioned for meaningful
+        participation in the evolving business environment.
+      </p>
+    </div>
+
+    <!-- COMPANY PROFILE DOWNLOAD -->
+    <div class="profile-download">
+
+      <div>
+        <h3>Explore Our Company Profile</h3>
+        <p>
+          Access our corporate profile document for further
+          information about VANTAGE X GROUP LTD.
+        </p>
+      </div>
+
+      <a
+        href="company-profile.pdf"
+        class="vx-button vx-button-primary"
+        download
+      >
+        Download Company Profile
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+
+    <div class="contact-panel">
+
+      <div>
+        <span class="eyebrow">Corporate Contact</span>
+
+        <h2>Let's Connect and Explore Opportunities.</h2>
+
+        <p>
+          For business enquiries, professional engagement,
+          partnership discussions and general corporate
+          communication, reach out to VANTAGE X GROUP LTD.
+        </p>
+      </div>
+
+      <div class="contact-details">
+
+        <div class="contact-detail">
+          <span>Corporate Email</span>
+          <a href="mailto:vantagexgroupltd@gmail.com">
+            vantagexgroupltd@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          <span>WhatsApp / Phone</span>
+          <a href="https://wa.me/2347084125531" target="_blank" rel="noopener noreferrer">
+            +234 708 412 5531
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          <span>Corporate Location</span>
+          <strong>Kano State, Nigeria</strong>
+        </div>
+
+        <div class="contact-detail">
+          <span>Organisation</span>
+          <strong>VANTAGE X GROUP LTD — Estates & Co.</strong>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CORPORATE MESSAGE -->
+<section class="section philosophy-section">
+  <div class="container">
+    <div class="philosophy-inner">
+
+      <span class="eyebrow">VANTAGE X GROUP LTD</span>
+
+      <h2>Building Value. Creating Opportunities.</h2>
+
+      <p>
+        A vision for enterprise, strategic development
+        and a future built on meaningful opportunities.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <img
+          src="assets/images/vantage-x-logo.png"
+          alt="VANTAGE X GROUP LTD Logo"
+        >
+
+        <p>
+          VANTAGE X GROUP LTD — Estates & Co.
+          Building value through strategic thinking,
+          business development and meaningful opportunities.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <a href="#overview">About Us</a>
+        <a href="#identity">Our Identity</a>
+        <a href="#business">Business Scope</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Digital Platforms</h4>
+        <a href="investor.html">Investor Portal</a>
+        <a href="portals.html">Client Portal</a>
+        <a href="portals.html">Partnership Portal</a>
+        <a href="https://vantage-x-platform.vercel.app/" target="_blank" rel="noopener noreferrer">
+          VANTAGE X Community
+        </a>
+        <a href="index.html">Main Website</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="currentYear"></span> VANTAGE X GROUP LTD.
+        All rights reserved.
+      </span>
+
+      <a href="index.html">Return to Main Website →</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- PAGE SCRIPTS -->
+<script src="supabase-config.js"></script>
+<script src="company-data.js"></script>
+<script src="script.js"></script>
+
+<script>
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+</script>
+
+</main>
 </body>
 </html>
-
