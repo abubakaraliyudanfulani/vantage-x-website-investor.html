@@ -1,0 +1,115 @@
+
+/* =========================================
+   VANTAGE X — THE LEGACY ROOM
+   Premium Corporate Design System
+========================================= */
+
+:root {
+  --legacy-ivory: #F8F6F0;
+  --legacy-white: #FFFFFF;
+  --legacy-cream: #F1EBDD;
+  --legacy-gold: #B99A63;
+  --legacy-gold-light: #D8C49B;
+  --legacy-navy: #24384D;
+  --legacy-text: #35414D;
+  --legacy-muted: #7B8187;
+  --legacy-border: #E7E0D2;
+
+  --legacy-font: 'DM Sans', sans-serif;
+  --legacy-heading: 'Manrope', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--legacy-ivory);
+  color: var(--legacy-text);
+  font-family: var(--legacy-font);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#legacy-room {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* LOADING FOUNDATION */
+
+.legacy-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      #FFFFFF 0%,
+      #F8F6F0 65%,
+      #F1EBDD 100%
+    );
+}
+
+.legacy-loading p {
+  color: var(--legacy-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.legacy-loading h1 {
+  font-family: var(--legacy-heading);
+  color: var(--legacy-navy);
+  font-size: clamp(30px, 6vw, 58px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.legacy-loading span {
+  margin-top: 20px;
+  color: var(--legacy-muted);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE FOUNDATION */
+
+@media (max-width: 600px) {
+  .legacy-loading {
+    padding: 25px 18px;
+  }
+
+  .legacy-loading h1 {
+    font-size: 32px;
+  }
+
+  .legacy-loading span {
+    font-size: 12px;
+  }
+}
