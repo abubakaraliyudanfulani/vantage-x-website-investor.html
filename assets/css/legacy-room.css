@@ -1077,3 +1077,105 @@ body {
     font-size: 39px;
   }
 }
+
+/* =====================================
+   LEGACY ROOM — PRINCIPLES SECTION
+===================================== */
+
+.legacy-principles {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 110px 7%;
+}
+
+.legacy-section-heading {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.legacy-section-heading .legacy-eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.legacy-section-heading h2 {
+  color: #24384D;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(34px, 4.5vw, 55px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.legacy-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.legacy-principle-card {
+  min-height: 235px;
+  padding: 30px 24px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #E7DFD0;
+  border-top: 3px solid #B99A63;
+  box-shadow: 0 12px 35px rgba(36, 56, 77, 0.045);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legacy-principle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(36, 56, 77, 0.09);
+}
+
+.legacy-principle-card > span {
+  color: #B99A63;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.legacy-principle-card h3 {
+  margin: 28px 0 14px;
+  color: #24384D;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+}
+
+.legacy-principle-card p {
+  color: #737B83;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .legacy-principle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .legacy-principles {
+    padding: 75px 6%;
+  }
+
+  .legacy-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .legacy-principle-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .legacy-principle-card {
+    min-height: auto;
+    padding: 26px;
+  }
+
+  .legacy-principle-card h3 {
+    margin-top: 18px;
+  }
+}
