@@ -748,3 +748,65 @@ img {
   font-size: 12px;
   font-weight: 600;
 }
+
+
+/* =========================================
+   VANTAGE X LEGACY ROOM
+   GLOBAL LUXURY BACKGROUND
+========================================= */
+
+html,
+body,
+#legacy-room {
+  background-color: #F7F4EC;
+}
+
+body {
+  background-image:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(222, 204, 165, 0.17),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 55%,
+      rgba(222, 204, 165, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #FBF9F4 0%,
+      #F5F1E7 50%,
+      #FBF9F4 100%
+    );
+
+  background-attachment: fixed;
+}
+
+/* UNIFY ALL MAIN SECTIONS */
+
+.legacy-header,
+.legacy-hero,
+.legacy-introduction,
+.legacy-founder,
+.legacy-principles,
+.legacy-milestones,
+.legacy-archive,
+.legacy-footer {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* KEEP CONTENT CARDS DISTINCT */
+
+.legacy-principle-card,
+.legacy-milestone-placeholder {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* REMOVE UNNECESSARY DARK VISUAL EFFECTS */
+
+.legacy-hero-image,
+.legacy-founder-image {
+  background: #FFFFFF;
+}
