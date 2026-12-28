@@ -113,3 +113,249 @@ img {
     font-size: 12px;
   }
 }
+
+
+/* =========================================
+   LEGACY ROOM — MAIN PAGE DESIGN
+========================================= */
+
+/* HEADER */
+
+.legacy-header {
+  min-height: 88px;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--legacy-border);
+}
+
+.legacy-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.legacy-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.legacy-brand span {
+  color: var(--legacy-navy);
+  font-family: var(--legacy-heading);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.legacy-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.legacy-nav a,
+.legacy-footer a {
+  color: var(--legacy-text);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.legacy-nav a:hover,
+.legacy-footer a:hover {
+  color: var(--legacy-gold);
+}
+
+.legacy-private-link {
+  color: var(--legacy-navy);
+  border: 1px solid var(--legacy-gold-light);
+  padding: 11px 17px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* HERO */
+
+.legacy-hero {
+  padding: 90px 9%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+  background: linear-gradient(120deg, #FFFFFF, #F4EFE4);
+}
+
+.legacy-eyebrow {
+  display: block;
+  color: var(--legacy-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 20px;
+}
+
+.legacy-hero h1 {
+  font-family: var(--legacy-heading);
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.15;
+  color: var(--legacy-navy);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.legacy-hero h1 span {
+  color: var(--legacy-gold);
+}
+
+.legacy-hero-content > p {
+  max-width: 510px;
+  margin-top: 25px;
+  color: var(--legacy-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.legacy-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.legacy-button {
+  display: inline-block;
+  background: var(--legacy-navy);
+  color: #FFFFFF;
+  padding: 15px 23px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.legacy-button:hover {
+  background: var(--legacy-gold);
+  transform: translateY(-2px);
+}
+
+.legacy-text-link {
+  color: var(--legacy-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.legacy-hero-image {
+  position: relative;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--legacy-gold-light);
+  box-shadow: 0 20px 55px rgba(36, 56, 77, 0.10);
+}
+
+.legacy-hero-image > img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.legacy-image-caption {
+  padding: 17px 10px 10px;
+}
+
+.legacy-image-caption span {
+  display: block;
+  color: var(--legacy-gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.legacy-image-caption strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--legacy-navy);
+  font-family: var(--legacy-heading);
+  font-size: 17px;
+}
+
+/* INTRODUCTION */
+
+.legacy-introduction {
+  padding: 100px 20px;
+  text-align: center;
+  background: #FFFFFF;
+}
+
+.legacy-introduction h2,
+.legacy-section-heading h2,
+.legacy-milestones h2,
+.legacy-archive h2 {
+  color: var(--legacy-navy);
+  font-family: var(--legacy-heading);
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.legacy-introduction > p {
+  max-width: 740px;
+  margin: 25px auto 0;
+  color: var(--legacy-muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* FOUNDER */
+
+.legacy-founder {
+  padding: 90px 10%;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 75px;
+  background: var(--legacy-cream);
+}
+
+.legacy-founder-image {
+  padding: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--legacy-gold-light);
+  box-shadow: 0 15px 40px rgba(36, 56, 77, 0.08);
+}
+
+.legacy-founder-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.legacy-founder-content h2 {
+  color: var(--legacy-navy);
+  font-family: var(--legacy-heading);
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+}
+
+.legacy-founder-content h3 {
+  margin-top: 10px;
+  color: var(--legacy-gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.legacy-founder-content > p {
+  margin: 23px 0;
+  color: var(--legacy-muted);
+  font-size: 14px;
+  line-height: 2;
+}
